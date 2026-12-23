@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Rikka IP Inspector · 凛花 IP 检测器 V1.0</title>
+<title>Rikka IP Inspector · 凛花 IP 检测器 V1.1</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23739DFF'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230F141E'/%3E%3Cpath d='M32 10L50 18V33C50 44.5 42.3 52.8 32 56C21.7 52.8 14 44.5 14 33V18L32 10Z' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='7' fill='none' stroke='%23739DFF' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1379,11 +1379,218 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   overflow: auto;
 }
 
-.poster-preview-wrap canvas {
+.poster-preview-wrap canvas, .poster-preview-wrap img {
   max-width: 100%;
   height: auto;
   border-radius: 10px;
   box-shadow: var(--shadow-md);
+  display: block;
+}
+
+/* V1.1 Beginner-Friendly Summary, AI Card & Mode Switcher */
+.mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.mode-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.summary-hero {
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  background: linear-gradient(155deg, var(--card), var(--bg-elev));
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.summary-hero.tone-green { border-color: var(--green-border); }
+.summary-hero.tone-yellow { border-color: var(--yellow-border); }
+.summary-hero.tone-red { border-color: var(--red-border); }
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.summary-verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.summary-headline {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.summary-tri {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.summary-box {
+  background: var(--card-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.summary-box-lbl {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.summary-box-val {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.summary-box-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ai-banner {
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.ai-banner.tone-green { background: var(--green-soft); border-color: var(--green-border); }
+.ai-banner.tone-yellow { background: var(--yellow-soft); border-color: var(--yellow-border); }
+.ai-banner.tone-red { background: var(--red-soft); border-color: var(--red-border); }
+.ai-banner.tone-gray { background: var(--gray-soft); border-color: var(--gray-border); }
+
+.ai-banner-content { flex: 1; min-width: 0; }
+.ai-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ai-banner-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.term-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 5px;
+  cursor: help;
+  vertical-align: middle;
+}
+.term-help:hover { color: var(--accent); border-color: var(--accent); }
+
+.quick-score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quick-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.quick-score-info { flex: 1 1 240px; min-width: 0; }
+.quick-score-title { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.quick-score-guide { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+.quick-score-input-wrap { display: flex; align-items: center; gap: 6px; }
+
+.try-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.simple-opt-bar {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--card-subtle);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sample-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 760px) {
+  .summary-tri { grid-template-columns: 1fr; }
+  .summary-headline { font-size: 15.5px; }
 }
 
 /* Toast Stack */
@@ -1468,7 +1675,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       <div class="brand-text">
         <div class="brand-title">
           <span>Rikka IP Inspector</span>
-          <span class="ver-pill">V1.0</span>
+          <span class="ver-pill">V1.1</span>
         </div>
         <div class="brand-sub">凛花 IP 检测器 · 本地独立运行版 · <span class="brand-credit">Designed by Rikka</span></div>
       </div>
@@ -1495,6 +1702,10 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     </nav>
 
     <div class="topbar-actions">
+      <div class="mode-switch" role="group" aria-label="视图模式切换" title="小白模式精简易懂，专业模式展示全部技术细节">
+        <button class="mode-btn active" id="btn-mode-simple" type="button">小白模式</button>
+        <button class="mode-btn" id="btn-mode-pro" type="button">专业模式</button>
+      </div>
       <button class="btn btn-icon" id="btn-theme-toggle" title="切换深色/浅色主题" aria-label="切换主题">
         <svg id="icon-theme-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <svg id="icon-theme-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1514,7 +1725,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 
       <div class="search-box">
         <div class="ip-input-wrap">
-          <input id="ip-input" class="ip-input" type="text" autocomplete="off" spellcheck="false" placeholder="输入或粘贴 IPv4 / IPv6（支持含端口或杂乱文本自动提取）">
+          <input id="ip-input" class="ip-input" type="text" autocomplete="off" spellcheck="false" placeholder="输入或粘贴 IP（也支持粘贴节点链接或整段文字，自动提取 IP）">
           <button id="btn-clear-inline" class="ip-clear-inline" title="清空输入" aria-label="清空输入" style="display:none">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
@@ -1523,17 +1734,17 @@ details.telemetry summary::-webkit-details-marker { display: none; }
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           <span>一键检测</span>
         </button>
+        <button id="btn-my-ip" class="btn btn-soft search-cta" title="不知道填什么？点击直接检测你当前上网的公网 IP">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>测我当前IP</span>
+        </button>
       </div>
 
       <div class="quick-actions">
         <div class="quick-group">
           <button id="btn-paste" class="btn btn-sm" title="仅在您主动点击时读取剪贴板并提取IP">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-            <span>粘贴</span>
-          </button>
-          <button id="btn-my-ip" class="btn btn-sm">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <span>查询本机IP</span>
+            <span>粘贴 IP</span>
           </button>
           <button id="btn-clear" class="btn btn-sm">清空</button>
         </div>
@@ -1542,6 +1753,13 @@ details.telemetry summary::-webkit-details-marker { display: none; }
           <button id="btn-goto-history" class="btn btn-sm">历史记录</button>
           <button id="btn-goto-settings" class="btn btn-sm">数据源设置</button>
         </div>
+      </div>
+
+      <div class="try-row">
+        <span>第一次用不知道填啥？点一下真机试测：</span>
+        <button class="btn btn-sm" type="button" data-try-ip="1.1.1.1">试测 1.1.1.1 (Cloudflare)</button>
+        <button class="btn btn-sm" type="button" data-try-ip="8.8.8.8">试测 8.8.8.8 (Google)</button>
+        <button class="btn btn-sm" type="button" data-try-ip="2606:4700:4700::1111">试测 IPv6 示例</button>
       </div>
     </div>
 
@@ -1611,21 +1829,25 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       </div>
 
       <div class="report-grid">
+        <!-- MODULE 0: BEGINNER ONE-GLANCE HEALTH SUMMARY + AI FRIENDLINESS -->
+        <div class="col-12" id="rpt-summary-card"></div>
+
         <!-- MODULE 2: RISK GAUGES -->
-        <div class="card col-12">
+        <div class="card col-12" id="card-gauges">
           <div class="card-head">
             <div>
               <h2 class="card-title"><span class="card-title-dot"></span>风险仪表盘与专业库评分</h2>
-              <div class="card-sub">综合信誉分为本地参考评分（0–100 越高越安全，至少需要 2 个独立有效评分才会计算）；缺失项绝不按 0 分处理</div>
+              <div class="card-sub" id="rpt-gauges-sub">综合信誉分为本地参考评分（0–100 越高越安全，至少需要 2 个独立有效评分才会计算）；缺失项绝不按 0 分处理</div>
             </div>
             <div class="quick-group">
               <button class="btn btn-sm" id="btn-score-detail">评分详情与公式</button>
-              <button class="btn btn-sm btn-soft" id="btn-open-supplement-2">粘贴/手动补充数据</button>
+              <button class="btn btn-sm btn-soft" id="btn-open-supplement-2">补充专业库分数</button>
             </div>
           </div>
           <div class="gauges-grid" id="rpt-gauges"></div>
-          <div class="ext-strip">
-            <span class="card-sub">专业风险库一键直达（已自动填入当前 IP，因无免密钥 CORS 接口需在网页查看后可复制回本工具解析）：</span>
+          <div id="rpt-simple-supp-bar"></div>
+          <div class="ext-strip" id="rpt-ext-strip">
+            <span class="card-sub">专业风险库一键直达（已自动填入当前 IP，查看分数后可点右上角「补充专业库分数」快速填入）：</span>
             <div class="ext-links" id="rpt-ext-links"></div>
           </div>
         </div>
@@ -1637,12 +1859,13 @@ details.telemetry summary::-webkit-details-marker { display: none; }
             <span class="card-sub" id="rpt-query-time"></span>
           </div>
           <div class="info-grid" id="rpt-basic-info"></div>
+          <div id="rpt-basic-toggle-wrap" style="margin-top:10px;"></div>
         </div>
 
         <!-- MODULE 3: ATTRIBUTE TAGS -->
         <div class="card col-5">
           <div class="card-head">
-            <h2 class="card-title"><span class="card-title-dot"></span>IP 属性标签（18 项）</h2>
+            <h2 class="card-title"><span class="card-title-dot"></span>IP 属性标签</h2>
             <div class="tags-legend">
               <span class="legend-item"><span class="dot err"></span>命中</span>
               <span class="legend-item"><span class="dot ok"></span>未命中</span>
@@ -1651,6 +1874,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
             </div>
           </div>
           <div class="tags-wrap" id="rpt-attr-tags"></div>
+          <div id="rpt-tags-toggle-wrap" style="margin-top:10px;"></div>
           <div class="tag-detail-box" id="rpt-tag-detail">点击任意属性标签查看具体数据来源与判断依据。接口未返回的字段一律标灰显示“未知”。</div>
         </div>
 
@@ -1661,9 +1885,13 @@ details.telemetry summary::-webkit-details-marker { display: none; }
               <h2 class="card-title"><span class="card-title-dot"></span>黑名单及历史滥用记录</h2>
               <div class="card-sub" id="rpt-bl-summary"></div>
             </div>
-            <button class="btn btn-sm" id="btn-open-supplement-3">补充 AbuseIPDB / CleanTalk 记录</button>
+            <div class="quick-group">
+              <button class="btn btn-sm" id="btn-bl-toggle-table" style="display:none">展开明细</button>
+              <button class="btn btn-sm" id="btn-open-supplement-3">补充 AbuseIPDB / CleanTalk</button>
+            </div>
           </div>
-          <div class="table-wrap">
+          <div id="rpt-bl-simple-banner"></div>
+          <div class="table-wrap" id="rpt-bl-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -1973,8 +2201,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 </main>
 
 <footer class="footer">
-  <div><strong>Rikka IP Inspector (凛花 IP 检测器) V1.0</strong> · 单文件独立运行 · 零 AI 消耗 · 零私人密钥 · 零后台服务器</div>
-  <div>注：综合评分及文字评价均为本地规则参考，不代表任何外部服务的实际连通性保证。</div>
+  <div><strong>Rikka IP Inspector (凛花 IP 检测器) V1.1</strong> · Designed by Rikka · 单文件独立运行 · 零 AI 消耗 · 零私人密钥 · 零后台服务器</div>
+  <div>注：综合评分、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
 </footer>
 
 <!-- MODAL: SUPPLEMENT DATA -->
@@ -1986,15 +2214,26 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     </div>
     <div class="modal-body">
       <div class="subtabs">
-        <button class="btn btn-sm btn-soft" id="tab-supp-paste">智能粘贴网页文本</button>
-        <button class="btn btn-sm" id="tab-supp-manual">手动填写评分与标签</button>
+        <button class="btn btn-sm btn-soft" id="tab-supp-quick">看一眼填数字（推荐小白）</button>
+        <button class="btn btn-sm" id="tab-supp-paste">整页粘贴自动识别</button>
+        <button class="btn btn-sm" id="tab-supp-manual">完整手动（含举报与18标签）</button>
       </div>
 
-      <div id="pane-supp-paste">
+      <div id="pane-supp-quick">
         <div class="alert alert-info" style="margin-bottom:12px;">
           <div class="alert-body">
-            <div class="alert-title">使用方法（纯本地正则解析，无需 AI / OCR）</div>
-            <div>1. 点击下方按钮打开目标风险库页面 → 2. 全选或复制检测结果区域文字 → 3. 粘贴到下方文本框并点击“解析文本”。系统会自动核对 IP 是否一致，无法从纯文本区分灰/亮状态的标签会列出供您勾选确认。</div>
+            <div class="alert-title">不用复制粘贴！挑任意 1 个网站点开，看一眼数字填进去即可解锁综合分</div>
+            <div>以下 4 个都是最常用的专业 IP 风控网站（链接已帮你自动填好当前 IP），留空的项会自动忽略，绝不按 0 分处理。</div>
+          </div>
+        </div>
+        <div class="quick-score-list" id="supp-quick-list"></div>
+      </div>
+
+      <div id="pane-supp-paste" style="display:none;">
+        <div class="alert alert-info" style="margin-bottom:12px;">
+          <div class="alert-body">
+            <div class="alert-title">傻瓜 3 步：不用挑段落，整页全选粘贴进来就行（纯本地识别）</div>
+            <div>① 点击下方按钮打开英文网站 → ② 在新网页按 <strong>Ctrl+A</strong> 全选、<strong>Ctrl+C</strong> 复制 → ③ 回到下方输入框按 <strong>Ctrl+V</strong> 粘贴（会自动开始识别，系统还会自动核对 IP 是否一致）。</div>
           </div>
         </div>
         <div class="ext-links" id="supp-ext-links" style="margin-bottom:10px;"></div>
@@ -2011,9 +2250,21 @@ details.telemetry summary::-webkit-details-marker { display: none; }
             <option value="ip2location">IP2Location</option>
           </select>
           <button class="btn btn-sm" id="btn-supp-paste-clip">从剪贴板粘贴</button>
-          <button class="btn btn-sm btn-primary" id="btn-supp-parse">解析文本</button>
+          <button class="btn btn-sm btn-primary" id="btn-supp-parse">重新解析</button>
         </div>
-        <textarea id="supp-paste-input" class="textarea" placeholder="将 Scamalytics、IPdata、ProxyCheck、AbuseIPDB、CleanTalk 等网页的检测结果文本粘贴至此..."></textarea>
+        <textarea id="supp-paste-input" class="textarea" placeholder="打开上面的任意网站，按 Ctrl+A 全选、Ctrl+C 复制，直接粘贴到这里即可自动识别..."></textarea>
+        <details style="margin-top:8px;">
+          <summary class="card-sub" style="cursor:pointer;">不知道复制什么内容？点这里看示例参考</summary>
+          <div class="sample-box">示例 1（Scamalytics 网页片段）：
+1.1.1.1 Fraud Risk
+Fraud Score: 0
+Very Low Risk
+Anonymizing VPN: No
+
+示例 2（AbuseIPDB 网页片段）：
+1.1.1.1 was not found in our database
+Confidence of Abuse is 0%</div>
+        </details>
         <div id="supp-parse-preview" style="margin-top:12px;"></div>
       </div>
 
@@ -2097,8 +2348,10 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         </select>
         <button class="btn btn-sm" id="btn-poster-redraw">刷新预览</button>
       </div>
+      <div class="card-sub" style="margin-bottom:8px;">📱 手机 / 微信用户：直接<strong>长按下方图片</strong>即可保存或转发到群；电脑端可点击下方按钮复制或下载 PNG。</div>
       <div class="poster-preview-wrap">
-        <canvas id="poster-canvas"></canvas>
+        <canvas id="poster-canvas" style="display:none"></canvas>
+        <img id="poster-img" alt="Rikka IP 检测竖版分享图">
       </div>
     </div>
     <div class="modal-foot">
@@ -2157,7 +2410,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
    * ========================================================================= */
   const APP_NAME = 'Rikka IP Inspector';
   const APP_NAME_ZH = '凛花 IP 检测器';
-  const APP_VERSION = 'V1.0';
+  const APP_VERSION = 'V1.1';
   const STORAGE_PREFIX = 'rikka_ip_v1_';
 
   const DEFAULT_WEIGHTS = {
@@ -2170,6 +2423,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 
   const DEFAULT_SETTINGS = {
     theme: 'dark',
+    uiMode: 'simple',
     accent: '#739DFF',
     timeoutSec: 8,
     cacheHours: 12,
@@ -2216,6 +2470,23 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     { id: 'layer3', name: 'Layer3 Intel', url: ip => `https://layer3intel.com/context/${encodeURIComponent(ip)}`, note: '无公开免密钥CORS接口' },
     { id: 'ip2location', name: 'IP2Location', url: ip => `https://www.ip2location.com/${encodeURIComponent(ip)}`, note: '免密钥API未返回CORS头，浏览器禁止直连' }
   ];
+
+  const QUICK_SCORE_GUIDES = [
+    { key: 'scamalytics', name: 'Scamalytics 欺诈分', unit: '/100', placeholder: '0~100', url: ip => `https://scamalytics.com/ip/${encodeURIComponent(ip)}`, guide: '打开后看页面正中大字 "Fraud Score" 旁的数字（0 最干净，越高越危险）' },
+    { key: 'abuseipdb', name: 'AbuseIPDB 滥用置信度', unit: '%', placeholder: '0~100', url: ip => `https://www.abuseipdb.com/check/${encodeURIComponent(ip)}`, guide: '打开后找 "Confidence of Abuse is X%" 的数字（0% 最干净，越高表示举报越多）' },
+    { key: 'ipdata', name: 'IPdata 信任分', unit: '/100', placeholder: '0~100', url: ip => `https://ipdata.co/${encodeURIComponent(ip)}`, guide: '打开后找 "Trust Score" 旁的数字（100 最干净，越高越安全）' },
+    { key: 'proxycheck', name: 'ProxyCheck 风险分', unit: '/100', placeholder: '0~100', url: ip => `https://proxycheck.io/lookup/${encodeURIComponent(ip)}`, guide: '打开后找 "Risk" 或 "Risk Score" 的数字（0 最干净，越高越危险）' }
+  ];
+
+  const TERM_HELP = {
+    'ASN 自治系统号': '互联网运营商/大厂的专属编号（如 Cloudflare 是 AS13335），相当于网络世界的公司税号。',
+    'IP 注册机构 (RIR)': '负责给全球分配 IP 段的官方组织（亚太 APNIC、北美 ARIN、欧洲 RIPE 等）。',
+    'BGP 广播机构': '当前实际在互联网上广播这个 IP 路由的机构，跨区租赁 IP 时这里可能与注册机构不同。',
+    'CIDR 网段': '该 IP 所属的地址段范围，例如 /24 表示包含 256 个相邻 IP。',
+    'PTR 反向解析': 'IP 反向绑定的域名。正规服务器或宽带通常有清晰 PTR，无记录属中性偏弱信号。',
+    'RPKI 路由状态': 'IP 路由防伪认证。绿色 Valid 表示路由签发正规可信，Invalid 表示存在路由配置异常风险。',
+    '网络类型': '区分家庭宽带、手机流量还是云服务器机房。机房/代理 IP 更容易触发网站人机验证。'
+  };
 
   const DNSBL_ZONES = [
     { zone: 'bl.spamcop.net', name: 'SpamCop', type: '垃圾邮件 / 邮件滥用' },
@@ -3589,10 +3860,105 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       manualSupp
     };
 
-    // 8. Local Rule Engines (Module 5 & Module 6)
+    // 8. Local Rule Engines (Module 0 Summary + AI Friendliness, Module 5 & Module 6)
+    report.summary = computeHealthSummary(report);
     report.analysis = generateNetworkAnalysis(report);
     report.evaluation = generateComprehensiveEvaluation(report);
     return report;
+  }
+
+  function formatRiskWord(rawRisk) {
+    if (rawRisk === null || rawRisk === undefined) return '暂无数据';
+    if (rawRisk <= 15) return `风险极低 (${rawRisk}/100)`;
+    if (rawRisk <= 35) return `风险较低 (${rawRisk}/100)`;
+    if (rawRisk <= 60) return `中等风险 (${rawRisk}/100)`;
+    return `较高风险 (${rawRisk}/100)`;
+  }
+
+  function computeHealthSummary(r) {
+    const { basic, scores, scoring, attrs, blacklists } = r;
+    const listed = blacklists.filter(b => b.status === 'listed');
+    const checkedBl = blacklists.filter(b => b.status === 'listed' || b.status === 'clean').length;
+    const isSevere = scoring.severeFlags.length > 0 || listed.length > 0;
+    const isProxyOrVpn = attrs.VPN.state === 'hit' || attrs.PROXY.state === 'hit' || attrs.TOR.state === 'hit' || attrs['RESIDENTIAL PROXY'].state === 'hit';
+    const isDc = attrs.DATACENTER.state === 'hit' || attrs.HOSTING.state === 'hit';
+    const ipqRaw = scores.ipquery ? scores.ipquery.raw : null;
+
+    // 1. Overall Verdict (Plain Chinese for beginners)
+    let tone = 'green';
+    let verdictTag = '基础体检偏干净';
+    let headline = '未发现明显高危记录';
+    if (r.completeness.autoSuccess === 0 && !scoring.available) {
+      tone = 'yellow';
+      verdictTag = '检测未完成';
+      headline = '自动数据源未返回结果，请检查网络或手动补充';
+    } else if (isSevere || (scoring.available && scoring.score < 45) || (ipqRaw !== null && ipqRaw >= 65)) {
+      tone = 'red';
+      verdictTag = '高风险警示';
+      headline = listed.length > 0
+        ? `命中 ${listed.length} 项公开黑名单，不建议用于高敏账号或风控严格的服务`
+        : '存在明显高危风险标记，容易触发拦截或验证';
+    } else if (isProxyOrVpn || (scoring.available && scoring.score < 70) || (ipqRaw !== null && ipqRaw >= 35)) {
+      tone = 'yellow';
+      verdictTag = '存在代理 / 共享特征';
+      headline = '检测到 VPN / 代理或中度风险信号，日常访问可能更易弹验证码';
+    } else if (isDc) {
+      tone = 'green';
+      verdictTag = '基础偏干净 · 机房 IP';
+      headline = '公开黑名单无命中，但属于商业机房/云节点线路';
+    } else {
+      tone = 'green';
+      verdictTag = '整体表现良好';
+      headline = '未见机房/代理与黑名单命中，基础网络环境较干净';
+    }
+
+    // 2. Network Type plain explanation
+    let netExplain = '以公开归属库为准，暂未细分住宅或企业专线。';
+    if (basic.anycast) netExplain = '公共任播/云边缘节点，常用于 DNS 或 CDN，非普通家庭宽带。';
+    else if (attrs.TOR.state === 'hit') netExplain = 'Tor 匿名出口，几乎所有主流风控站点都会严格拦截。';
+    else if (attrs.VPN.state === 'hit' || attrs.PROXY.state === 'hit') netExplain = '多人共享出口，容易触发登录风控或人机验证。';
+    else if (isDc) netExplain = '云服务器 / 机房 IP，速度通常稳定，但对风控敏感的站点偶有验证码。';
+    else if (attrs.MOBILE.state === 'hit') netExplain = '移动蜂窝流量出口，通常为正常手机用户共享 NAT。';
+    else if (attrs.RESIDENTIAL.state === 'hit' || attrs['REAL END-USER'].state === 'hit') netExplain = '真实家庭宽带特征，通常最贴近普通真实用户环境。';
+
+    // 3. Dedicated Standalone One-Line AI Friendliness Assessment (Honest & Grounded!)
+    let aiTone = 'gray';
+    let aiBadge = '数据有限';
+    let aiOneLiner = '当前有效风险数据不足，暂无法判断 AI 服务环境友好度。';
+
+    if (r.completeness.autoSuccess === 0 && !scoring.available) {
+      aiTone = 'gray';
+      aiBadge = '无法评估';
+      aiOneLiner = '未获取到有效公开数据，请恢复网络后重试，或点击补充专业库分数。';
+    } else if (listed.length > 0 || attrs.TOR.state === 'hit' || attrs.PROXY.state === 'hit' || attrs['RESIDENTIAL PROXY'].state === 'hit' || (ipqRaw !== null && ipqRaw >= 60) || (scoring.available && scoring.score < 50)) {
+      aiTone = 'red';
+      aiBadge = 'AI 友好度偏低';
+      aiOneLiner = '存在黑名单、公开代理/Tor 或高风险记录，使用主流 AI 平台时触发验证码、降智、封号风控或拒绝访问的概率较高（基于网络特征参考，非实测解锁）。';
+    } else if (isDc || attrs.VPN.state === 'hit' || (ipqRaw !== null && ipqRaw >= 25) || (scoring.available && scoring.score < 75)) {
+      aiTone = 'yellow';
+      aiBadge = 'AI 可用性中等（机房/VPN 特征）';
+      aiOneLiner = '公开黑名单干净，但带有机房/云服务商或 VPN 特征，访问对机房段敏感的 AI 平台时偶发人机验证或频控（具体能否使用仍取决于目标平台实时策略与地区限制）。';
+    } else {
+      aiTone = 'green';
+      aiBadge = 'AI 友好度较高';
+      aiOneLiner = '未见黑名单、代理及机房标记且基础风险较低，正常访问 AI 服务触发额外风控的概率较低（注：具体可用性仍受对应地区政策与平台实时策略影响）。';
+    }
+
+    const blLine = listed.length > 0
+      ? `命中 ${listed.length} 项黑名单（${listed.map(b => b.name).join('、')}）`
+      : (checkedBl > 0 ? `${checkedBl} 个公开黑名单全部安全` : '暂未完成黑名单核查');
+
+    return {
+      tone,
+      verdictTag,
+      headline,
+      netExplain,
+      riskText: scoring.available
+        ? `本地综合 ${scoring.score} 分 (${scoring.grade.label})`
+        : formatRiskWord(ipqRaw),
+      blLine,
+      ai: { tone: aiTone, badge: aiBadge, text: aiOneLiner }
+    };
   }
 
   /* =========================================================================
@@ -3954,7 +4320,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
           decided = true;
           break;
         }
-        if (!ambiguousSnippet) ambiguousSnippet = line.slice(0, 72);
+        if (!ambiguousSnippet && line.length <= 130) ambiguousSnippet = line.slice(0, 72);
       }
       if (!decided && ambiguousSnippet) {
         const def = ATTR_DEFS.find(d => d.key === tp.key);
@@ -4052,12 +4418,12 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     const ipqLine = r.scores.ipquery ? `IPQuery风险分: ${r.scores.ipquery.raw}/100` : 'IPQuery风险分: 暂无';
     const lines = [
       `【${APP_NAME_ZH} ${APP_VERSION} 检测简报】`,
+      `结论: ${r.summary.verdictTag} — ${r.summary.headline}`,
+      `AI参考: [${r.summary.ai.badge}] ${r.summary.ai.text}`,
       `IP: ${ipStr} (${r.basic.version})`,
       `位置: ${r.basic.countryDisplay}${r.basic.city ? ' · ' + r.basic.city : ''}`,
       `网络: ${r.basic.asn || '未知ASN'} | ${r.basic.isp || r.basic.org || '未知ISP'} | ${r.basic.networkType}`,
-      `CIDR/RPKI: ${r.basic.cidr || '未知'} | RPKI: ${r.basic.rpkiStatus || '未知'}`,
       `评分: ${scoreLine} | ${ipqLine}`,
-      `风险属性: ${hitTags.length ? hitTags.join(', ') : '已查字段未见高危命中'}`,
       `黑名单: ${blHits.length ? '命中 ' + blHits.length + ' 项 (' + blHits.join(', ') + ')' : '已查公开库无命中'}`,
       `时间: ${fmtTime(r.timestamp)}`
     ];
@@ -4231,15 +4597,18 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 
     // Pre-calculate dynamic height using an offscreen measurement pass
     const ctx = canvas.getContext('2d');
-    ctx.font = `13px ${fontSans}`;
+    ctx.font = `12.5px ${fontSans}`;
+    const aiTextFull = `[${r.summary.ai.badge}] ${r.summary.ai.text}`;
+    const aiLines = wrapCanvasText(ctx, aiTextFull, W - pad * 2 - 32).slice(0, 4);
     const evalSummary = `${r.evaluation[0].text} ${r.evaluation[5].text}`;
-    const evalLines = wrapCanvasText(ctx, evalSummary, W - pad * 2 - 28).slice(0, 6);
+    const evalLines = wrapCanvasText(ctx, evalSummary, W - pad * 2 - 32).slice(0, 5);
 
     const activeAttrs = ATTR_DEFS.filter(d => r.attrs[d.key].state !== 'unknown');
     const pillsToShow = activeAttrs.length > 0 ? activeAttrs.slice(0, 12) : ATTR_DEFS.slice(0, 6);
     const pillRows = Math.ceil(pillsToShow.length / 3);
 
-    const H = 82 + 126 + 150 + 216 + (56 + pillRows * 32) + (68 + evalLines.length * 20) + 64;
+    const aiCardH = 44 + aiLines.length * 19;
+    const H = 82 + 126 + (aiCardH + 14) + 150 + 216 + (56 + pillRows * 32) + (64 + evalLines.length * 19) + 64;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     canvas.style.width = `${W}px`;
@@ -4310,6 +4679,27 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     ctx.font = `bold 12px ${fontSans}`;
     ctx.fillText(statusText, pad + 16, y + 100);
     y += 126;
+
+    // Dedicated AI Friendliness Card on Poster
+    const aiColor = r.summary.ai.tone === 'green' ? pal.green : r.summary.ai.tone === 'yellow' ? pal.yellow : r.summary.ai.tone === 'red' ? pal.red : pal.gray;
+    roundRectPath(ctx, pad, y, W - pad * 2, aiCardH, 14);
+    ctx.fillStyle = pal.card;
+    ctx.fill();
+    ctx.strokeStyle = aiColor;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.lineWidth = 1;
+
+    ctx.fillStyle = aiColor;
+    ctx.font = `bold 13px ${fontSans}`;
+    ctx.fillText('AI 服务友好度参考（基于网络特征）', pad + 16, y + 23);
+
+    ctx.fillStyle = pal.text;
+    ctx.font = `12px ${fontSans}`;
+    aiLines.forEach((line, idx) => {
+      ctx.fillText(line, pad + 16, y + 44 + idx * 19);
+    });
+    y += aiCardH + 14;
 
     // Score Gauges Card (4 key gauges)
     roundRectPath(ctx, pad, y, W - pad * 2, 134, 16);
@@ -4485,7 +4875,11 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     ctx.font = `11px ${fontSans}`;
     ctx.textAlign = 'center';
     ctx.fillText(`由 ${APP_NAME} (${APP_NAME_ZH} ${APP_VERSION}) 本地生成 · 仅供参考，不虚构任何平台解锁状态`, W / 2, y + 14);
-    ctx.textAlign = 'left';
+    // Sync canvas to real <img> for mobile/WeChat long-press save & forward!
+    const imgEl = document.getElementById('poster-img');
+    if (imgEl) {
+      try { imgEl.src = canvas.toDataURL('image/png'); } catch (_) {}
+    }
   }
 
   /* =========================================================================
@@ -4495,6 +4889,9 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   let currentMask = settings.maskIpDefault;
   let currentQueryAbort = null;
   let lastParsedPaste = null;
+  let expandBasicInSimple = false;
+  let expandUnknownTagsInSimple = false;
+  let expandBlTableInSimple = false;
 
   // Batch state
   let batchQueue = [];
@@ -4502,6 +4899,15 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   let batchRunning = false;
   let batchPaused = false;
   let batchAbort = null;
+
+  function applyUiMode() {
+    const isSimple = (settings.uiMode || 'simple') === 'simple';
+    const bS = document.getElementById('btn-mode-simple');
+    const bP = document.getElementById('btn-mode-pro');
+    if (bS) bS.classList.toggle('active', isSimple);
+    if (bP) bP.classList.toggle('active', !isSimple);
+    if (currentReport) renderReport(currentReport);
+  }
 
   function applyThemeAndAccent() {
     document.documentElement.setAttribute('data-theme', settings.theme === 'light' ? 'light' : 'dark');
@@ -4627,7 +5033,10 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   }
 
   function renderReport(r) {
+    // Ensure older history snapshots loaded from storage also have r.summary
+    if (!r.summary) r.summary = computeHealthSummary(r);
     currentReport = r;
+    const isSimple = (settings.uiMode || 'simple') === 'simple';
     document.getElementById('empty-state').style.display = 'none';
     document.getElementById('report-container').style.display = 'block';
 
@@ -4691,11 +5100,67 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     document.getElementById('btn-fav-ip').textContent = meta.fav ? '★ 已收藏' : '☆ 收藏';
     document.getElementById('rpt-query-time').textContent = `查询时间：${fmtTime(r.timestamp)}`;
 
-    // Module 2: Risk Gauges
+    // Module 0: Beginner One-Glance Health Summary + Dedicated AI Friendliness Bar
+    const sumWrap = document.getElementById('rpt-summary-card');
+    clearNode(sumWrap);
+    const sm = r.summary;
+    const vPillCls = sm.tone === 'green' ? 'pill-green' : sm.tone === 'yellow' ? 'pill-yellow' : 'pill-red';
+    const aiPillCls = sm.ai.tone === 'green' ? 'pill-green' : sm.ai.tone === 'yellow' ? 'pill-yellow' : sm.ai.tone === 'red' ? 'pill-red' : 'pill-gray';
+    const locSimple = `${r.basic.countryDisplay.replace(/\s*\([A-Z]{2}\)$/, '')}${r.basic.city ? ' · ' + r.basic.city.split(',')[0] : ''}`;
+    sumWrap.appendChild(el('div', { class: `summary-hero tone-${sm.tone}` },
+      el('div', { class: 'summary-top' },
+        el('div', { class: 'summary-verdict' },
+          el('span', { class: `pill ${vPillCls}` }, sm.verdictTag),
+          el('h2', { class: 'summary-headline' }, sm.headline)
+        ),
+        el('button', {
+          class: 'btn btn-sm',
+          onClick: () => {
+            settings.uiMode = isSimple ? 'pro' : 'simple';
+            saveSettings();
+            applyUiMode();
+          }
+        }, isSimple ? '切换到专业模式看全部细节' : '切回小白精简模式')
+      ),
+      el('div', { class: 'summary-tri' },
+        el('div', { class: 'summary-box' },
+          el('div', { class: 'summary-box-lbl' }, 'IP 归属位置'),
+          el('div', { class: 'summary-box-val' }, locSimple || '未知'),
+          el('div', { class: 'summary-box-sub' }, `运营商：${r.basic.isp || r.basic.org || '未知'}`)
+        ),
+        el('div', { class: 'summary-box' },
+          el('div', { class: 'summary-box-lbl' }, '线路性质'),
+          el('div', { class: 'summary-box-val' }, r.basic.networkType),
+          el('div', { class: 'summary-box-sub' }, sm.netExplain)
+        ),
+        el('div', { class: 'summary-box' },
+          el('div', { class: 'summary-box-lbl' }, '风险与黑名单体检'),
+          el('div', { class: 'summary-box-val' }, sm.riskText),
+          el('div', { class: 'summary-box-sub' }, sm.blLine)
+        )
+      ),
+      el('div', { class: `ai-banner tone-${sm.ai.tone}` },
+        el('div', { class: 'ai-banner-content' },
+          el('div', { class: 'ai-banner-head' },
+            el('span', {}, 'AI 服务可用性参考（基于网络特征）'),
+            el('span', { class: `pill ${aiPillCls}` }, sm.ai.badge)
+          ),
+          el('div', { class: 'ai-banner-text' }, sm.ai.text)
+        )
+      )
+    ));
+
+    // Module 2: Risk Gauges (Beginner mode hides empty gray walls; Pro mode shows all 6)
     const gWrap = document.getElementById('rpt-gauges');
+    const simpleBar = document.getElementById('rpt-simple-supp-bar');
+    const extStrip = document.getElementById('rpt-ext-strip');
     clearNode(gWrap);
-    gWrap.append(
-      createGaugeCard({
+    clearNode(simpleBar);
+
+    const ipqSub = r.scores.ipquery ? formatRiskWord(r.scores.ipquery.raw) + ' · 自动获取' : '接口未返回分数';
+    const allGaugeConfigs = [
+      {
+        showInSimple: r.scoring.available,
         title: '综合信誉分',
         value: r.scoring.available ? r.scoring.score : null,
         trustVal: r.scoring.available ? r.scoring.score : null,
@@ -4704,64 +5169,76 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         isComposite: true,
         actionLabel: '评分详情',
         onAction: () => openScoreDetailModal(r)
-      }),
-      createGaugeCard({
+      },
+      {
+        showInSimple: true,
         title: 'IPQuery 风险分',
         value: r.scores.ipquery ? r.scores.ipquery.raw : null,
         trustVal: r.scores.ipquery ? r.scores.ipquery.trust : null,
-        unit: '/100',
-        sub: r.scores.ipquery ? '自动获取 · 越低越安全' : '接口未返回分数',
+        unit: r.scores.ipquery ? (r.scores.ipquery.raw <= 15 ? '极低' : r.scores.ipquery.raw <= 35 ? '较低' : r.scores.ipquery.raw <= 60 ? '中等' : '较高') : null,
+        sub: ipqSub,
         actionLabel: null
-      }),
-      createGaugeCard({
+      },
+      {
+        showInSimple: r.scores.scamalytics !== null,
         title: 'Scamalytics 欺诈分',
         value: r.scores.scamalytics ? r.scores.scamalytics.raw : null,
         trustVal: r.scores.scamalytics ? r.scores.scamalytics.trust : null,
         unit: '/100',
         sub: r.scores.scamalytics ? '已补充 · 越低越安全' : '无免密钥CORS接口',
         actionLabel: r.scores.scamalytics ? '修改' : '点击查询',
-        onAction: () => {
-          if (!r.scores.scamalytics) window.open(MANUAL_SOURCES[0].url(r.ip), '_blank', 'noopener,noreferrer');
-          openSupplementModal('scamalytics');
-        }
-      }),
-      createGaugeCard({
+        onAction: () => openSupplementModal('scamalytics')
+      },
+      {
+        showInSimple: r.scores.ipdata !== null,
         title: 'IPdata 信任分',
         value: r.scores.ipdata ? r.scores.ipdata.raw : null,
         trustVal: r.scores.ipdata ? r.scores.ipdata.trust : null,
         unit: '/100',
         sub: r.scores.ipdata ? '已补充 · 越高越安全' : 'API 需密钥',
         actionLabel: r.scores.ipdata ? '修改' : '点击查询',
-        onAction: () => {
-          if (!r.scores.ipdata) window.open(MANUAL_SOURCES[1].url(r.ip), '_blank', 'noopener,noreferrer');
-          openSupplementModal('ipdata');
-        }
-      }),
-      createGaugeCard({
+        onAction: () => openSupplementModal('ipdata')
+      },
+      {
+        showInSimple: r.scores.proxycheck !== null,
         title: 'ProxyCheck 风险分',
         value: r.scores.proxycheck ? r.scores.proxycheck.raw : null,
         trustVal: r.scores.proxycheck ? r.scores.proxycheck.trust : null,
         unit: '/100',
         sub: r.scores.proxycheck ? '已补充 · 越低越安全' : '接口未开放CORS',
         actionLabel: r.scores.proxycheck ? '修改' : '点击查询',
-        onAction: () => {
-          if (!r.scores.proxycheck) window.open(MANUAL_SOURCES[2].url(r.ip), '_blank', 'noopener,noreferrer');
-          openSupplementModal('proxycheck');
-        }
-      }),
-      createGaugeCard({
+        onAction: () => openSupplementModal('proxycheck')
+      },
+      {
+        showInSimple: r.scores.abuseipdb !== null,
         title: 'AbuseIPDB 置信度',
         value: r.scores.abuseipdb ? r.scores.abuseipdb.raw : null,
         trustVal: r.scores.abuseipdb ? r.scores.abuseipdb.trust : null,
         unit: '%',
         sub: r.scores.abuseipdb ? '已补充 · 越低越安全' : 'API 需密钥',
         actionLabel: r.scores.abuseipdb ? '修改' : '点击查询',
-        onAction: () => {
-          if (!r.scores.abuseipdb) window.open(MANUAL_SOURCES[3].url(r.ip), '_blank', 'noopener,noreferrer');
-          openSupplementModal('abuseipdb');
-        }
-      })
-    );
+        onAction: () => openSupplementModal('abuseipdb')
+      }
+    ];
+
+    const visibleGauges = isSimple ? allGaugeConfigs.filter(g => g.showInSimple) : allGaugeConfigs;
+    gWrap.style.gridTemplateColumns = isSimple ? `repeat(${Math.min(4, Math.max(1, visibleGauges.length))}, minmax(160px, 1fr))` : '';
+    for (const cfg of visibleGauges) gWrap.appendChild(createGaugeCard(cfg));
+
+    if (isSimple) {
+      document.getElementById('rpt-gauges-sub').textContent = '风险分越接近 0 越干净；综合信誉分需至少 2 个独立评分源才会计算（不填也不影响查看上方体检结论）';
+      extStrip.style.display = 'none';
+      simpleBar.appendChild(el('div', { class: 'simple-opt-bar' },
+        el('div', {},
+          el('strong', { style: { fontSize: '13px' } }, r.scoring.available ? `已解锁综合信誉分（${r.scoring.score} 分），还可继续补充更多专业库` : '（可选进阶）想测得更准、解锁综合打分？'),
+          el('div', { class: 'card-sub' }, '点右边按钮挑任意 1 个网站看一眼数字填进去就行，完全不用复制粘贴！')
+        ),
+        el('button', { class: 'btn btn-sm btn-soft', onClick: () => openSupplementModal('auto') }, '看一眼填数字（可选）')
+      ));
+    } else {
+      document.getElementById('rpt-gauges-sub').textContent = '综合信誉分为本地参考评分（0–100 越高越安全，至少需要 2 个独立有效评分才会计算）；缺失项绝不按 0 分处理';
+      extStrip.style.display = 'flex';
+    }
 
     // External Quick-Lookup Pills (All 7 second-priority risk DBs)
     const extWrap = document.getElementById('rpt-ext-links');
@@ -4790,12 +5267,14 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     })();
 
     const basicRows = [
-      { label: 'IP 地址', val: maskIP(b.ip, currentMask), mono: true, src: b.version },
-      { label: '国家及地区', val: `${b.flag} ${b.countryDisplay}`, src: b.countrySrc },
-      { label: '城市 / 区域', val: b.city || '未知', src: b.citySrc },
+      { label: 'IP 地址', val: maskIP(b.ip, currentMask), mono: true, src: b.version, core: true },
+      { label: '国家及地区', val: `${b.flag} ${b.countryDisplay}`, src: b.countrySrc, core: true },
+      { label: '城市 / 区域', val: b.city || '未知', src: b.citySrc, core: true },
+      { label: 'ISP 运营商', val: b.isp || '未知', src: b.ispSrc, core: true },
+      { label: '网络类型', val: b.networkType, src: '多源综合', core: true },
+      { label: '查询时间', val: fmtTime(r.timestamp), mono: true, src: r.fromCache ? '缓存' : '实时', core: true },
       { label: '时区', val: b.timezone || '未知', mono: true, src: b.timezoneSrc },
       { label: 'ASN 自治系统号', val: b.asn || '未知', mono: true, src: b.asnSrc },
-      { label: 'ISP 运营商', val: b.isp || '未知', src: b.ispSrc },
       { label: '网络组织名称', val: b.org || '未知', src: b.orgSrc },
       { label: 'IP 注册机构 (RIR)', val: b.rir ? `${b.rir}${b.rdapCountry ? ' · 注册地 ' + b.rdapCountry : ''}` : '未知', src: b.rirSrc },
       { label: 'BGP 广播机构', val: b.bgpOrg || '未知', src: b.bgpSrc },
@@ -4803,15 +5282,23 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       { label: 'PTR 反向解析', val: b.ptr || '无 PTR 记录', mono: Boolean(b.ptr), src: b.ptrSrc },
       { label: 'RPKI 路由状态', node: rpkiPill, src: 'RIPEstat' },
       { label: 'IP 版本', val: b.version, mono: true, src: '本地识别' },
-      { label: '网络类型', val: b.networkType, src: '多源综合' },
-      { label: '滥用联系邮箱 / 注册日期', val: (b.abuseContacts && b.abuseContacts[0]) ? b.abuseContacts[0] : (b.rdapRegDate ? `分配日期 ${b.rdapRegDate}` : '未知'), mono: Boolean(b.abuseContacts && b.abuseContacts[0]), src: b.abuseContacts && b.abuseContacts[0] ? 'RIPEstat' : 'RDAP' },
-      { label: '查询时间', val: fmtTime(r.timestamp), mono: true, src: r.fromCache ? '缓存' : '实时' }
+      { label: '滥用联系邮箱 / 注册日期', val: (b.abuseContacts && b.abuseContacts[0]) ? b.abuseContacts[0] : (b.rdapRegDate ? `分配日期 ${b.rdapRegDate}` : '未知'), mono: Boolean(b.abuseContacts && b.abuseContacts[0]), src: b.abuseContacts && b.abuseContacts[0] ? 'RIPEstat' : 'RDAP' }
     ];
 
-    for (const row of basicRows) {
+    const showAllBasic = !isSimple || expandBasicInSimple;
+    const rowsToRender = showAllBasic ? basicRows : basicRows.filter(x => x.core);
+    for (const row of rowsToRender) {
+      const helpTxt = TERM_HELP[row.label];
       bWrap.appendChild(el('div', { class: 'info-item' },
         el('div', { class: 'info-label' },
-          el('span', {}, row.label),
+          el('span', {},
+            row.label,
+            helpTxt ? el('span', {
+              class: 'term-help',
+              title: helpTxt,
+              onClick: () => showToast(`${row.label}：${helpTxt}`, 'info')
+            }, '?') : null
+          ),
           row.src ? el('span', { class: 'info-src' }, row.src) : null
         ),
         row.node
@@ -4819,14 +5306,28 @@ details.telemetry summary::-webkit-details-marker { display: none; }
           : el('div', { class: `info-value${row.mono ? ' mono' : ''}` }, row.val)
       ));
     }
+    const basicToggleWrap = document.getElementById('rpt-basic-toggle-wrap');
+    clearNode(basicToggleWrap);
+    if (isSimple) {
+      basicToggleWrap.appendChild(el('button', {
+        class: 'btn btn-sm',
+        onClick: () => { expandBasicInSimple = !expandBasicInSimple; renderReport(r); }
+      }, expandBasicInSimple ? '收起网络技术参数' : '展开其余 10 项网络技术参数（ASN / RPKI / CIDR 等）'));
+    }
 
-    // Module 3: Attribute Tags (18 pills)
+    // Module 3: Attribute Tags (Chinese-first labels; Simple mode collapses gray "unknown" tags)
     const tWrap = document.getElementById('rpt-attr-tags');
     const tDetail = document.getElementById('rpt-tag-detail');
+    const tToggleWrap = document.getElementById('rpt-tags-toggle-wrap');
     clearNode(tWrap);
-    tDetail.textContent = '点击任意属性标签查看具体数据来源与判断依据。接口未返回的字段一律标灰显示“未知”。';
+    clearNode(tToggleWrap);
+    tDetail.textContent = '点击任意标签查看具体来源。接口未返回的字段一律归为“未知”，绝不当作未命中。';
 
-    for (const def of ATTR_DEFS) {
+    const knownDefs = ATTR_DEFS.filter(d => r.attrs[d.key].state !== 'unknown');
+    const unknownDefs = ATTR_DEFS.filter(d => r.attrs[d.key].state === 'unknown');
+    const defsToShow = (!isSimple || expandUnknownTagsInSimple) ? ATTR_DEFS : (knownDefs.length > 0 ? knownDefs : ATTR_DEFS.slice(0, 6));
+
+    for (const def of defsToShow) {
       const a = r.attrs[def.key];
       const dotCls = a.state === 'hit' ? 'err' : a.state === 'clean' ? 'ok' : a.state === 'suspect' ? 'warn' : '';
       const btn = el('button', {
@@ -4834,26 +5335,51 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         type: 'button',
         onClick: () => {
           const stText = a.state === 'hit' ? '命中风险属性'
-            : a.state === 'clean' ? (def.risk ? '明确未命中' : '已确认为该属性')
+            : a.state === 'clean' ? (def.risk ? '明确未命中（安全）' : '已确认为该属性')
             : a.state === 'suspect' ? '存在疑点或数据源冲突' : '未知（当前数据源未返回该字段）';
-          tDetail.textContent = `${def.key}（${def.zh}）— 状态：${stText}。${a.sources.length ? '依据：' + a.sources.join('；') : '可通过“补充专业库数据”导入对应商业库字段。'}`;
+          tDetail.textContent = `${def.zh}（${def.key}）— 状态：${stText}。${a.sources.length ? '依据：' + a.sources.join('；') : '当前免密钥数据源未返回此项。'}`;
         }
       },
         el('span', { class: `dot ${dotCls}` }),
-        el('span', {}, def.key),
-        el('span', { class: 'attr-tag-zh' }, def.zh)
+        el('span', { style: { fontFamily: 'var(--font-sans)' } }, def.zh),
+        el('span', { class: 'attr-tag-zh', style: { fontFamily: 'var(--font-mono)', fontSize: '10.5px' } }, def.key)
       );
       tWrap.appendChild(btn);
     }
+    if (isSimple && unknownDefs.length > 0 && knownDefs.length > 0) {
+      tToggleWrap.appendChild(el('button', {
+        class: 'btn btn-sm',
+        onClick: () => { expandUnknownTagsInSimple = !expandUnknownTagsInSimple; renderReport(r); }
+      }, expandUnknownTagsInSimple ? '收起暂无数据的灰色标签' : `展开其余 ${unknownDefs.length} 项暂无数据的标签`));
+    }
 
-    // Module 4: Blacklists & Abuse Table
+    // Module 4: Blacklists & Abuse Table (Simple mode shows calm green bar if 0 hits; auto-expands on hit!)
     const blBody = document.getElementById('rpt-bl-tbody');
+    const blSimpleBanner = document.getElementById('rpt-bl-simple-banner');
+    const blTableWrap = document.getElementById('rpt-bl-table-wrap');
+    const blToggleBtn = document.getElementById('btn-bl-toggle-table');
     clearNode(blBody);
+    clearNode(blSimpleBanner);
     const listedCount = r.blacklists.filter(x => x.status === 'listed').length;
     const checkedCount = r.blacklists.filter(x => x.status === 'listed' || x.status === 'clean').length;
     document.getElementById('rpt-bl-summary').textContent = listedCount > 0
       ? `共核查 ${checkedCount} 项，命中 ${listedCount} 项黑名单或滥用记录！`
       : `共核查 ${checkedCount} 项公开黑名单数据库，暂未发现命中记录`;
+
+    const collapseBl = isSimple && listedCount === 0 && !expandBlTableInSimple;
+    if (isSimple && listedCount === 0) {
+      blSimpleBanner.appendChild(el('div', { class: 'alert alert-ok', style: { marginBottom: collapseBl ? '0' : '12px' } },
+        el('div', { class: 'alert-body' },
+          el('div', { class: 'alert-title' }, `✓ 已自动排查 ${checkedCount} 个公开反垃圾 / 反攻击黑名单，全部安全无命中`),
+          el('div', {}, '未发现历史垃圾邮件、僵尸网络或恶意扫描记录。')
+        )
+      ));
+      blToggleBtn.style.display = 'inline-flex';
+      blToggleBtn.textContent = collapseBl ? '展开黑名单明细' : '收起黑名单明细';
+    } else {
+      blToggleBtn.style.display = 'none';
+    }
+    blTableWrap.style.display = collapseBl ? 'none' : 'block';
 
     for (const bl of r.blacklists) {
       const stPill = bl.status === 'listed'
@@ -5012,20 +5538,55 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   function openSupplementModal(sourceHint = 'auto') {
     if (!currentReport) return;
     lastParsedPaste = null;
-    document.getElementById('modal-supp-title').textContent = `补充专业风险库数据 — ${currentReport.ip}`;
+    document.getElementById('modal-supp-title').textContent = `补充专业风险库分数 — ${currentReport.ip}`;
     document.getElementById('supp-source-hint').value = sourceHint;
     document.getElementById('supp-paste-input').value = '';
     clearNode(document.getElementById('supp-parse-preview'));
 
-    // Quick external buttons inside modal
+    const supp = (loadSupplementsMap())[currentReport.ip] || {};
+
+    // Tab 1: Beginner-friendly "Look & Type 1 Number" rows
+    const qList = document.getElementById('supp-quick-list');
+    clearNode(qList);
+    for (const g of QUICK_SCORE_GUIDES) {
+      qList.appendChild(el('div', { class: 'quick-score-row' },
+        el('div', { class: 'quick-score-info' },
+          el('div', { class: 'quick-score-title' },
+            el('span', {}, g.name),
+            el('a', {
+              class: 'ext-pill',
+              href: g.url(currentReport.ip),
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              style: { padding: '2px 8px', fontSize: '11.5px' }
+            }, '点我打开查看 ↗')
+          ),
+          el('div', { class: 'quick-score-guide' }, g.guide)
+        ),
+        el('div', { class: 'quick-score-input-wrap' },
+          el('input', {
+            id: `q-${g.key}`,
+            class: 'input-sm',
+            type: 'number',
+            min: 0,
+            max: 100,
+            value: supp[g.key] ?? '',
+            placeholder: g.placeholder,
+            style: { width: '90px', textAlign: 'center', fontFamily: 'var(--font-mono)', fontWeight: '700' }
+          }),
+          el('span', { class: 'card-sub' }, g.unit)
+        )
+      ));
+    }
+
+    // Quick external buttons inside Paste tab
     const ext = document.getElementById('supp-ext-links');
     clearNode(ext);
     for (const ms of MANUAL_SOURCES) {
       ext.appendChild(el('a', { class: 'ext-pill', href: ms.url(currentReport.ip), target: '_blank', rel: 'noopener noreferrer' }, `${ms.name} ↗`));
     }
 
-    // Populate Manual Form with existing supplement if any
-    const supp = (loadSupplementsMap())[currentReport.ip] || {};
+    // Populate Full Manual Form with existing supplement if any
     document.getElementById('m-scam').value = supp.scamalytics ?? '';
     document.getElementById('m-ipdata').value = supp.ipdata ?? '';
     document.getElementById('m-proxycheck').value = supp.proxycheck ?? '';
@@ -5045,21 +5606,20 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         el('option', { value: 'true', selected: curVal === 'true' }, def.risk ? '命中风险' : '确认为该类型')
       );
       tagEd.appendChild(el('div', { class: 'tag-editor-row' },
-        el('span', {}, `${def.key} `, el('span', { class: 'card-sub' }, def.zh)),
+        el('span', {}, `${def.zh} `, el('span', { class: 'card-sub' }, def.key)),
         sel
       ));
     }
 
-    showSuppTab('paste');
+    showSuppTab('quick');
     openModal('modal-supplement');
   }
 
   function showSuppTab(which) {
-    const isPaste = which === 'paste';
-    document.getElementById('pane-supp-paste').style.display = isPaste ? 'block' : 'none';
-    document.getElementById('pane-supp-manual').style.display = isPaste ? 'none' : 'block';
-    document.getElementById('tab-supp-paste').className = isPaste ? 'btn btn-sm btn-soft' : 'btn btn-sm';
-    document.getElementById('tab-supp-manual').className = !isPaste ? 'btn btn-sm btn-soft' : 'btn btn-sm';
+    for (const k of ['quick', 'paste', 'manual']) {
+      document.getElementById(`pane-supp-${k}`).style.display = which === k ? 'block' : 'none';
+      document.getElementById(`tab-supp-${k}`).className = which === k ? 'btn btn-sm btn-soft' : 'btn btn-sm';
+    }
   }
 
   function renderParsePreview(parsed) {
@@ -5148,8 +5708,22 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       tagSources: { ...(existing.tagSources || {}) }
     };
 
+    const isQuickActive = document.getElementById('pane-supp-quick').style.display !== 'none';
     const isPasteActive = document.getElementById('pane-supp-paste').style.display !== 'none';
-    if (isPasteActive) {
+    if (isQuickActive) {
+      const readQ = key => {
+        const inp = document.getElementById(`q-${key}`);
+        if (!inp) return undefined;
+        const raw = inp.value.trim();
+        if (raw === '') return undefined;
+        const n = Number(raw);
+        return (!Number.isNaN(n) && n >= 0 && n <= 100) ? Math.round(n) : undefined;
+      };
+      next.scamalytics = readQ('scamalytics');
+      next.abuseipdb = readQ('abuseipdb');
+      next.ipdata = readQ('ipdata');
+      next.proxycheck = readQ('proxycheck');
+    } else if (isPasteActive) {
       if (!lastParsedPaste) {
         const raw = document.getElementById('supp-paste-input').value.trim();
         if (!raw) {
@@ -5959,14 +6533,52 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       showToast(`已导出 ${fmt.toUpperCase()} 报告文件`, 'ok');
     });
 
+    // Mode Switcher (Simple / Pro) & Quick-Try Example IPs
+    document.getElementById('btn-mode-simple').addEventListener('click', () => {
+      settings.uiMode = 'simple';
+      saveSettings();
+      applyUiMode();
+      showToast('已切换至小白模式（精简直观）', 'info');
+    });
+    document.getElementById('btn-mode-pro').addEventListener('click', () => {
+      settings.uiMode = 'pro';
+      saveSettings();
+      applyUiMode();
+      showToast('已切换至专业模式（完整技术细节）', 'info');
+    });
+    document.querySelectorAll('[data-try-ip]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tip = btn.getAttribute('data-try-ip');
+        document.getElementById('ip-input').value = tip;
+        document.getElementById('btn-clear-inline').style.display = 'flex';
+        runSingleInspect(tip, false);
+      });
+    });
+    document.getElementById('btn-bl-toggle-table').addEventListener('click', () => {
+      expandBlTableInSimple = !expandBlTableInSimple;
+      if (currentReport) renderReport(currentReport);
+    });
+
     // Supplement & Score Detail Triggers
     document.getElementById('btn-open-supplement').addEventListener('click', () => openSupplementModal('auto'));
     document.getElementById('btn-open-supplement-2').addEventListener('click', () => openSupplementModal('auto'));
     document.getElementById('btn-open-supplement-3').addEventListener('click', () => openSupplementModal('abuseipdb'));
     document.getElementById('btn-score-detail').addEventListener('click', () => currentReport && openScoreDetailModal(currentReport));
 
+    document.getElementById('tab-supp-quick').addEventListener('click', () => showSuppTab('quick'));
     document.getElementById('tab-supp-paste').addEventListener('click', () => showSuppTab('paste'));
     document.getElementById('tab-supp-manual').addEventListener('click', () => showSuppTab('manual'));
+    // Auto-parse as soon as user pastes full page text!
+    document.getElementById('supp-paste-input').addEventListener('paste', () => {
+      setTimeout(() => {
+        if (!currentReport) return;
+        const raw = document.getElementById('supp-paste-input').value;
+        if (raw.trim()) {
+          lastParsedPaste = parseManualText(raw, currentReport.ip, document.getElementById('supp-source-hint').value);
+          renderParsePreview(lastParsedPaste);
+        }
+      }, 20);
+    });
     document.getElementById('btn-supp-paste-clip').addEventListener('click', async () => {
       try {
         const txt = await navigator.clipboard.readText();
@@ -6240,6 +6852,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 
   // Boot
   applyThemeAndAccent();
+  applyUiMode();
   updateHistoryBadge();
   updateBatchConfigLabels();
   bindEvents();
