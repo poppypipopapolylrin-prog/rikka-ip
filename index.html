@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Rikka IP Inspector · 凛花 IP 检测器 V1.2</title>
+<title>Rikka IP Inspector · 凛花 IP 检测器 V1.3</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23739DFF'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230F141E'/%3E%3Cpath d='M32 10L50 18V33C50 44.5 42.3 52.8 32 56C21.7 52.8 14 44.5 14 33V18L32 10Z' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='7' fill='none' stroke='%23739DFF' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1653,6 +1653,81 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   .summary-headline { font-size: 15.5px; }
 }
 
+/* V1.3 Star Badge & Language Switcher */
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--yellow-border);
+  background: var(--yellow-soft);
+  color: var(--yellow);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.star-pill:hover {
+  text-decoration: none;
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.lang-select {
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--card-subtle);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-select:focus {
+  border-color: var(--accent);
+}
+
+.oss-star-bar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--yellow-soft), rgba(var(--accent-rgb), 0.08));
+  border: 1px solid var(--yellow-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.oss-star-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #111827;
+  font-weight: 700;
+  font-size: 11.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.oss-star-link:hover {
+  text-decoration: none;
+  filter: brightness(1.06);
+}
+
 /* Toast Stack */
 .toast-stack {
   position: fixed;
@@ -1702,7 +1777,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 }
 
 @media (max-width: 760px) {
-  .topbar-inner { padding: 10px 12px; }
+  .topbar-inner { padding: 10px 12px; gap: 8px; }
+  .topbar-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
   .brand-sub { white-space: normal; }
   .nav-tabs { width: 100%; order: 3; justify-content: space-between; overflow-x: auto; }
   .nav-tab { flex: 1; justify-content: center; padding: 7px 5px; font-size: 12px; gap: 4px; }
@@ -1735,37 +1811,47 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       <div class="brand-text">
         <div class="brand-title">
           <span>Rikka IP Inspector</span>
-          <span class="ver-pill">V1.2</span>
+          <span class="ver-pill">V1.3</span>
         </div>
-        <div class="brand-sub">凛花 IP 检测器 · 本地独立运行版 · <span class="brand-credit">Designed by Rikka</span></div>
+        <div class="brand-sub"><span data-i18n="brandSub">凛花 IP 检测器 · 本地独立运行版</span> · <span class="brand-credit">Designed by Rikka</span></div>
       </div>
     </div>
 
     <nav class="nav-tabs" aria-label="主导航">
       <button class="nav-tab active" data-view="inspector">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <span>单IP检测</span>
+        <span data-i18n="navInspector">单IP检测</span>
       </button>
       <button class="nav-tab" data-view="batch">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-        <span>批量检测</span>
+        <span data-i18n="navBatch">批量检测</span>
       </button>
       <button class="nav-tab" data-view="history">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>历史记录</span>
+        <span data-i18n="navHistory">历史记录</span>
         <span class="nav-badge" id="nav-history-count">0</span>
       </button>
       <button class="nav-tab" data-view="settings">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>设置</span>
+        <span data-i18n="navSettings">设置</span>
       </button>
     </nav>
 
     <div class="topbar-actions">
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
       <div class="mode-switch" role="group" aria-label="视图模式切换" title="小白模式精简易懂，专业模式展示全部技术细节">
-        <button class="mode-btn active" id="btn-mode-simple" type="button">小白模式</button>
-        <button class="mode-btn" id="btn-mode-pro" type="button">专业模式</button>
+        <button class="mode-btn active" id="btn-mode-simple" type="button" data-i18n="modeSimple">小白模式</button>
+        <button class="mode-btn" id="btn-mode-pro" type="button" data-i18n="modePro">专业模式</button>
       </div>
+      <a class="star-pill" id="btn-github-star" href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n-title="starTooltip" title="本工具开源免费，觉得好用请给个免费的 Star">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span data-i18n="starShort">点个 Star</span>
+      </a>
       <button class="btn btn-icon" id="btn-theme-toggle" title="切换深色/浅色主题" aria-label="切换主题">
         <svg id="icon-theme-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <svg id="icon-theme-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1779,24 +1865,24 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   <section id="view-inspector" class="view active">
     <div class="card hero-card">
       <div class="hero-top">
-        <h1 class="hero-heading">多源公开 IP 质量与风险检测</h1>
-        <p class="hero-desc">无需 API Key · 纯本地计算与报告生成 · 支持 IPv4 / IPv6 · 实时聚合多源公开情报</p>
+        <h1 class="hero-heading" data-i18n="heroHeading">多源公开 IP 质量与风险检测</h1>
+        <p class="hero-desc" data-i18n="heroDesc">无需 API Key · 纯本地计算与报告生成 · 支持 IPv4 / IPv6 · 实时聚合多源公开情报</p>
       </div>
 
       <div class="search-box">
         <div class="ip-input-wrap">
-          <input id="ip-input" class="ip-input" type="text" autocomplete="off" spellcheck="false" placeholder="输入或粘贴 IP（也支持粘贴节点链接或整段文字，自动提取 IP）">
+          <input id="ip-input" class="ip-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="ipPlaceholder" placeholder="输入或粘贴 IP（也支持粘贴节点链接或整段文字，自动提取 IP）">
           <button id="btn-clear-inline" class="ip-clear-inline" title="清空输入" aria-label="清空输入" style="display:none">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
         <button id="btn-inspect" class="btn btn-primary search-cta">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <span>一键检测</span>
+          <span data-i18n="btnInspect">一键检测</span>
         </button>
         <button id="btn-my-ip" class="btn btn-soft search-cta" title="不知道填什么？点击直接检测你当前上网的公网 IP">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span>测我当前IP</span>
+          <span data-i18n="btnMyIp">测我当前IP</span>
         </button>
       </div>
 
@@ -1804,22 +1890,27 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <div class="quick-group">
           <button id="btn-paste" class="btn btn-sm" title="仅在您主动点击时读取剪贴板并提取IP">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-            <span>粘贴 IP</span>
+            <span data-i18n="btnPaste">粘贴 IP</span>
           </button>
-          <button id="btn-clear" class="btn btn-sm">清空</button>
+          <button id="btn-clear" class="btn btn-sm" data-i18n="btnClear">清空</button>
         </div>
         <div class="quick-group">
-          <button id="btn-goto-batch" class="btn btn-sm">批量查询</button>
-          <button id="btn-goto-history" class="btn btn-sm">历史记录</button>
-          <button id="btn-goto-settings" class="btn btn-sm">数据源设置</button>
+          <button id="btn-goto-batch" class="btn btn-sm" data-i18n="navBatch">批量检测</button>
+          <button id="btn-goto-history" class="btn btn-sm" data-i18n="navHistory">历史记录</button>
+          <button id="btn-goto-settings" class="btn btn-sm" data-i18n="btnSourceSettings">数据源设置</button>
         </div>
       </div>
 
       <div class="try-row">
-        <span>第一次用不知道填啥？点一下真机试测：</span>
-        <button class="btn btn-sm" type="button" data-try-ip="1.1.1.1">试测 1.1.1.1 (Cloudflare)</button>
-        <button class="btn btn-sm" type="button" data-try-ip="8.8.8.8">试测 8.8.8.8 (Google)</button>
-        <button class="btn btn-sm" type="button" data-try-ip="2606:4700:4700::1111">试测 IPv6 示例</button>
+        <span data-i18n="tryPrompt">第一次用不知道填啥？点一下真机试测：</span>
+        <button class="btn btn-sm" type="button" data-try-ip="1.1.1.1" data-i18n="try1111">试测 1.1.1.1 (Cloudflare)</button>
+        <button class="btn btn-sm" type="button" data-try-ip="8.8.8.8" data-i18n="try8888">试测 8.8.8.8 (Google)</button>
+        <button class="btn btn-sm" type="button" data-try-ip="2606:4700:4700::1111" data-i18n="tryV6">试测 IPv6 示例</button>
+      </div>
+
+      <div class="oss-star-bar">
+        <span data-i18n="ossStarBanner">⭐ 本工具开源免费、零广告零后台，觉得好用请到 GitHub 给个免费的 Star 支持一下！</span>
+        <a class="oss-star-link" href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="ossStarCta">去 GitHub 点 Star ↗</a>
       </div>
     </div>
 
@@ -1839,22 +1930,22 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <div class="feature-icon">
           <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <h3>14 组实测免密钥公开源</h3>
-        <p>自动并行调用 IPQuery、Layer3 Intel（真假家宽/C段代理）、RIPEstat (BGP/RPKI)、RDAP、PeeringDB、Shodan 快照、IPinfo、DoH PTR/DNSBL 与 StopForumSpam。</p>
+        <h3 data-i18n="feat1Title">14 组实测免密钥公开源</h3>
+        <p data-i18n="feat1Desc">自动并行调用 IPQuery、Layer3 Intel（真假家宽/C段代理）、RIPEstat (BGP/RPKI)、RDAP、PeeringDB、Shodan 快照、IPinfo、DoH PTR/DNSBL 与 StopForumSpam。</p>
       </div>
       <div class="feature-tile">
         <div class="feature-icon">
           <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
-        <h3>透明评分与智能补充</h3>
-        <p>绝不伪造分数或把失败记作 0 分。支持一键跳转 Scamalytics、IPdata、ProxyCheck、AbuseIPDB 等专业库，复制页面文本即可本地解析合并。</p>
+        <h3 data-i18n="feat2Title">透明评分与智能补充</h3>
+        <p data-i18n="feat2Desc">绝不伪造分数或把失败记作 0 分。支持一键跳转 Scamalytics、IPdata、ProxyCheck、AbuseIPDB 等专业库，看一眼填数字或整页粘贴即可合并。</p>
       </div>
       <div class="feature-tile">
         <div class="feature-icon">
           <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
-        <h3>隐私透明 · 离线优先</h3>
-        <p>私有/保留地址仅本地识别不发外网；不含广告、统计与私人密钥；内置 Canvas 竖版分享图、Markdown、CSV、JSON 一键导出。</p>
+        <h3 data-i18n="feat3Title">隐私透明 · 离线优先</h3>
+        <p data-i18n="feat3Desc">私有/保留地址仅本地识别不发外网；不含广告、统计与私人密钥；内置 Canvas 竖版分享图、Markdown、CSV、JSON 一键导出。</p>
       </div>
     </div>
 
@@ -1870,21 +1961,21 @@ details.telemetry summary::-webkit-details-marker { display: none; }
           <span class="pill pill-gray" id="rpt-cache-badge" style="display:none"></span>
         </div>
         <div class="report-actions">
-          <button class="btn btn-sm" id="btn-copy-ip">复制IP</button>
+          <button class="btn btn-sm" id="btn-copy-ip" data-i18n="actCopyIp">复制IP</button>
           <button class="btn btn-sm" id="btn-toggle-mask" title="隐藏IP最后一段以保护隐私">隐藏尾段</button>
           <button class="btn btn-sm" id="btn-fav-ip">收藏</button>
-          <button class="btn btn-sm" id="btn-edit-note">备注/节点名</button>
-          <button class="btn btn-sm btn-soft" id="btn-open-supplement">补充专业库数据</button>
-          <button class="btn btn-sm" id="btn-force-refresh">强制刷新</button>
-          <button class="btn btn-sm" id="btn-copy-compact">复制精简报告</button>
-          <button class="btn btn-sm" id="btn-copy-ai-prompt" title="将本次已查证的多源证据打包成提示词，方便发给你的 AI 继续深度追查（本工具自身零 AI 消耗）">复制 AI 追查指令</button>
-          <button class="btn btn-sm btn-primary" id="btn-export-png">生成分享图</button>
+          <button class="btn btn-sm" id="btn-edit-note" data-i18n="actNote">备注/节点名</button>
+          <button class="btn btn-sm btn-soft" id="btn-open-supplement" data-i18n="actSupp">补充专业库数据</button>
+          <button class="btn btn-sm" id="btn-force-refresh" data-i18n="actRefresh">强制刷新</button>
+          <button class="btn btn-sm" id="btn-copy-compact" data-i18n="actCompact">复制精简报告</button>
+          <button class="btn btn-sm" id="btn-copy-ai-prompt" data-i18n="actAiPrompt" title="将本次已查证的多源证据打包成提示词，方便发给你的 AI 继续深度追查（本工具自身零 AI 消耗）">复制 AI 追查指令</button>
+          <button class="btn btn-sm btn-primary" id="btn-export-png" data-i18n="actPoster">生成分享图</button>
           <select id="select-export-fmt" class="select-sm" aria-label="更多导出格式">
-            <option value="">导出文件...</option>
-            <option value="json">导出 JSON</option>
-            <option value="csv">导出 CSV</option>
-            <option value="md">导出 Markdown</option>
-            <option value="txt">导出纯文本</option>
+            <option value="" data-i18n="actExportMore">导出文件...</option>
+            <option value="json">JSON</option>
+            <option value="csv">CSV</option>
+            <option value="md">Markdown</option>
+            <option value="txt">TXT</option>
           </select>
         </div>
       </div>
@@ -1897,8 +1988,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <div class="card col-12" id="rpt-checkup-card">
           <div class="card-head">
             <div>
-              <h2 class="card-title"><span class="card-title-dot"></span>深度验货画像（真假家宽 · C段邻居 · 部署与路由）</h2>
-              <div class="card-sub">参考 IP-Checkup 多层交叉研判思路（纯本地规则 + 公开数据源，零 AI 消耗），区分登记/路由/部署层与证据把握</div>
+              <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="modCheckupTitle">深度验货画像（真假家宽 · C段邻居 · 部署与路由）</span></h2>
+              <div class="card-sub" data-i18n="modCheckupSub">参考 IP-Checkup 多层交叉研判思路（纯本地规则 + 公开数据源，零 AI 消耗），区分登记/路由/部署层与证据把握</div>
             </div>
             <div class="quick-group" id="rpt-cseg-links"></div>
           </div>
@@ -1909,18 +2000,18 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <div class="card col-12" id="card-gauges">
           <div class="card-head">
             <div>
-              <h2 class="card-title"><span class="card-title-dot"></span>风险仪表盘与专业库评分</h2>
+              <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="modGaugeTitle">风险仪表盘与专业库评分</span></h2>
               <div class="card-sub" id="rpt-gauges-sub">综合信誉分为本地参考评分（0–100 越高越安全，至少需要 2 个独立有效评分才会计算）；缺失项绝不按 0 分处理</div>
             </div>
             <div class="quick-group">
-              <button class="btn btn-sm" id="btn-score-detail">评分详情与公式</button>
-              <button class="btn btn-sm btn-soft" id="btn-open-supplement-2">补充专业库分数</button>
+              <button class="btn btn-sm" id="btn-score-detail" data-i18n="btnScoreDetail">评分详情与公式</button>
+              <button class="btn btn-sm btn-soft" id="btn-open-supplement-2" data-i18n="btnSuppScores">补充专业库分数</button>
             </div>
           </div>
           <div class="gauges-grid" id="rpt-gauges"></div>
           <div id="rpt-simple-supp-bar"></div>
           <div class="ext-strip" id="rpt-ext-strip">
-            <span class="card-sub">专业风险库一键直达（已自动填入当前 IP，查看分数后可点右上角「补充专业库分数」快速填入）：</span>
+            <span class="card-sub" data-i18n="extStripLabel">专业风险库一键直达（已自动填入当前 IP，查看分数后可点右上角「补充专业库分数」快速填入）：</span>
             <div class="ext-links" id="rpt-ext-links"></div>
           </div>
         </div>
@@ -1928,7 +2019,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <!-- MODULE 1: BASIC INFO -->
         <div class="card col-7">
           <div class="card-head">
-            <h2 class="card-title"><span class="card-title-dot"></span>基础网络与归属信息</h2>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="modBasicTitle">基础网络与归属信息</span></h2>
             <span class="card-sub" id="rpt-query-time"></span>
           </div>
           <div class="info-grid" id="rpt-basic-info"></div>
@@ -1938,12 +2029,12 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <!-- MODULE 3: ATTRIBUTE TAGS -->
         <div class="card col-5">
           <div class="card-head">
-            <h2 class="card-title"><span class="card-title-dot"></span>IP 属性标签</h2>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="modTagTitle">IP 属性标签</span></h2>
             <div class="tags-legend">
-              <span class="legend-item"><span class="dot err"></span>命中</span>
-              <span class="legend-item"><span class="dot ok"></span>未命中</span>
-              <span class="legend-item"><span class="dot warn"></span>疑点/冲突</span>
-              <span class="legend-item"><span class="dot"></span>未知</span>
+              <span class="legend-item"><span class="dot err"></span><span data-i18n="legHit">命中</span></span>
+              <span class="legend-item"><span class="dot ok"></span><span data-i18n="legClean">未命中</span></span>
+              <span class="legend-item"><span class="dot warn"></span><span data-i18n="legSuspect">疑点/冲突</span></span>
+              <span class="legend-item"><span class="dot"></span><span data-i18n="legUnknown">未知</span></span>
             </div>
           </div>
           <div class="tags-wrap" id="rpt-attr-tags"></div>
@@ -1955,12 +2046,12 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <div class="card col-12">
           <div class="card-head">
             <div>
-              <h2 class="card-title"><span class="card-title-dot"></span>黑名单及历史滥用记录</h2>
+              <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="modBlTitle">黑名单及历史滥用记录</span></h2>
               <div class="card-sub" id="rpt-bl-summary"></div>
             </div>
             <div class="quick-group">
               <button class="btn btn-sm" id="btn-bl-toggle-table" style="display:none">展开明细</button>
-              <button class="btn btn-sm" id="btn-open-supplement-3">补充 AbuseIPDB / CleanTalk</button>
+              <button class="btn btn-sm" id="btn-open-supplement-3" data-i18n="btnSuppBl">补充 AbuseIPDB / CleanTalk</button>
             </div>
           </div>
           <div id="rpt-bl-simple-banner"></div>
@@ -1968,13 +2059,13 @@ details.telemetry summary::-webkit-details-marker { display: none; }
             <table>
               <thead>
                 <tr>
-                  <th>数据库 / 黑名单</th>
-                  <th>当前状态</th>
-                  <th>命中 / 举报次数</th>
-                  <th>最近举报 / 特征</th>
-                  <th>滥用类型</th>
-                  <th>历史与说明</th>
-                  <th>数据来源</th>
+                  <th data-i18n="thBlDb">数据库 / 黑名单</th>
+                  <th data-i18n="thBlStatus">当前状态</th>
+                  <th data-i18n="thBlHits">命中 / 举报次数</th>
+                  <th data-i18n="thBlLast">最近举报 / 特征</th>
+                  <th data-i18n="thBlType">滥用类型</th>
+                  <th data-i18n="thBlHistory">历史与说明</th>
+                  <th data-i18n="thBlSource">数据来源</th>
                 </tr>
               </thead>
               <tbody id="rpt-bl-tbody"></tbody>
@@ -1985,8 +2076,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <!-- MODULE 5: NETWORK ATTRIBUTE ANALYSIS -->
         <div class="card col-6">
           <div class="card-head">
-            <h2 class="card-title"><span class="card-title-dot"></span>网络属性分析</h2>
-            <span class="card-sub">基于真实返回字段的本地规则推导</span>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="modAnalysisTitle">网络属性分析</span></h2>
+            <span class="card-sub" data-i18n="modAnalysisSub">基于真实返回字段的本地规则推导</span>
           </div>
           <ul class="analysis-list" id="rpt-analysis-list"></ul>
         </div>
@@ -1994,8 +2085,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <!-- MODULE 6: COMPREHENSIVE EVALUATION -->
         <div class="card col-6">
           <div class="card-head">
-            <h2 class="card-title"><span class="card-title-dot"></span>综合评价与使用参考</h2>
-            <span class="card-sub">纯本地规则引擎生成（无 AI 参与）</span>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="modEvalTitle">综合评价与使用参考</span></h2>
+            <span class="card-sub" data-i18n="modEvalSub">纯本地规则引擎生成（无 AI 参与）</span>
           </div>
           <div class="eval-grid" id="rpt-eval-grid"></div>
         </div>
@@ -2004,7 +2095,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <div class="col-12">
           <details class="telemetry">
             <summary>
-              <span>数据源请求详情与隐私披露（点击展开查看本次哪些公开服务收到了该 IP 及响应耗时）</span>
+              <span data-i18n="modTelSummary">数据源请求详情与隐私披露（点击展开查看本次哪些公开服务收到了该 IP 及响应耗时）</span>
               <span class="card-sub" id="rpt-telemetry-summary"></span>
             </summary>
             <div class="table-wrap" style="margin-top:12px;">
@@ -2032,22 +2123,22 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     <div class="card" style="margin-bottom:16px;">
       <div class="card-head">
         <div>
-          <h2 class="card-title"><span class="card-title-dot"></span>批量 IP 检测与横向对比</h2>
-          <div class="card-sub">每行一个 IP，或直接粘贴含多个 IP 的日志/节点列表自动提取并去重；默认上限 <span id="batch-limit-label">20</span> 个，并发限制 <span id="batch-conc-label">2</span> 个。绝不自动扫描网段。</div>
+          <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="batchTitle">批量 IP 检测与横向对比</span></h2>
+          <div class="card-sub"><span data-i18n="batchSubPrefix">每行一个 IP，或直接粘贴含多个 IP 的文本自动去重；上限</span> <span id="batch-limit-label">20</span> / <span data-i18n="batchConc">并发</span> <span id="batch-conc-label">2</span></div>
         </div>
         <div class="quick-group">
-          <button class="btn btn-sm" id="btn-batch-paste">粘贴文本</button>
-          <button class="btn btn-sm" id="btn-batch-clear">清空</button>
+          <button class="btn btn-sm" id="btn-batch-paste" data-i18n="btnPasteText">粘贴文本</button>
+          <button class="btn btn-sm" id="btn-batch-clear" data-i18n="btnClear">清空</button>
         </div>
       </div>
-      <textarea id="batch-input" class="textarea" placeholder="示例（每行一个，或粘贴任意包含 IP 的文本）：&#10;1.1.1.1&#10;8.8.8.8&#10;9.9.9.9&#10;2606:4700:4700::1111"></textarea>
+      <textarea id="batch-input" class="textarea" placeholder="1.1.1.1&#10;8.8.8.8&#10;9.9.9.9&#10;2606:4700:4700::1111"></textarea>
       <div class="toolbar-row" style="margin-top:12px;margin-bottom:0;">
-        <button class="btn btn-primary" id="btn-batch-start">开始批量检测</button>
-        <button class="btn" id="btn-batch-pause" disabled>暂停</button>
-        <button class="btn btn-danger" id="btn-batch-cancel" disabled>取消</button>
-        <button class="btn" id="btn-batch-retry" disabled>重试失败项</button>
-        <button class="btn" id="btn-batch-export-csv" disabled>导出对比 CSV</button>
-        <button class="btn" id="btn-batch-export-json" disabled>导出对比 JSON</button>
+        <button class="btn btn-primary" id="btn-batch-start" data-i18n="btnBatchStart">开始批量检测</button>
+        <button class="btn" id="btn-batch-pause" disabled data-i18n="btnPause">暂停</button>
+        <button class="btn btn-danger" id="btn-batch-cancel" disabled data-i18n="btnCancel">取消</button>
+        <button class="btn" id="btn-batch-retry" disabled data-i18n="btnRetry">重试失败项</button>
+        <button class="btn" id="btn-batch-export-csv" disabled data-i18n="btnExpCsv">导出对比 CSV</button>
+        <button class="btn" id="btn-batch-export-json" disabled data-i18n="btnExpJson">导出对比 JSON</button>
         <span class="card-sub" id="batch-parsed-count"></span>
       </div>
     </div>
@@ -2124,22 +2215,22 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     <div class="card">
       <div class="card-head">
         <div>
-          <h2 class="card-title"><span class="card-title-dot"></span>历史查询记录与收藏</h2>
+          <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="histTitle">历史查询记录与收藏</span></h2>
           <div class="card-sub" id="history-storage-info">所有记录仅保存在您的本地浏览器中，绝不上传任何服务器。</div>
         </div>
         <div class="quick-group">
-          <button class="btn btn-sm" id="btn-history-export">导出备份 JSON</button>
-          <button class="btn btn-sm" id="btn-history-import">导入备份</button>
+          <button class="btn btn-sm" id="btn-history-export" data-i18n="btnHistExport">导出备份 JSON</button>
+          <button class="btn btn-sm" id="btn-history-import" data-i18n="btnHistImport">导入备份</button>
           <input type="file" id="input-history-file" accept=".json,application/json" style="display:none">
-          <button class="btn btn-sm btn-danger" id="btn-history-clear">清空历史</button>
+          <button class="btn btn-sm btn-danger" id="btn-history-clear" data-i18n="btnHistClear">清空历史</button>
         </div>
       </div>
 
       <div class="toolbar-row">
-        <input id="history-search" class="input-sm" type="text" placeholder="搜索 IP、备注、节点名、国家或运营商..." style="flex:1 1 220px;">
+        <input id="history-search" class="input-sm" type="text" data-i18n-placeholder="histSearchPh" placeholder="搜索 IP、备注、节点名、国家或运营商..." style="flex:1 1 220px;">
         <select id="history-filter" class="select-sm">
-          <option value="all">全部记录</option>
-          <option value="fav">仅看收藏</option>
+          <option value="all" data-i18n="histAll">全部记录</option>
+          <option value="fav" data-i18n="histFav">仅看收藏</option>
         </select>
       </div>
 
@@ -2152,16 +2243,28 @@ details.telemetry summary::-webkit-details-marker { display: none; }
     <div class="settings-grid">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title"><span class="card-title-dot"></span>外观与主题定制</h2>
+          <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="setAppearTitle">外观与语言定制</span></h2>
         </div>
         <div class="setting-row">
           <div>
-            <strong>界面主题模式</strong>
-            <div class="card-sub">深色科技风 / 浅色 Fluent 风格</div>
+            <strong data-i18n="setLangLabel">界面语言</strong>
+            <div class="card-sub" data-i18n="setLangSub">支持简体中文 / English / 日本語 / 한국어 自由切换</div>
+          </div>
+          <select id="set-lang" class="select-sm">
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong data-i18n="setThemeLabel">界面主题模式</strong>
+            <div class="card-sub" data-i18n="setThemeSub">深色科技风 / 浅色 Fluent 风格</div>
           </div>
           <select id="set-theme" class="select-sm">
-            <option value="dark">深色模式（默认）</option>
-            <option value="light">浅色模式</option>
+            <option value="dark" data-i18n="themeDark">深色模式（默认）</option>
+            <option value="light" data-i18n="themeLight">浅色模式</option>
           </select>
         </div>
         <div class="setting-row" style="flex-direction:column;align-items:flex-start;">
@@ -2274,8 +2377,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 </main>
 
 <footer class="footer">
-  <div><strong>Rikka IP Inspector (凛花 IP 检测器) V1.2</strong> · Designed by Rikka · 单文件独立运行 · 零 AI 消耗 · 零私人密钥 · 零后台服务器</div>
-  <div>注：综合评分、真假家宽倾向、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
+  <div><strong>Rikka IP Inspector V1.3</strong> · Designed by Rikka · <span data-i18n="footerMeta">单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥</span> · <a href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="footerStar">⭐ GitHub 开源主页（求 Star）</a></div>
+  <div data-i18n="footerDisclaimer">注：综合评分、真假家宽倾向、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
 </footer>
 
 <!-- MODAL: SUPPLEMENT DATA -->
@@ -2483,7 +2586,7 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const APP_NAME = 'Rikka IP Inspector';
   const APP_NAME_ZH = '凛花 IP 检测器';
-  const APP_VERSION = 'V1.2';
+  const APP_VERSION = 'V1.3';
   const STORAGE_PREFIX = 'rikka_ip_v1_';
 
   const DEFAULT_WEIGHTS = {
@@ -2497,6 +2600,7 @@ Confidence of Abuse is 0%</div>
 
   const DEFAULT_SETTINGS = {
     theme: 'dark',
+    lang: 'zh',
     uiMode: 'simple',
     accent: '#739DFF',
     timeoutSec: 8,
@@ -2627,6 +2731,408 @@ Confidence of Abuse is 0%</div>
   };
 
   /* =========================================================================
+   * 1.5 MULTI-LANGUAGE I18N (ZH / EN / JA / KO)
+   * ========================================================================= */
+  const I18N = {
+    zh: {
+      pageTitle: 'Rikka IP Inspector · 凛花 IP 检测器 V1.3',
+      brandSub: '凛花 IP 检测器 · 本地独立运行版',
+      navInspector: '单IP检测', navBatch: '批量检测', navHistory: '历史记录', navSettings: '设置',
+      modeSimple: '小白模式', modePro: '专业模式',
+      starShort: '点个 Star', starTooltip: '本工具开源免费，觉得好用请给个免费的 Star',
+      ossStarBanner: '⭐ 本工具开源免费、零广告零后台，觉得好用请到 GitHub 给个免费的 Star 支持一下！',
+      ossStarCta: '去 GitHub 点 Star ↗',
+      heroHeading: '多源公开 IP 质量与风险检测',
+      heroDesc: '无需 API Key · 纯本地计算与报告生成 · 支持 IPv4 / IPv6 · 实时聚合 14 组公开情报',
+      ipPlaceholder: '输入或粘贴 IP（也支持粘贴节点链接或整段文字，自动提取 IP）',
+      btnInspect: '一键检测', btnMyIp: '测我当前IP', btnPaste: '粘贴 IP', btnClear: '清空',
+      btnSourceSettings: '数据源设置',
+      tryPrompt: '第一次用不知道填啥？点一下真机试测：',
+      try1111: '试测 1.1.1.1 (Cloudflare)', try8888: '试测 8.8.8.8 (Google)', tryV6: '试测 IPv6 示例',
+      feat1Title: '14 组实测免密钥公开源',
+      feat1Desc: '自动并行调用 IPQuery、Layer3 Intel（真假家宽/C段代理）、RIPEstat (BGP/RPKI)、RDAP、PeeringDB、Shodan 快照、IPinfo、DoH PTR/DNSBL 与 StopForumSpam。',
+      feat2Title: '透明评分与智能补充',
+      feat2Desc: '绝不伪造分数或把失败记作 0 分。支持一键跳转 Scamalytics、IPdata、ProxyCheck、AbuseIPDB 等专业库，看一眼填数字或整页粘贴即可合并。',
+      feat3Title: '隐私透明 · 离线优先',
+      feat3Desc: '私有/保留地址仅本地识别不发外网；不含广告、统计与私人密钥；内置 Canvas 竖版分享图、Markdown、CSV、JSON 一键导出。',
+      actCopyIp: '复制IP', actMaskOn: '隐藏尾段', actMaskOff: '显示完整IP', actFavOn: '☆ 收藏', actFavOff: '★ 已收藏',
+      actNote: '备注/节点名', actSupp: '补充专业库数据', actRefresh: '强制刷新', actCompact: '复制精简报告',
+      actAiPrompt: '复制 AI 追查指令', actPoster: '生成分享图', actExportMore: '导出文件...',
+      modCheckupTitle: '深度验货画像（真假家宽 · C段邻居 · 部署与路由）',
+      modCheckupSub: '参考 IP-Checkup 多层交叉研判思路（纯本地规则 + 公开数据源，零 AI 消耗），区分登记/路由/部署层与证据把握',
+      modGaugeTitle: '风险仪表盘与专业库评分',
+      btnScoreDetail: '评分详情与公式', btnSuppScores: '补充专业库分数',
+      extStripLabel: '专业风险库一键直达（已自动填入当前 IP，查看分数后可点右上角「补充专业库分数」快速填入）：',
+      modBasicTitle: '基础网络与归属信息', modTagTitle: 'IP 属性标签',
+      legHit: '命中', legClean: '未命中', legSuspect: '疑点/冲突', legUnknown: '未知',
+      modBlTitle: '黑名单及历史滥用记录', btnSuppBl: '补充 AbuseIPDB / CleanTalk',
+      thBlDb: '数据库 / 黑名单', thBlStatus: '当前状态', thBlHits: '命中 / 举报次数', thBlLast: '最近举报 / 特征',
+      thBlType: '滥用类型', thBlHistory: '历史与说明', thBlSource: '数据来源',
+      modAnalysisTitle: '网络属性分析', modAnalysisSub: '基于真实返回字段的本地规则推导',
+      modEvalTitle: '综合评价与使用参考', modEvalSub: '纯本地规则引擎生成（无 AI 参与）',
+      modTelSummary: '数据源请求详情与隐私披露（点击展开查看本次哪些公开服务收到了该 IP 及响应耗时）',
+      batchTitle: '批量 IP 检测与横向对比', batchSubPrefix: '每行一个 IP，或直接粘贴含多个 IP 的文本自动去重；上限', batchConc: '并发',
+      btnPasteText: '粘贴文本', btnBatchStart: '开始批量检测', btnPause: '暂停', btnCancel: '取消',
+      btnRetry: '重试失败项', btnExpCsv: '导出对比 CSV', btnExpJson: '导出对比 JSON',
+      histTitle: '历史查询记录与收藏', btnHistExport: '导出备份 JSON', btnHistImport: '导入备份', btnHistClear: '清空历史',
+      histSearchPh: '搜索 IP、备注、节点名、国家或运营商...', histAll: '全部记录', histFav: '仅看收藏',
+      setAppearTitle: '外观与语言定制', setLangLabel: '界面语言', setLangSub: '支持简体中文 / English / 日本語 / 한국어 自由切换',
+      setThemeLabel: '界面主题模式', setThemeSub: '深色科技风 / 浅色 Fluent 风格',
+      themeDark: '深色模式（默认）', themeLight: '浅色模式',
+      footerMeta: '单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥',
+      footerStar: '⭐ GitHub 开源主页（求 Star）',
+      footerDisclaimer: '注：综合评分、真假家宽倾向、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。',
+      lblLoc: 'IP 归属位置', lblIsp: '运营商', lblType: '真假家宽 / 线路性质', lblScoreBl: '综合评分与黑名单体检',
+      lblAiHead: 'AI 服务可用性参考（基于网络特征）', lblConf: '评价把握', lblTypeConf: '类型把握',
+      btnSwitchPro: '切换到专业模式看全部细节', btnSwitchSimple: '切回小白精简模式',
+      ckIdHead: '🏠 真假家宽研判', ckCSegHead: '🏘️ C段同段环境 & 共享', ckDeployHead: '🔍 被动部署旁证 (Shodan)', ckRouteHead: '🧭 路由稳定与 ASN 业务',
+      gComposite: '综合信誉分', gIpq: 'IPQuery 风险分', gL3: 'Layer3 风险分', gScam: 'Scamalytics 欺诈分',
+      gIpdata: 'IPdata 信任分', gProxy: 'ProxyCheck 风险分', gAbuse: 'AbuseIPDB 置信度',
+      na: '暂无数据', pendingSupp: '待补充', btnDetail: '评分详情', btnQuery: '点击查询', btnEdit: '修改',
+      blAllClean: '✓ 已自动排查 {n} 个公开反垃圾 / 反攻击黑名单，全部安全无命中',
+      blAllCleanSub: '未发现历史垃圾邮件、僵尸网络或恶意扫描记录。',
+      blExpand: '展开黑名单明细', blCollapse: '收起黑名单明细',
+      optTitleUnlocked: '已解锁综合信誉分（{s} 分），还可继续补充更多专业库',
+      optTitleLocked: '（可选进阶）想测得更准、解锁综合打分？',
+      optSub: '点右边按钮挑任意 1 个网站看一眼数字填进去就行，完全不用复制粘贴！',
+      optBtn: '看一眼填数字（可选）',
+      basicExpand: '展开其余 10 项网络技术参数（ASN / RPKI / CIDR 等）', basicCollapse: '收起网络技术参数',
+      tagsExpand: '展开其余 {n} 项暂无数据的标签', tagsCollapse: '收起暂无数据的灰色标签',
+      unknown: '未知', queryTime: '查询时间',
+      stHit: '命中在列', stClean: '未命中', stNa: '不适用', stErr: '查询异常',
+      confHigh: '高', confMed: '中', confLow: '低',
+      aiGoodBadge: 'AI 友好度较高', aiMedBadge: 'AI 可用性中等（机房/VPN 特征）', aiLowBadge: 'AI 友好度偏低', aiNaBadge: '无法评估',
+      aiGoodTxt: '未见黑名单、代理及机房标记且基础风险较低，正常访问 AI 服务触发额外风控的概率较低（具体可用性仍受地区政策与平台实时策略影响）。',
+      aiMedTxt: '公开黑名单干净，但带有机房/云服务商或 VPN 特征，访问对机房段敏感的 AI 平台时偶发人机验证或频控（具体能否使用取决于平台实时策略与地区限制）。',
+      aiLowTxt: '存在黑名单、公开/机房代理或高风险匿名标记，使用主流 AI 平台时触发验证码、降智、封号风控或拒绝访问的概率较高（基于网络特征参考，非实测解锁）。',
+      aiNaTxt: '未获取到有效公开数据，请恢复网络后重试，或点击补充专业库分数。',
+      gaugesSub: '风险分越接近 0 越干净；综合信誉分需至少 2 个独立评分源才会计算（不填也不影响查看上方体检结论）',
+      tagDetailHint: '点击任意标签查看具体来源。接口未返回的字段一律归为“未知”，绝不当作未命中。',
+      vCleanDc: '基础偏干净 · 机房 IP', vCleanDcHead: '公开黑名单无命中，但属于商业机房/云节点线路',
+      vGood: '整体表现良好', vGoodHead: '未见机房/代理与黑名单命中，基础网络环境较干净',
+      vProxy: '存在代理 / 共享特征', vProxyHead: '检测到 VPN / 代理或中度风险信号，日常访问可能更易弹验证码',
+      vDanger: '高风险警示', vDangerHead: '存在明显高危风险标记或黑名单命中，容易触发拦截或验证',
+      vFail: '检测未完成', vFailHead: '自动数据源未返回结果，请检查网络或手动补充',
+      idAnycast: '机房 / Anycast 基础设施', idDc: '商业机房 / 数据中心 IP', idDcProxy: '机房代理出口 (Datacenter Proxy)',
+      idIspProxy: '疑似伪家宽 (ISP Proxy)', idRes: '真家宽倾向 (Residential)', idMobile: '移动蜂窝网络 (Mobile)',
+      idTor: 'Tor 匿名出口', idIspUnv: '宽带运营商段（家宽/专线未证实）', idUnknown: 'ISP / 网络归属待进一步证实',
+      cSegQuiet: '同 /24 代理出口：0 个（较安静）', cSegSome: '同 /24 代理出口：{n} 个（常驻 {a}）', cSegDense: '同 /24 代理密集：{n} 个（常驻 {a}）', cSegNa: '暂无 C 段同段数据',
+      depPorts: '历史快照开放 {n} 个端口', depNone: 'Shodan 历史库未收录', depEmpty: '已被 Shodan 收录（无开放端口）',
+      rtStable: '路由形态：稳定 (stable)', rtRot: '路由形态：轮换波动 (rotating)',
+      blLineClean: '{n} 个公开黑名单全部安全', blLineHit: '命中 {n} 项黑名单',
+      fIp: 'IP 地址', fCountry: '国家及地区', fCity: '城市 / 区域', fIsp: 'ISP 运营商', fNetType: '网络类型', fTime: '查询时间',
+      fTz: '时区', fAsn: 'ASN 自治系统号', fOrg: '网络组织名称', fRir: 'IP 注册机构 (RIR)', fBgp: 'BGP 广播机构', fCidr: 'CIDR 网段', fPtr: 'PTR 反向解析', fRpki: 'RPKI 路由状态', fVer: 'IP 版本', fAbuse: '滥用联系邮箱 / 注册日期',
+      riskLow: '风险极低 ({n}/100)', riskModLow: '风险较低 ({n}/100)', riskMed: '中等风险 ({n}/100)', riskHigh: '较高风险 ({n}/100)',
+      tierS: '👑 夯', tierA: '🔥 顶级', tierB: '🏅 人上人', tierC: '🗿 NPC', tierD: '💩 拉完了'
+    },
+    en: {
+      pageTitle: 'Rikka IP Inspector V1.3 · Standalone IP Quality & Reputation Tool',
+      brandSub: 'Standalone Local IP Inspector',
+      navInspector: 'Inspector', navBatch: 'Batch', navHistory: 'History', navSettings: 'Settings',
+      modeSimple: 'Simple', modePro: 'Pro',
+      starShort: 'Star', starTooltip: 'Free & Open Source — please give a free Star on GitHub if helpful!',
+      ossStarBanner: '⭐ Free & Open Source, zero ads & zero backend — if you find it useful, please give it a free Star on GitHub!',
+      ossStarCta: 'Star on GitHub ↗',
+      heroHeading: 'Multi-Source Public IP Quality & Risk Inspector',
+      heroDesc: 'No API Key · 100% Local Scoring & Reports · IPv4 / IPv6 · 14 Verified Public Intelligence Sources',
+      ipPlaceholder: 'Enter or paste IPv4 / IPv6 (auto-extracts IPs from noisy text or node links)',
+      btnInspect: 'Inspect', btnMyIp: 'My IP', btnPaste: 'Paste IP', btnClear: 'Clear',
+      btnSourceSettings: 'Sources',
+      tryPrompt: 'First time here? Try a real live lookup:',
+      try1111: 'Try 1.1.1.1 (Cloudflare)', try8888: 'Try 8.8.8.8 (Google)', tryV6: 'Try IPv6 Sample',
+      feat1Title: '14 Keyless Public Sources',
+      feat1Desc: 'Queries IPQuery, Layer3 Intel (ISP Proxy / /24 map), RIPEstat (BGP/RPKI), RDAP, PeeringDB, Shodan snapshot, IPinfo, DoH PTR/DNSBL & StopForumSpam.',
+      feat2Title: 'Transparent Scoring & Supplement',
+      feat2Desc: 'Never fabricates scores or treats failures as 0. Quick links + guided numeric input & paste parser for Scamalytics, IPdata, ProxyCheck & AbuseIPDB.',
+      feat3Title: 'Privacy-First & Offline-Ready',
+      feat3Desc: 'Private/reserved IPs never leave your device. Zero ads, zero tracking, zero private keys. Export PNG poster, Markdown, CSV & JSON locally.',
+      actCopyIp: 'Copy IP', actMaskOn: 'Mask IP', actMaskOff: 'Show Full IP', actFavOn: '☆ Star IP', actFavOff: '★ Starred',
+      actNote: 'Note / Label', actSupp: 'Supplement Scores', actRefresh: 'Refresh', actCompact: 'Copy Summary',
+      actAiPrompt: 'Copy AI Prompt', actPoster: 'Share Poster', actExportMore: 'Export...',
+      modCheckupTitle: 'Deep Checkup Profile (Residential vs Hosting · /24 Neighbors · Exposure · Routing)',
+      modCheckupSub: 'Multi-layer local heuristics inspired by IP-Checkup (zero AI tokens used), separating registry, routing, and deployment clues',
+      modGaugeTitle: 'Risk Gauges & Reputation Scores',
+      btnScoreDetail: 'Score Formula', btnSuppScores: 'Add Pro Scores',
+      extStripLabel: 'One-click Pro Risk DB Lookup (pre-filled with target IP; add observed scores via button above):',
+      modBasicTitle: 'Basic Network & Ownership', modTagTitle: 'IP Attribute Tags',
+      legHit: 'Risk Hit', legClean: 'Clean', legSuspect: 'Conflict/Suspect', legUnknown: 'Unknown',
+      modBlTitle: 'Blacklists & Abuse History', btnSuppBl: 'Add AbuseIPDB / CleanTalk',
+      thBlDb: 'Database / Blacklist', thBlStatus: 'Status', thBlHits: 'Hits / Reports', thBlLast: 'Last Seen',
+      thBlType: 'Abuse Type', thBlHistory: 'Details', thBlSource: 'Source',
+      modAnalysisTitle: 'Network Attribute Analysis', modAnalysisSub: 'Evidence-backed local rules',
+      modEvalTitle: 'Comprehensive Evaluation', modEvalSub: 'Pure local rule engine (No AI)',
+      modTelSummary: 'Data Source Telemetry & Privacy Disclosure (click to inspect latency and endpoints)',
+      batchTitle: 'Batch IP Inspection & Comparison', batchSubPrefix: 'One IP per line or paste mixed text to auto-dedup; Max', batchConc: 'Concurrency',
+      btnPasteText: 'Paste Text', btnBatchStart: 'Start Batch', btnPause: 'Pause', btnCancel: 'Cancel',
+      btnRetry: 'Retry Failed', btnExpCsv: 'Export CSV', btnExpJson: 'Export JSON',
+      histTitle: 'History & Favorites', btnHistExport: 'Export Backup', btnHistImport: 'Import Backup', btnHistClear: 'Clear History',
+      histSearchPh: 'Search IP, note, label, country or ISP...', histAll: 'All Records', histFav: 'Favorites Only',
+      setAppearTitle: 'Appearance & Language', setLangLabel: 'Interface Language', setLangSub: 'Switch freely between 中文 / English / 日本語 / 한국어',
+      setThemeLabel: 'Color Theme', setThemeSub: 'Dark Tech / Light Fluent',
+      themeDark: 'Dark Mode (Default)', themeLight: 'Light Mode',
+      footerMeta: 'Single-File Standalone · Free & Open Source · Zero AI · Zero Keys',
+      footerStar: '⭐ Star on GitHub',
+      footerDisclaimer: 'Note: Composite scores, residential tendencies, and AI usability references are generated locally from public signals and do not guarantee live service access.',
+      lblLoc: 'Location', lblIsp: 'ISP', lblType: 'IP Type / Residential Check', lblScoreBl: 'Score & Blacklists',
+      lblAiHead: 'AI Service Usability Reference (Network Signals)', lblConf: 'Confidence', lblTypeConf: 'Type Confidence',
+      btnSwitchPro: 'Switch to Pro Mode', btnSwitchSimple: 'Switch to Simple Mode',
+      ckIdHead: '🏠 Residential vs Hosting', ckCSegHead: '🏘️ /24 Subnet Neighbors & Sharing', ckDeployHead: '🔍 Passive Exposure (Shodan)', ckRouteHead: '🧭 Routing & ASN Business',
+      gComposite: 'Composite Score', gIpq: 'IPQuery Risk', gL3: 'Layer3 Risk', gScam: 'Scamalytics Fraud',
+      gIpdata: 'IPdata Trust', gProxy: 'ProxyCheck Risk', gAbuse: 'AbuseIPDB Conf.',
+      na: 'No Data', pendingSupp: 'Need ≥2', btnDetail: 'Details', btnQuery: 'Check ↗', btnEdit: 'Edit',
+      blAllClean: '✓ Checked {n} public anti-spam / anti-attack blacklists — all clean (0 hits)',
+      blAllCleanSub: 'No active spam, botnet, or brute-force blacklist hits found.',
+      blExpand: 'Show Details', blCollapse: 'Hide Details',
+      optTitleUnlocked: 'Composite Score Unlocked ({s}/100) — optionally add more Pro DBs',
+      optTitleLocked: '(Optional) Want deeper cross-verification & composite score?',
+      optSub: 'Open any pro site and type 1 score number — no copy-pasting required!',
+      optBtn: 'Quick Score Entry',
+      basicExpand: 'Show 10 More Technical Fields (ASN / RPKI / CIDR)', basicCollapse: 'Hide Technical Fields',
+      tagsExpand: 'Show {n} Unknown Attribute Tags', tagsCollapse: 'Hide Unknown Tags',
+      unknown: 'Unknown', queryTime: 'Checked At',
+      stHit: 'Listed', stClean: 'Clean', stNa: 'N/A', stErr: 'Error',
+      confHigh: 'High', confMed: 'Medium', confLow: 'Low',
+      aiGoodBadge: 'High AI Friendliness', aiMedBadge: 'Moderate (Hosting / VPN Signal)', aiLowBadge: 'Low AI Friendliness', aiNaBadge: 'Insufficient Data',
+      aiGoodTxt: 'No blacklist, proxy, or datacenter flags detected with low baseline risk; lower risk of extra CAPTCHA/blocks on AI platforms (subject to regional & live policies).',
+      aiMedTxt: 'Public blacklists are clean, but datacenter/cloud or VPN traits were detected; AI platforms sensitive to hosting ranges may trigger extra CAPTCHA or rate limits.',
+      aiLowTxt: 'Blacklist hits, datacenter/public proxy, or high-risk anonymizer signals detected; higher likelihood of strict verification, throttling, or blocks on AI platforms.',
+      aiNaTxt: 'Insufficient public data retrieved; check your connection or supplement pro scores manually.',
+      gaugesSub: 'Closer to 0 risk is cleaner. Local composite score requires ≥2 independent numeric sources.',
+      tagDetailHint: 'Click any tag to inspect source evidence. Unreturned fields stay gray ("Unknown") and are never treated as clean.',
+      vCleanDc: 'Clean Baseline · Hosting IP', vCleanDcHead: '0 public blacklist hits, but identified as a commercial datacenter / cloud IP',
+      vGood: 'Clean Overall', vGoodHead: 'No hosting, proxy, or public blacklist hits detected',
+      vProxy: 'Proxy / Shared Signals', vProxyHead: 'VPN, proxy, or moderate risk traits detected; CAPTCHA may occur more often',
+      vDanger: 'High Risk Alert', vDangerHead: 'Blacklist hits or severe risk traits detected; high chance of blocks or verification',
+      vFail: 'Incomplete Check', vFailHead: 'Auto sources failed; check connectivity or add pro scores manually',
+      idAnycast: 'Hosting / Anycast Infrastructure', idDc: 'Commercial Datacenter / Hosting IP', idDcProxy: 'Datacenter Proxy Exit',
+      idIspProxy: 'Suspected ISP Proxy', idRes: 'Residential Tendency', idMobile: 'Mobile Carrier Network',
+      idTor: 'Tor Exit Node', idIspUnv: 'ISP Range (Unverified Residential/Business)', idUnknown: 'Unconfirmed Network Type',
+      cSegQuiet: '/24 Proxy Exits: 0 (Quiet)', cSegSome: '/24 Proxy Exits: {n} (Always-on {a})', cSegDense: '/24 Dense Proxies: {n} (Always-on {a})', cSegNa: 'No /24 Subnet Data',
+      depPorts: '{n} Open Ports in Passive Snapshot', depNone: 'Not Indexed by Shodan', depEmpty: 'Indexed by Shodan (0 Ports)',
+      rtStable: 'Routing: Stable', rtRot: 'Routing: Rotating',
+      blLineClean: 'All {n} public blacklists clean', blLineHit: 'Listed on {n} blacklist(s)',
+      fIp: 'IP Address', fCountry: 'Country / Region', fCity: 'City / Region', fIsp: 'ISP', fNetType: 'Network Type', fTime: 'Checked At',
+      fTz: 'Timezone', fAsn: 'ASN', fOrg: 'Organization', fRir: 'Registry (RIR)', fBgp: 'BGP Announcer', fCidr: 'CIDR Prefix', fPtr: 'Reverse DNS (PTR)', fRpki: 'RPKI Status', fVer: 'IP Version', fAbuse: 'Abuse Contact / Reg. Date',
+      riskLow: 'Very Low Risk ({n}/100)', riskModLow: 'Low Risk ({n}/100)', riskMed: 'Medium Risk ({n}/100)', riskHigh: 'High Risk ({n}/100)',
+      tierS: '👑 S-Tier', tierA: '🔥 A-Tier', tierB: '🏅 B-Tier', tierC: '🗿 C-Tier', tierD: '⚠️ D-Tier'
+    },
+    ja: {
+      pageTitle: 'Rikka IP Inspector V1.3 · 凛花 IP インスペクター',
+      brandSub: 'ローカル完結型 IP 品質チェッカー',
+      navInspector: '単一IP検査', navBatch: '一括検査', navHistory: '履歴', navSettings: '設定',
+      modeSimple: '初心者モード', modePro: 'プロモード',
+      starShort: 'Star 応援', starTooltip: '無料オープンソース — 役に立ったら GitHub で無料の Star をお願いします！',
+      ossStarBanner: '⭐ 本ツールは完全無料・オープンソース・広告なしです。気に入ったら GitHub で無料の Star をお願いします！',
+      ossStarCta: 'GitHub で Star ↗',
+      heroHeading: 'マルチソース公開 IP 品質・リスク診断',
+      heroDesc: 'APIキー不要 · 完全ローカル計算 · IPv4 / IPv6 対応 · 14 種の公開インテリジェンスを並列照会',
+      ipPlaceholder: 'IPv4 / IPv6 を入力または貼り付け（ノードリンクや雑多な文章から自動抽出）',
+      btnInspect: '今すぐ診断', btnMyIp: '現在のIPを診断', btnPaste: 'IPを貼付', btnClear: 'クリア',
+      btnSourceSettings: 'データソース設定',
+      tryPrompt: '初めての方はお試し診断：',
+      try1111: '1.1.1.1 を試す (Cloudflare)', try8888: '8.8.8.8 を試す (Google)', tryV6: 'IPv6 サンプルを試す',
+      feat1Title: '14 種のキー不要公開ソース',
+      feat1Desc: 'IPQuery、Layer3 Intel（住宅/偽住宅判定・/24近隣）、RIPEstat (BGP/RPKI)、RDAP、PeeringDB、Shodan、IPinfo、DoH PTR/DNSBL 等を自動照会。',
+      feat2Title: '透明なスコアと簡単補足',
+      feat2Desc: '取得失敗を0点扱いにせず正確に開示。Scamalytics・IPdata・ProxyCheck・AbuseIPDB も数値1つ入力または全選択貼付で統合可能。',
+      feat3Title: 'プライバシー重視・オフライン動作',
+      feat3Desc: 'プライベートIPは外部送信しません。広告・追跡・秘密キーなし。縦長PNG共有画像・Markdown・CSV・JSON をローカル出力。',
+      actCopyIp: 'IPコピー', actMaskOn: '末尾を隠す', actMaskOff: '完全表示', actFavOn: '☆ お気に入り', actFavOff: '★ 登録済',
+      actNote: 'メモ/ノード名', actSupp: '専門DB補足', actRefresh: '再取得', actCompact: '要約コピー',
+      actAiPrompt: 'AI調査プロンプト', actPoster: '共有画像を作成', actExportMore: 'エクスポート...',
+      modCheckupTitle: '詳細プロファイル（真偽住宅判定 · /24近隣 · 公開ポート · ルーティング）',
+      modCheckupSub: 'IP-Checkup の多層検証アプローチを純ローカルルールで実装（AIトークン消費ゼロ）',
+      modGaugeTitle: 'リスクゲージ & 専門スコア',
+      btnScoreDetail: '算出式と詳細', btnSuppScores: '専門スコアを補足',
+      extStripLabel: '専門リスクDBワンクリック照会（対象IP入力済・確認後に右上から数値を補足できます）：',
+      modBasicTitle: '基本ネットワーク・帰属情報', modTagTitle: 'IP 属性タグ',
+      legHit: 'リスク検出', legClean: '安全', legSuspect: '競合/疑義', legUnknown: '不明',
+      modBlTitle: 'ブラックリスト & 悪用履歴', btnSuppBl: 'AbuseIPDB / CleanTalk 補足',
+      thBlDb: 'データベース / RBL', thBlStatus: '状態', thBlHits: '検出/報告数', thBlLast: '最終確認',
+      thBlType: '悪用種別', thBlHistory: '詳細', thBlSource: '出典',
+      modAnalysisTitle: 'ネットワーク属性分析', modAnalysisSub: '取得データに基づくローカル推論',
+      modEvalTitle: '総合評価と利用ガイド', modEvalSub: 'ローカルルールエンジン生成（AI不使用）',
+      modTelSummary: 'データソース通信詳細とプライバシー開示（クリックで各APIの応答時間を表示）',
+      batchTitle: '一括 IP 診断・比較', batchSubPrefix: '1行1IP、または複数IPを含むテキストを貼付で自動重複排除；上限', batchConc: '同時実行',
+      btnPasteText: 'テキスト貼付', btnBatchStart: '一括診断開始', btnPause: '一時停止', btnCancel: '中止',
+      btnRetry: '失敗を再試行', btnExpCsv: 'CSV出力', btnExpJson: 'JSON出力',
+      histTitle: '診断履歴 & お気に入り', btnHistExport: 'バックアップ出力', btnHistImport: 'バックアップ読込', btnHistClear: '履歴を全削除',
+      histSearchPh: 'IP・メモ・ノード名・国・ISP で検索...', histAll: 'すべて表示', histFav: 'お気に入りのみ',
+      setAppearTitle: '外観と言語設定', setLangLabel: '表示言語', setLangSub: '简体中文 / English / 日本語 / 한국어 を自由に切替',
+      setThemeLabel: 'カラーテーマ', setThemeSub: 'ダーク / ライト 切替',
+      themeDark: 'ダークモード（既定）', themeLight: 'ライトモード',
+      footerMeta: '単一HTML完結 · 無料オープンソース · AI不使用 · APIキー不要',
+      footerStar: '⭐ GitHub で Star する',
+      footerDisclaimer: '注：総合スコア・住宅傾向・AI利用参考は公開ネットワーク特徴に基づくローカル判定であり、特定サービスの利用可否を保証するものではありません。',
+      lblLoc: '所在地', lblIsp: 'ISP', lblType: '回線種別 / 住宅判定', lblScoreBl: 'スコア & ブラックリスト',
+      lblAiHead: 'AI サービス利用しやすさ参考（ネットワーク特徴ベース）', lblConf: '判定確度', lblTypeConf: '種別確度',
+      btnSwitchPro: 'プロモードで全詳細を見る', btnSwitchSimple: '初心者モードへ戻す',
+      ckIdHead: '🏠 住宅 / データセンター判定', ckCSegHead: '🏘️ /24 近隣環境 & 共有', ckDeployHead: '🔍 パッシブ露出 (Shodan)', ckRouteHead: '🧭 ルーティング & ASN業種',
+      gComposite: '総合信頼スコア', gIpq: 'IPQuery リスク', gL3: 'Layer3 リスク', gScam: 'Scamalytics 詐欺',
+      gIpdata: 'IPdata 信頼度', gProxy: 'ProxyCheck リスク', gAbuse: 'AbuseIPDB 確信度',
+      na: 'データなし', pendingSupp: '要2ソース', btnDetail: '詳細', btnQuery: '照会 ↗', btnEdit: '編集',
+      blAllClean: '✓ 公開ブラックリスト {n} 種を自動チェック済：すべてクリーン（検出0件）',
+      blAllCleanSub: 'スパム・ボットネット・不正攻撃リストへの登録は確認されませんでした。',
+      blExpand: '詳細を表示', blCollapse: '詳細を隠す',
+      optTitleUnlocked: '総合スコア解放済（{s} 点）— さらに専門DBを追加可能',
+      optTitleLocked: '（任意）さらに高精度な総合スコアを算出しますか？',
+      optSub: 'サイトを開いて数値を1つ入力するだけ。全文コピー不要です！',
+      optBtn: '数値1つで簡単補足',
+      basicExpand: '残り 10 項目の技術情報（ASN / RPKI / CIDR 等）を展開', basicCollapse: '技術情報を折りたたむ',
+      tagsExpand: 'データなしのタグ {n} 件を展開', tagsCollapse: '不明タグを隠す',
+      unknown: '不明', queryTime: '診断時刻',
+      stHit: '登録あり', stClean: '未登録', stNa: '対象外', stErr: '取得エラー',
+      confHigh: '高', confMed: '中', confLow: '低',
+      aiGoodBadge: 'AI 親和性：高め', aiMedBadge: 'AI 親和性：中（DC / VPN特徴）', aiLowBadge: 'AI 親和性：低め', aiNaBadge: '判定不可',
+      aiGoodTxt: 'ブラックリスト・プロキシ・データセンター判定がなく基本リスクも低いため、AIサービス利用時の追加認証リスクは比較的低めです（地域制限や最新方針を除く）。',
+      aiMedTxt: '公開ブラックリストはクリーンですが、データセンターまたはVPN特徴が検出されました。DC帯域に厳しいAIサービスではCAPTCHAや制限が発生する場合があります。',
+      aiLowTxt: 'ブラックリスト登録・公開/DCプロキシ・高リスク匿名化特徴が検出されました。主要AIプラットフォームで認証強化や利用制限を受ける可能性が高めです。',
+      aiNaTxt: '有効な公開データが取得できませんでした。通信環境を確認するか専門スコアを手動補足してください。',
+      gaugesSub: 'リスクスコアは0に近いほどクリーンです。総合スコアは独立した2ソース以上から算出されます。',
+      tagDetailHint: 'タグをクリックすると出典と根拠を表示します。未返却項目はグレー（不明）のまま保持されます。',
+      vCleanDc: '基本クリーン · DC/クラウドIP', vCleanDcHead: '公開ブラックリスト未登録ですが、データセンター/クラウド回線と判定されました',
+      vGood: '全体的に良好', vGoodHead: 'DC・プロキシ・ブラックリスト検出なし、クリーンな回線状態です',
+      vProxy: 'プロキシ / 共有特徴あり', vProxyHead: 'VPN・プロキシまたは中程度のリスク特徴を検出。CAPTCHAが出やすい可能性があります',
+      vDanger: '高リスク警告', vDangerHead: 'ブラックリスト登録または重大なリスク特徴あり。アクセス制限の恐れがあります',
+      vFail: '取得未完了', vFailHead: '自動取得に失敗しました。通信環境を確認するか手動補足してください',
+      idAnycast: 'DC / Anycast インフラ', idDc: '商用データセンター / ホスティング', idDcProxy: 'データセンタープロキシ出口',
+      idIspProxy: '偽住宅IP疑い (ISP Proxy)', idRes: '住宅回線傾向 (Residential)', idMobile: 'モバイル回線 (Mobile)',
+      idTor: 'Tor 出口ノード', idIspUnv: 'ISP帯域（住宅/法人未確認）', idUnknown: '回線種別未確認',
+      cSegQuiet: '同 /24 プロキシ出口：0 件（静穏）', cSegSome: '同 /24 プロキシ出口：{n} 件（常駐 {a}）', cSegDense: '同 /24 プロキシ密集：{n} 件（常駐 {a}）', cSegNa: '/24 近隣データなし',
+      depPorts: '履歴スナップショット：{n} ポート開放', depNone: 'Shodan 履歴に未登録', depEmpty: 'Shodan 登録済（開放ポートなし）',
+      rtStable: 'ルート状態：安定 (stable)', rtRot: 'ルート状態：変動あり (rotating)',
+      blLineClean: '公開ブラックリスト {n} 種すべて安全', blLineHit: 'ブラックリスト {n} 件に登録あり',
+      fIp: 'IP アドレス', fCountry: '国・地域', fCity: '都市・地域', fIsp: 'ISP 事業者', fNetType: '回線種別', fTime: '診断時刻',
+      fTz: 'タイムゾーン', fAsn: 'ASN 番号', fOrg: '組織名', fRir: '登録機関 (RIR)', fBgp: 'BGP 広報組織', fCidr: 'CIDR プレフィックス', fPtr: '逆引き (PTR)', fRpki: 'RPKI 状態', fVer: 'IP バージョン', fAbuse: '不正連絡先 / 登録日',
+      riskLow: 'リスク極低 ({n}/100)', riskModLow: 'リスク低め ({n}/100)', riskMed: '中程度リスク ({n}/100)', riskHigh: '高リスク ({n}/100)',
+      tierS: '👑 Sランク', tierA: '🔥 Aランク', tierB: '🏅 Bランク', tierC: '🗿 Cランク', tierD: '⚠️ 要注意'
+    },
+    ko: {
+      pageTitle: 'Rikka IP Inspector V1.3 · 로컬 독립형 IP 품질 검사기',
+      brandSub: '로컬 독립 실행형 IP 품질 검사기',
+      navInspector: '단일 IP 검사', navBatch: '일괄 검사', navHistory: '기록', navSettings: '설정',
+      modeSimple: '입문자 모드', modePro: '전문가 모드',
+      starShort: 'Star 응원', starTooltip: '무료 오픈소스 — 유용하셨다면 GitHub에서 무료 Star를 눌러주세요!',
+      ossStarBanner: '⭐ 이 도구는 완전 무료 오픈소스(광고·서버 없음)입니다. 유용하셨다면 GitHub에서 무료 Star를 눌러 응원해 주세요!',
+      ossStarCta: 'GitHub에서 Star ↗',
+      heroHeading: '멀티소스 공개 IP 품질 및 리스크 검사',
+      heroDesc: 'API 키 불필요 · 100% 로컬 분석 · IPv4 / IPv6 지원 · 14개 검증된 공개 인텔리전스 병렬 조회',
+      ipPlaceholder: 'IPv4 / IPv6 입력 또는 붙여넣기 (노드 링크나 텍스트에서 IP 자동 추출)',
+      btnInspect: '바로 검사', btnMyIp: '내 현재 IP 검사', btnPaste: 'IP 붙여넣기', btnClear: '지우기',
+      btnSourceSettings: '소스 설정',
+      tryPrompt: '처음이신가요? 바로 테스트해 보세요:',
+      try1111: '1.1.1.1 테스트 (Cloudflare)', try8888: '8.8.8.8 테스트 (Google)', tryV6: 'IPv6 샘플 테스트',
+      feat1Title: '14개 무키(Keyless) 공개 소스',
+      feat1Desc: 'IPQuery, Layer3 Intel(주거/호스팅 판별·/24 대역), RIPEstat(BGP/RPKI), RDAP, PeeringDB, Shodan 스냅샷, IPinfo, DoH PTR/DNSBL, StopForumSpam 자동 조회.',
+      feat2Title: '투명한 점수 & 간편 보완',
+      feat2Desc: '조회 실패를 절대 0점으로 처리하지 않습니다. Scamalytics·IPdata·ProxyCheck·AbuseIPDB도 숫자 하나 입력 또는 전체 붙여넣기로 통합 가능.',
+      feat3Title: '프라이버시 우선 · 오프라인 지원',
+      feat3Desc: '사설/예약 IP는 외부로 전송되지 않습니다. 광고·추적·개인키 없음. 세로형 PNG 공유 이미지, Markdown, CSV, JSON 로컬 내보내기 지원.',
+      actCopyIp: 'IP 복사', actMaskOn: '끝자리 숨김', actMaskOff: '전체 표시', actFavOn: '☆ 즐겨찾기', actFavOff: '★ 즐겨찾기됨',
+      actNote: '메모/노드명', actSupp: '전문 DB 보완', actRefresh: '새로고침', actCompact: '요약 복사',
+      actAiPrompt: 'AI 심층 프롬프트', actPoster: '공유 이미지 생성', actExportMore: '내보내기...',
+      modCheckupTitle: '심층 프로파일 (주거/호스팅 판별 · /24 인접 대역 · 노출 · 라우팅)',
+      modCheckupSub: 'IP-Checkup 다층 교차 검증 로직을 순수 로컬 규칙으로 구현 (AI 토큰 소모 0)',
+      modGaugeTitle: '리스크 게이지 & 전문 DB 점수',
+      btnScoreDetail: '점수 공식 보기', btnSuppScores: '전문 점수 보완',
+      extStripLabel: '전문 리스크 DB 원클릭 조회 (대상 IP 자동 입력, 확인 후 우측 상단에서 숫자 보완):',
+      modBasicTitle: '기본 네트워크 및 소유 정보', modTagTitle: 'IP 속성 태그',
+      legHit: '위험 감지', legClean: '정상', legSuspect: '충돌/의심', legUnknown: '알 수 없음',
+      modBlTitle: '블랙리스트 및 악용 기록', btnSuppBl: 'AbuseIPDB / CleanTalk 보완',
+      thBlDb: '데이터베이스 / RBL', thBlStatus: '상태', thBlHits: '감지/신고 수', thBlLast: '최근 기록',
+      thBlType: '악용 유형', thBlHistory: '상세 내용', thBlSource: '출처',
+      modAnalysisTitle: '네트워크 속성 분석', modAnalysisSub: '실제 반환 필드 기반 로컬 규칙 분석',
+      modEvalTitle: '종합 평가 및 활용 참고', modEvalSub: '순수 로컬 규칙 엔진 생성 (AI 미사용)',
+      modTelSummary: '데이터 소스 응답 상세 및 프라이버시 공개 (클릭하여 응답 시간 확인)',
+      batchTitle: '일괄 IP 검사 및 비교', batchSubPrefix: '한 줄에 IP 하나씩 또는 텍스트 붙여넣기 자동 중복 제거; 최대', batchConc: '동시 실행',
+      btnPasteText: '텍스트 붙여넣기', btnBatchStart: '일괄 검사 시작', btnPause: '일시정지', btnCancel: '취소',
+      btnRetry: '실패 재시도', btnExpCsv: 'CSV 내보내기', btnExpJson: 'JSON 내보내기',
+      histTitle: '검사 기록 및 즐겨찾기', btnHistExport: '백업 내보내기', btnHistImport: '백업 가져오기', btnHistClear: '기록 전체 삭제',
+      histSearchPh: 'IP, 메모, 노드명, 국가, 통신사 검색...', histAll: '전체 기록', histFav: '즐겨찾기만',
+      setAppearTitle: '테마 및 언어 설정', setLangLabel: '표시 언어', setLangSub: '简体中文 / English / 日本語 / 한국어 자유 전환',
+      setThemeLabel: '테마 모드', setThemeSub: '다크 테크 / 라이트 플루언트',
+      themeDark: '다크 모드 (기본)', themeLight: '라이트 모드',
+      footerMeta: '단일 HTML 독립 실행 · 무료 오픈소스 · AI 미사용 · API 키 불필요',
+      footerStar: '⭐ GitHub에서 Star 누르기',
+      footerDisclaimer: '참고: 종합 점수, 주거용 성향 및 AI 활용 참고는 공개 네트워크 특징 기반의 로컬 분석이며 특정 서비스의 실시간 접속을 보장하지 않습니다.',
+      lblLoc: '위치', lblIsp: '통신사 (ISP)', lblType: '회선 유형 / 주거 판별', lblScoreBl: '점수 & 블랙리스트',
+      lblAiHead: 'AI 서비스 친화도 참고 (네트워크 특징 기반)', lblConf: '평가 신뢰도', lblTypeConf: '유형 신뢰도',
+      btnSwitchPro: '전문가 모드로 전체 보기', btnSwitchSimple: '입문자 모드로 전환',
+      ckIdHead: '🏠 주거 / 데이터센터 판별', ckCSegHead: '🏘️ /24 인접 대역 & 공유', ckDeployHead: '🔍 패시브 노출 (Shodan)', ckRouteHead: '🧭 라우팅 & ASN 업종',
+      gComposite: '종합 신뢰 점수', gIpq: 'IPQuery 리스크', gL3: 'Layer3 리스크', gScam: 'Scamalytics 사기',
+      gIpdata: 'IPdata 신뢰도', gProxy: 'ProxyCheck 리스크', gAbuse: 'AbuseIPDB 악용률',
+      na: '데이터 없음', pendingSupp: '2개 이상 필요', btnDetail: '상세', btnQuery: '조회 ↗', btnEdit: '수정',
+      blAllClean: '✓ 공개 스팸/공격 블랙리스트 {n}개 자동 검사 완료 — 모두 안전 (0건 감지)',
+      blAllCleanSub: '스팸, 봇넷 또는 무차별 대입 공격 블랙리스트 기록이 발견되지 않았습니다.',
+      blExpand: '상세 펼치기', blCollapse: '상세 접기',
+      optTitleUnlocked: '종합 점수 활성화됨 ({s}점) — 전문 DB 추가 가능',
+      optTitleLocked: '(선택) 더 정확한 종합 점수를 확인하시겠습니까?',
+      optSub: '원하는 사이트를 열어 숫자 1개만 입력하면 됩니다. 복사·붙여넣기 불필요!',
+      optBtn: '숫자 1개로 간편 보완',
+      basicExpand: '나머지 10개 기술 항목 펼치기 (ASN / RPKI / CIDR)', basicCollapse: '기술 항목 접기',
+      tagsExpand: '데이터 없는 태그 {n}개 펼치기', tagsCollapse: '알 수 없는 태그 숨기기',
+      unknown: '알 수 없음', queryTime: '검사 시각',
+      stHit: '감지됨', stClean: '정상', stNa: '해당 없음', stErr: '조회 오류',
+      confHigh: '높음', confMed: '보통', confLow: '낮음',
+      aiGoodBadge: 'AI 친화도 높음', aiMedBadge: 'AI 활용 보통 (호스팅/VPN 특징)', aiLowBadge: 'AI 친화도 낮음', aiNaBadge: '평가 불가',
+      aiGoodTxt: '블랙리스트·프록시·데이터센터 기록이 없고 기본 리스크가 낮아 AI 플랫폼 이용 시 추가 보안 검증 가능성이 상대적으로 낮습니다(지역 정책 제외).',
+      aiMedTxt: '공개 블랙리스트는 깨끗하지만 데이터센터/클라우드 또는 VPN 특성이 감지되었습니다. 호스팅 대역에 민감한 AI 서비스에서 캡차나 제한이 발생할 수 있습니다.',
+      aiLowTxt: '블랙리스트 등재, 공개/호스팅 프록시 또는 고위험 익명화 신호가 감지되어 주요 AI 플랫폼에서 보안 인증 강화·제한·차단 가능성이 높습니다.',
+      aiNaTxt: '유효한 공개 데이터를 가져오지 못했습니다. 네트워크를 확인하거나 전문 점수를 수동으로 보완해 주세요.',
+      gaugesSub: '리스크 점수가 0에 가까울수록 안전합니다. 종합 점수는 독립 소스 2개 이상일 때 계산됩니다.',
+      tagDetailHint: '태그를 클릭하면 출처와 근거를 볼 수 있습니다. 미반환 필드는 회색(알 수 없음)으로 유지됩니다.',
+      vCleanDc: '기본 안전 · 호스팅 IP', vCleanDcHead: '공개 블랙리스트 0건이지만 상업용 데이터센터/클라우드 IP로 판별됨',
+      vGood: '전반적으로 양호', vGoodHead: '호스팅·프록시·블랙리스트 감지 없음, 깔끔한 네트워크 환경',
+      vProxy: '프록시 / 공유 특성 감지', vProxyHead: 'VPN·프록시 또는 중간 리스크 신호가 있어 캡차가 자주 뜰 수 있습니다',
+      vDanger: '고위험 경고', vDangerHead: '블랙리스트 등재 또는 심각한 위험 특성이 감지되어 차단 가능성이 높습니다',
+      vFail: '검사 미완료', vFailHead: '자동 소스 조회 실패. 네트워크를 확인하거나 수동 보완해 주세요',
+      idAnycast: '호스팅 / Anycast 인프라', idDc: '상업용 데이터센터 / 호스팅 IP', idDcProxy: '데이터센터 프록시 출구',
+      idIspProxy: '위장 주거용 의심 (ISP Proxy)', idRes: '주거용 회선 성향 (Residential)', idMobile: '모바일 통신망 (Mobile)',
+      idTor: 'Tor 출구 노드', idIspUnv: 'ISP 대역 (주거/기업 미확인)', idUnknown: '회선 유형 미확인',
+      cSegQuiet: '동일 /24 프록시 출구: 0개 (양호)', cSegSome: '동일 /24 프록시 출구: {n}개 (상시 {a})', cSegDense: '동일 /24 프록시 밀집: {n}개 (상시 {a})', cSegNa: '/24 인접 데이터 없음',
+      depPorts: '패시브 스냅샷: 포트 {n}개 노출', depNone: 'Shodan 이력 미등재', depEmpty: 'Shodan 등재 (노출 포트 없음)',
+      rtStable: '라우팅 상태: 안정 (stable)', rtRot: '라우팅 상태: 변동 (rotating)',
+      blLineClean: '공개 블랙리스트 {n}개 모두 안전', blLineHit: '블랙리스트 {n}건 감지됨',
+      fIp: 'IP 주소', fCountry: '국가 / 지역', fCity: '도시 / 지역', fIsp: '통신사 (ISP)', fNetType: '회선 유형', fTime: '검사 시각',
+      fTz: '시간대', fAsn: 'ASN 번호', fOrg: '네트워크 조직', fRir: '등록 기관 (RIR)', fBgp: 'BGP 광고 기관', fCidr: 'CIDR 대역', fPtr: '역방향 DNS (PTR)', fRpki: 'RPKI 상태', fVer: 'IP 버전', fAbuse: '신고 연락처 / 등록일',
+      riskLow: '매우 낮음 ({n}/100)', riskModLow: '낮음 ({n}/100)', riskMed: '보통 ({n}/100)', riskHigh: '높음 ({n}/100)',
+      tierS: '👑 S등급', tierA: '🔥 A등급', tierB: '🏅 B등급', tierC: '🗿 C등급', tierD: '⚠️ 주의'
+    }
+  };
+
+  const ATTR_I18N = {
+    en: { VPN:'VPN', PROXY:'Proxy', TOR:'Tor Exit', DATACENTER:'Datacenter', HOSTING:'Hosting', RESIDENTIAL:'Residential', MOBILE:'Mobile', ANONYMOUS:'Anonymous', 'PRIVACY RELAY':'Privacy Relay', LEASED:'Leased', 'KNOWN ATTACKER':'Known Attacker', 'KNOWN ABUSER':'Known Abuser', THREAT:'Threat', 'POSSIBLE THREAT':'Possible Threat', 'REAL END-USER':'Real End-User', BOT:'Bot', SPAM:'Spam', 'RESIDENTIAL PROXY':'Res. Proxy' },
+    ja: { VPN:'VPN出口', PROXY:'プロキシ', TOR:'Tor出口', DATACENTER:'データセンター', HOSTING:'ホスティング', RESIDENTIAL:'住宅回線', MOBILE:'モバイル', ANONYMOUS:'匿名ネットワーク', 'PRIVACY RELAY':'リレー', LEASED:'リース疑い', 'KNOWN ATTACKER':'既知攻撃元', 'KNOWN ABUSER':'既知悪用元', THREAT:'脅威', 'POSSIBLE THREAT':'潜在脅威', 'REAL END-USER':'一般端末', BOT:'ボット', SPAM:'スパム', 'RESIDENTIAL PROXY':'住宅プロキシ' },
+    ko: { VPN:'VPN 출구', PROXY:'프록시', TOR:'Tor 출구', DATACENTER:'데이터센터', HOSTING:'호스팅', RESIDENTIAL:'주거용 회선', MOBILE:'모바일', ANONYMOUS:'익명 네트워크', 'PRIVACY RELAY':'릴레이', LEASED:'임대 의심', 'KNOWN ATTACKER':'알려진 공격자', 'KNOWN ABUSER':'알려진 악용자', THREAT:'확인된 위협', 'POSSIBLE THREAT':'잠재 위협', 'REAL END-USER':'일반 사용자', BOT:'봇', SPAM:'스팸', 'RESIDENTIAL PROXY':'주거 프록시' }
+  };
+
+  function getLang() {
+    const l = (settings && settings.lang) || 'zh';
+    return I18N[l] ? l : 'zh';
+  }
+
+  function t(key, vars = null) {
+    const lang = getLang();
+    let s = (I18N[lang] && I18N[lang][key]) || I18N.zh[key] || key;
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+    }
+    return s;
+  }
+
+  function attrLocalized(def) {
+    const lang = getLang();
+    if (lang === 'zh') return def.zh;
+    return (ATTR_I18N[lang] && ATTR_I18N[lang][def.key]) || def.key;
+  }
+
+  function confLocalized(zhConf) {
+    if (zhConf === '高') return t('confHigh');
+    if (zhConf === '中') return t('confMed');
+    return t('confLow');
+  }
+
+  /* =========================================================================
    * 2. SAFE DOM & GENERAL UTILITIES
    * ========================================================================= */
   function el(tag, attrs, ...children) {
@@ -2685,11 +3191,19 @@ Confidence of Abuse is 0%</div>
 
   function countryDisplay(cc, rawName) {
     const code = (cc || '').trim().toUpperCase();
-    const zh = COUNTRY_ZH[code];
-    if (zh && rawName && rawName.toLowerCase() !== zh.toLowerCase()) return `${zh} (${code})`;
-    if (zh) return `${zh} (${code})`;
+    const lang = typeof getLang === 'function' ? getLang() : 'zh';
+    if (code && /^[A-Z]{2}$/.test(code)) {
+      if (lang === 'zh' && COUNTRY_ZH[code]) return `${COUNTRY_ZH[code]} (${code})`;
+      try {
+        const loc = lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja-JP' : lang === 'ko' ? 'ko-KR' : 'en-US';
+        const dn = new Intl.DisplayNames([loc], { type: 'region' });
+        const name = dn.of(code);
+        if (name) return `${name} (${code})`;
+      } catch (_) {}
+      if (COUNTRY_ZH[code] && lang === 'zh') return `${COUNTRY_ZH[code]} (${code})`;
+    }
     if (rawName && code) return `${rawName} (${code})`;
-    return rawName || code || '未知';
+    return rawName || code || t('unknown');
   }
 
   function hexToRgbStr(hex) {
@@ -4106,130 +4620,132 @@ Confidence of Abuse is 0%</div>
       : [];
 
     // 1. 真假家宽专项研判 + 类型把握 (高/中/低)
-    let idLabel = 'ISP / 网络归属待进一步证实';
+    let idLabel = t('idUnknown');
     let idTone = 'gray';
     let typeConf = '低';
     const idEvidence = [];
 
     if (attrs.TOR.state === 'hit') {
-      idLabel = 'Tor 匿名出口';
+      idLabel = t('idTor');
       idTone = 'red';
       typeConf = '高';
-      idEvidence.push('命中 Tor 出口标记');
+      idEvidence.push('Tor Exit');
     } else if (l3t === 'datacenter_proxy') {
-      idLabel = '机房代理出口 (Datacenter Proxy)';
+      idLabel = t('idDcProxy');
       idTone = 'red';
       typeConf = '高';
-      idEvidence.push('Layer3 专项归类为 datacenter_proxy');
+      idEvidence.push('Layer3: datacenter_proxy');
     } else if (l3t === 'isp_proxy') {
-      idLabel = '疑似伪家宽 (ISP Proxy)';
+      idLabel = t('idIspProxy');
       idTone = 'yellow';
       typeConf = '中';
-      idEvidence.push('Layer3 专项识别为 isp_proxy（具宽带画像但呈现托管代理特征）');
+      idEvidence.push('Layer3: isp_proxy');
     } else if (l3t === 'mobile' || attrs.MOBILE.state === 'hit') {
-      idLabel = '移动蜂窝网络 (Mobile)';
+      idLabel = t('idMobile');
       idTone = 'green';
       typeConf = (l3t === 'mobile' && attrs.MOBILE.state === 'hit') ? '高' : '中';
-      idEvidence.push('识别为移动运营商蜂窝出口（通常多用户共享 NAT）');
+      idEvidence.push('Mobile Carrier NAT');
     } else if (basic.anycast) {
-      idLabel = '机房 / Anycast 基础设施';
+      idLabel = t('idAnycast');
       idTone = 'accent';
       typeConf = '高';
-      idEvidence.push('IPinfo 标识 Anycast 任播基础设施');
+      idEvidence.push('IPinfo: Anycast');
     } else if (l3t === 'hosting' || (attrs.DATACENTER.state === 'hit' && attrs.HOSTING.state === 'hit')) {
-      idLabel = '商业机房 / 数据中心 IP';
+      idLabel = t('idDc');
       idTone = 'yellow';
       typeConf = (l3t === 'hosting' && attrs.DATACENTER.state === 'hit') ? '高' : '中';
-      idEvidence.push('多源指向 Hosting / Datacenter');
+      idEvidence.push('Hosting / Datacenter');
     } else if (l3t === 'residential' || (attrs.RESIDENTIAL.state === 'hit' && attrs.DATACENTER.state !== 'hit')) {
-      // Check for counter-evidence (server ports / hosting / proxy -> 伪家宽 suspect!)
       if (attrs.HOSTING.state === 'hit' || attrs.PROXY.state === 'hit' || ptrHostClue) {
-        idLabel = '疑似伪家宽 / 代理化家宽';
+        idLabel = t('idIspProxy');
         idTone = 'yellow';
         typeConf = '中';
-        idEvidence.push('具住宅分类但存在托管/代理或服务器命名反证');
+        idEvidence.push('Residential + Hosting/Proxy conflict');
       } else {
-        idLabel = '真家宽倾向 (Residential)';
+        idLabel = t('idRes');
         idTone = 'green';
         typeConf = (pdbType === 'Cable/DSL/ISP' || rdapPoolClue || ptrResClue) ? '中' : '低';
-        idEvidence.push('Layer3/住宅分类倾向宽带，且无托管代理反证（公开情报无法物理验机，仅表倾向，不等于独享）');
+        idEvidence.push('Layer3 / Residential signal');
       }
     } else if (pdbType === 'Cable/DSL/ISP' && attrs.DATACENTER.state === 'clean') {
-      idLabel = '宽带运营商段（家宽/专线未证实）';
+      idLabel = t('idIspUnv');
       idTone = 'green';
       typeConf = '中';
-      idEvidence.push('PeeringDB 显示 ASN 属 Cable/DSL/ISP，且 IPQuery 未标机房');
+      idEvidence.push('PeeringDB: Cable/DSL/ISP');
     } else if (attrs.DATACENTER.state === 'hit' || attrs.HOSTING.state === 'hit') {
-      idLabel = '商业机房 / 云服务商 IP';
+      idLabel = t('idDc');
       idTone = 'yellow';
       typeConf = '中';
-      idEvidence.push('单一或同层数据源指向机房/托管');
+      idEvidence.push('Hosting / Datacenter');
     }
 
-    if (pdbType) idEvidence.push(`PeeringDB ASN 类型: ${pdbType}`);
-    if (rdapPoolClue) idEvidence.push(`RDAP 分配名含宽带池关键词(${basic.rdapNetName})`);
-    if (ptrResClue) idEvidence.push(`PTR 含宽带池命名特征(${basic.ptr})`);
-    if (ptrHostClue) idEvidence.push(`PTR 含托管服务器特征(${basic.ptr})`);
-    if (serverPorts.length > 0) idEvidence.push(`Shodan 快照见服务器端口(${serverPorts.slice(0, 6).join(',')})`);
+    if (pdbType) idEvidence.push(`PeeringDB: ${pdbType}`);
+    if (rdapPoolClue) idEvidence.push(`RDAP Pool: ${basic.rdapNetName}`);
+    if (ptrResClue || ptrHostClue) idEvidence.push(`PTR: ${basic.ptr}`);
+    if (serverPorts.length > 0) idEvidence.push(`Shodan Ports: ${serverPorts.slice(0, 6).join(',')}`);
 
     // 2. C段同段 (/24) 邻居环境 & 共享线索
     const cPrefix = ver === 4 ? r.ip.split('.').slice(0, 3).join('.') + '.0/24' : null;
-    let cSegTitle = '暂无 C 段同段数据';
+    let cSegTitle = t('cSegNa');
     let cSegTone = 'gray';
-    let cSegDesc = ver === 6 ? 'C 段 /24 邻居画像主要面向 IPv4。' : 'Layer3 开放接口未返回同段代理统计。';
+    let cSegDesc = ver === 6 ? 'IPv4 /24 only.' : 'Layer3 Open API';
     if (l3 && l3.proxyMap && typeof l3.proxyMap.exits_24 === 'number') {
       const ex = l3.proxyMap.exits_24;
       const ao = typeof l3.proxyMap.always_on_24 === 'number' ? l3.proxyMap.always_on_24 : 0;
-      const shTxt = l3.sharing ? `；共享标记：${String(l3.sharing).toUpperCase()}` : '；目标独享/共享人数：公开库未知';
       if (ex === 0) {
-        cSegTitle = `同 /24 代理出口：0 个（较安静）`;
+        cSegTitle = t('cSegQuiet');
         cSegTone = 'green';
       } else if (ex <= 5) {
-        cSegTitle = `同 /24 代理出口：${ex} 个（常驻 ${ao}）`;
+        cSegTitle = t('cSegSome', { n: ex, a: ao });
         cSegTone = 'yellow';
       } else {
-        cSegTitle = `同 /24 代理密集：${ex} 个（常驻 ${ao}）`;
+        cSegTitle = t('cSegDense', { n: ex, a: ao });
         cSegTone = 'red';
       }
-      cSegDesc = `网段 ${cPrefix}（Layer3 邻居观测，口径未完全披露）${shTxt}。注：邻居代理统计仅作背景参考，不代表目标本身是代理。`;
+      cSegDesc = getLang() === 'zh'
+        ? `网段 ${cPrefix}（Layer3 邻居观测）${l3.sharing ? '；共享：' + String(l3.sharing).toUpperCase() : ''}。邻居代理仅作背景参考，不代表目标本身是代理。`
+        : `${cPrefix} (Layer3 /24 proxy_map${l3.sharing ? ', sharing: ' + String(l3.sharing).toUpperCase() : ''}). Neighbor exits are background context only.`;
     }
 
     // 3. 暴露部署旁证 (Shodan InternetDB 被动快照 + PTR)
-    let deployTitle = '未见明显服务器端口暴露';
+    let deployTitle = t('depNone');
     let deployTone = 'gray';
-    let deployDesc = '无 Shodan 历史快照数据。';
+    let deployDesc = 'Shodan InternetDB';
     let ports = [];
     if (shodan) {
       if (shodan.indexed) {
         ports = shodan.ports || [];
-        deployTitle = ports.length > 0 ? `历史快照开放 ${ports.length} 个端口` : '已被 Shodan 收录（无开放端口）';
+        deployTitle = ports.length > 0 ? t('depPorts', { n: ports.length }) : t('depEmpty');
         deployTone = serverPorts.length > 0 ? 'yellow' : 'info';
-        const hStr = shodan.hostnames && shodan.hostnames.length ? `；关联主机名 ${shodan.hostnames.slice(0, 3).join(', ')}` : '';
-        deployDesc = `Shodan 公开库历史快照（仅查库、不主动扫描）${hStr}。服务器端口可作托管部署旁证。`;
+        const hStr = shodan.hostnames && shodan.hostnames.length ? shodan.hostnames.slice(0, 3).join(', ') : '';
+        deployDesc = getLang() === 'zh'
+          ? `Shodan 公开库历史快照（仅查库、不主动扫描）${hStr ? '；主机名 ' + hStr : ''}。服务器端口可作托管部署旁证。`
+          : `Passive Shodan InternetDB snapshot (no active scanning)${hStr ? '; hosts: ' + hStr : ''}.`;
       } else {
-        deployTitle = 'Shodan 历史库未收录';
+        deployTitle = t('depNone');
         deployTone = 'green';
-        deployDesc = '未被 Shodan 公开扫描库收录（仅作中性参考，不直接等于家庭宽带或无暴露服务）。';
+        deployDesc = getLang() === 'zh'
+          ? '未被 Shodan 公开扫描库收录（中性参考，不直接等于家庭宽带）。'
+          : 'Not found in Shodan passive database (neutral; does not prove residential).';
       }
     }
 
     // 4. 路由稳定性与 ASN 业务画像
-    let routeTitle = basic.rpkiStatus ? `RPKI: ${basic.rpkiStatus}` : '路由信息有限';
+    let routeTitle = basic.rpkiStatus ? `RPKI: ${basic.rpkiStatus}` : 'BGP';
     let routeTone = (basic.rpkiStatus || '').toLowerCase() === 'valid' ? 'green' : 'gray';
     const routeParts = [];
     if (l3 && l3.routing) {
       const rt = l3.routing;
-      const shapeZh = rt.shape === 'stable' ? '稳定 (stable)' : rt.shape === 'rotating' ? '轮换波动 (rotating)' : (rt.shape || '未知');
-      routeTitle = `路由形态：${shapeZh}`;
+      routeTitle = rt.shape === 'stable' ? t('rtStable') : rt.shape === 'rotating' ? t('rtRot') : `BGP: ${rt.shape || '-'}`;
       if (rt.shape === 'rotating') routeTone = 'yellow';
-      if (rt.origins) routeParts.push(`历史起源 ASN 数：${rt.origins}`);
-      if (rt.current_since) routeParts.push(`当前起源始于：${rt.current_since}`);
-      if (rt.first_seen) routeParts.push(`首次观测：${rt.first_seen}`);
+      if (rt.origins) routeParts.push(`Origins: ${rt.origins}`);
+      if (rt.current_since) routeParts.push(`Since: ${rt.current_since}`);
+      if (rt.first_seen) routeParts.push(`First: ${rt.first_seen}`);
     }
     if (pdb && pdb.found) {
-      routeParts.push(`PeeringDB 业务类型：${pdb.infoType || '未填'}${pdb.ixCount !== null ? `（接入 ${pdb.ixCount} 个 IX）` : ''}`);
+      routeParts.push(`PeeringDB: ${pdb.infoType || '-'}${pdb.ixCount !== null ? ` (${pdb.ixCount} IX)` : ''}`);
     }
-    const routeDesc = routeParts.length ? routeParts.join(' · ') : `CIDR ${basic.cidr || '未知'} · ${basic.bgpOrg || '未知广播机构'}`;
+    const routeDesc = routeParts.length ? routeParts.join(' · ') : `${basic.cidr || '-'} · ${basic.bgpOrg || '-'}`;
 
     // 5. 独立评价把握 (高 / 中 / 低) — 参考 IP-Checkup：反映证据覆盖与独立性，不与分数互相打折
     let evidenceLayers = 0;
@@ -4252,11 +4768,11 @@ Confidence of Abuse is 0%</div>
   }
 
   function formatRiskWord(rawRisk) {
-    if (rawRisk === null || rawRisk === undefined) return '暂无数据';
-    if (rawRisk <= 15) return `风险极低 (${rawRisk}/100)`;
-    if (rawRisk <= 35) return `风险较低 (${rawRisk}/100)`;
-    if (rawRisk <= 60) return `中等风险 (${rawRisk}/100)`;
-    return `较高风险 (${rawRisk}/100)`;
+    if (rawRisk === null || rawRisk === undefined) return t('na');
+    if (rawRisk <= 15) return t('riskLow', { n: rawRisk });
+    if (rawRisk <= 35) return t('riskModLow', { n: rawRisk });
+    if (rawRisk <= 60) return t('riskMed', { n: rawRisk });
+    return t('riskHigh', { n: rawRisk });
   }
 
   function computeHealthSummary(r) {
@@ -4272,71 +4788,59 @@ Confidence of Abuse is 0%</div>
     const isStrongProxy = attrs.TOR.state === 'hit' || attrs.PROXY.state === 'hit' || attrs['RESIDENTIAL PROXY'].state === 'hit'
       || l3Type === 'datacenter_proxy' || (l3Raw !== null && l3Raw >= 75);
 
-    // 1. Overall Verdict (Plain Chinese for beginners)
+    // 1. Overall Verdict (Localized)
     let tone = 'green';
-    let verdictTag = '基础体检偏干净';
-    let headline = '未发现明显高危记录';
+    let verdictTag = t('vGood');
+    let headline = t('vGoodHead');
     if (r.completeness.autoSuccess === 0 && !scoring.available) {
-      tone = 'yellow';
-      verdictTag = '检测未完成';
-      headline = '自动数据源未返回结果，请检查网络或手动补充';
+      tone = 'yellow'; verdictTag = t('vFail'); headline = t('vFailHead');
     } else if (isSevere || (scoring.available && scoring.score < 45) || (ipqRaw !== null && ipqRaw >= 65)) {
-      tone = 'red';
-      verdictTag = '高风险警示';
-      headline = listed.length > 0
-        ? `命中 ${listed.length} 项公开黑名单，不建议用于高敏账号或风控严格的服务`
-        : '存在明显高危风险标记，容易触发拦截或验证';
-    } else if (isProxyOrVpn || (scoring.available && scoring.score < 70) || (ipqRaw !== null && ipqRaw >= 35)) {
-      tone = 'yellow';
-      verdictTag = '存在代理 / 共享特征';
-      headline = '检测到 VPN / 代理或中度风险信号，日常访问可能更易弹验证码';
+      tone = 'red'; verdictTag = t('vDanger'); headline = t('vDangerHead');
+    } else if (isStrongProxy || isProxyOrVpn || (scoring.available && scoring.score < 70) || (ipqRaw !== null && ipqRaw >= 35)) {
+      tone = 'yellow'; verdictTag = t('vProxy'); headline = t('vProxyHead');
     } else if (isDc) {
-      tone = 'green';
-      verdictTag = '基础偏干净 · 机房 IP';
-      headline = '公开黑名单无命中，但属于商业机房/云节点线路';
-    } else {
-      tone = 'green';
-      verdictTag = '整体表现良好';
-      headline = '未见机房/代理与黑名单命中，基础网络环境较干净';
+      tone = 'green'; verdictTag = t('vCleanDc'); headline = t('vCleanDcHead');
     }
 
     // 2. Network Type plain explanation
-    let netExplain = '以公开归属库为准，暂未细分住宅或企业专线。';
-    if (basic.anycast) netExplain = '公共任播/云边缘节点，常用于 DNS 或 CDN，非普通家庭宽带。';
-    else if (attrs.TOR.state === 'hit') netExplain = 'Tor 匿名出口，几乎所有主流风控站点都会严格拦截。';
-    else if (l3Type === 'datacenter_proxy') netExplain = '专项情报识别为机房代理出口，风控系统极易识别为代理流量。';
-    else if (l3Type === 'isp_proxy') netExplain = '具宽带运营商画像但呈现代理/托管特征（伪家宽倾向）。';
-    else if (attrs.VPN.state === 'hit' || attrs.PROXY.state === 'hit') netExplain = '多人共享出口，容易触发登录风控或人机验证。';
-    else if (isDc) netExplain = '云服务器 / 机房 IP，速度通常稳定，但对风控敏感的站点偶有验证码。';
-    else if (attrs.MOBILE.state === 'hit') netExplain = '移动蜂窝流量出口，通常为正常手机用户共享 NAT。';
-    else if (attrs.RESIDENTIAL.state === 'hit' || attrs['REAL END-USER'].state === 'hit') netExplain = '真实家庭宽带特征，通常最贴近普通真实用户环境。';
+    let netExplain = getLang() === 'zh' ? '以公开归属库为准，暂未细分住宅或企业专线。' : '';
+    if (getLang() === 'zh') {
+      if (basic.anycast) netExplain = '公共任播/云边缘节点，常用于 DNS 或 CDN，非普通家庭宽带。';
+      else if (attrs.TOR.state === 'hit') netExplain = 'Tor 匿名出口，几乎所有主流风控站点都会严格拦截。';
+      else if (l3Type === 'datacenter_proxy') netExplain = '专项情报识别为机房代理出口，风控系统极易识别为代理流量。';
+      else if (l3Type === 'isp_proxy') netExplain = '具宽带运营商画像但呈现代理/托管特征（伪家宽倾向）。';
+      else if (attrs.VPN.state === 'hit' || attrs.PROXY.state === 'hit') netExplain = '多人共享出口，容易触发登录风控或人机验证。';
+      else if (isDc) netExplain = '云服务器 / 机房 IP，速度通常稳定，但对风控敏感的站点偶有验证码。';
+      else if (attrs.MOBILE.state === 'hit') netExplain = '移动蜂窝流量出口，通常为正常手机用户共享 NAT。';
+      else if (attrs.RESIDENTIAL.state === 'hit' || attrs['REAL END-USER'].state === 'hit') netExplain = '真实家庭宽带特征，通常最贴近普通真实用户环境。';
+    }
 
-    // 3. Dedicated Standalone One-Line AI Friendliness Assessment (Honest & Grounded!)
+    // 3. Dedicated Standalone One-Line AI Friendliness Assessment (Localized & Honest!)
     let aiTone = 'gray';
-    let aiBadge = '数据有限';
-    let aiOneLiner = '当前有效风险数据不足，暂无法判断 AI 服务环境友好度。';
+    let aiBadge = t('aiNaBadge');
+    let aiOneLiner = t('aiNaTxt');
 
     if (r.completeness.autoSuccess === 0 && !scoring.available) {
       aiTone = 'gray';
-      aiBadge = '无法评估';
-      aiOneLiner = '未获取到有效公开数据，请恢复网络后重试，或点击补充专业库分数。';
+      aiBadge = t('aiNaBadge');
+      aiOneLiner = t('aiNaTxt');
     } else if (listed.length > 0 || isStrongProxy || (ipqRaw !== null && ipqRaw >= 60) || (scoring.available && scoring.score < 50)) {
       aiTone = 'red';
-      aiBadge = 'AI 友好度偏低';
-      aiOneLiner = '存在黑名单、公开/机房代理或高风险匿名标记，使用主流 AI 平台时触发验证码、降智、封号风控或拒绝访问的概率较高（基于网络特征参考，非实测解锁）。';
+      aiBadge = t('aiLowBadge');
+      aiOneLiner = t('aiLowTxt');
     } else if (isDc || isProxyOrVpn || l3Type === 'isp_proxy' || (ipqRaw !== null && ipqRaw >= 25) || (scoring.available && scoring.score < 75)) {
       aiTone = 'yellow';
-      aiBadge = 'AI 可用性中等（机房/VPN 特征）';
-      aiOneLiner = '公开黑名单干净，但带有机房/云服务商或 VPN 特征，访问对机房段敏感的 AI 平台时偶发人机验证或频控（具体能否使用仍取决于目标平台实时策略与地区限制）。';
+      aiBadge = t('aiMedBadge');
+      aiOneLiner = t('aiMedTxt');
     } else {
       aiTone = 'green';
-      aiBadge = 'AI 友好度较高';
-      aiOneLiner = '未见黑名单、代理及机房标记且基础风险较低，正常访问 AI 服务触发额外风控的概率较低（注：具体可用性仍受对应地区政策与平台实时策略影响）。';
+      aiBadge = t('aiGoodBadge');
+      aiOneLiner = t('aiGoodTxt');
     }
 
     const blLine = listed.length > 0
-      ? `命中 ${listed.length} 项黑名单（${listed.map(b => b.name).join('、')}）`
-      : (checkedBl > 0 ? `${checkedBl} 个公开黑名单全部安全` : '暂未完成黑名单核查');
+      ? t('blLineHit', { n: listed.length })
+      : (checkedBl > 0 ? t('blLineClean', { n: checkedBl }) : t('na'));
 
     return {
       tone,
@@ -4359,11 +4863,11 @@ Confidence of Abuse is 0%</div>
   }
 
   function getScoreGrade(score) {
-    if (score >= 90) return { label: '优秀', tier: '👑 夯', color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 80) return { label: '良好', tier: '🔥 顶级', color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 70) return { label: '良好', tier: '🏅 人上人', color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 50) return { label: '一般', tier: '🗿 NPC', color: 'var(--yellow)', pill: 'pill-yellow' };
-    return { label: '高风险', tier: '💩 拉完了', color: 'var(--red)', pill: 'pill-red' };
+    if (score >= 90) return { label: '优秀', tier: t('tierS'), color: 'var(--green)', pill: 'pill-green' };
+    if (score >= 80) return { label: '良好', tier: t('tierA'), color: 'var(--green)', pill: 'pill-green' };
+    if (score >= 70) return { label: '良好', tier: t('tierB'), color: 'var(--green)', pill: 'pill-green' };
+    if (score >= 50) return { label: '一般', tier: t('tierC'), color: 'var(--yellow)', pill: 'pill-yellow' };
+    return { label: '高风险', tier: t('tierD'), color: 'var(--red)', pill: 'pill-red' };
   }
 
   function computeCompositeScore(scores, attrs, blacklists) {
@@ -5343,6 +5847,34 @@ Confidence of Abuse is 0%</div>
   let batchPaused = false;
   let batchAbort = null;
 
+  function applyLanguage() {
+    const lang = getLang();
+    const htmlLang = lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja' : lang === 'ko' ? 'ko' : 'en';
+    document.documentElement.setAttribute('lang', htmlLang);
+    document.title = t('pageTitle');
+    const s1 = document.getElementById('lang-select');
+    const s2 = document.getElementById('set-lang');
+    if (s1) s1.value = lang;
+    if (s2) s2.value = lang;
+    document.querySelectorAll('[data-i18n]').forEach(node => {
+      const k = node.getAttribute('data-i18n');
+      if (k) node.textContent = t(k);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(node => {
+      const k = node.getAttribute('data-i18n-placeholder');
+      if (k) node.setAttribute('placeholder', t(k));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(node => {
+      const k = node.getAttribute('data-i18n-title');
+      if (k) node.setAttribute('title', t(k));
+    });
+    if (currentReport && currentReport.rawResults) {
+      const rebuilt = buildReport(currentReport.ip, currentReport.rawResults, currentReport.manualSupp, currentReport.timestamp);
+      rebuilt.fromCache = currentReport.fromCache;
+      renderReport(rebuilt);
+    }
+  }
+
   function applyUiMode() {
     const isSimple = (settings.uiMode || 'simple') === 'simple';
     const bS = document.getElementById('btn-mode-simple');
@@ -5465,7 +5997,7 @@ Confidence of Abuse is 0%</div>
       el('div', { class: 'gauge-svg-wrap' },
         svg,
         el('div', { class: 'gauge-center' },
-          el('span', { class: `gauge-val${hasVal ? '' : ' na'}` }, hasVal ? String(value) : (isComposite ? '待补充' : '暂无数据')),
+          el('span', { class: `gauge-val${hasVal ? '' : ' na'}` }, hasVal ? String(value) : (isComposite ? t('pendingSupp') : t('na'))),
           hasVal && unit ? el('span', { class: 'gauge-unit' }, unit) : null
         )
       ),
@@ -5540,9 +6072,9 @@ Confidence of Abuse is 0%</div>
     } else {
       cacheBadge.style.display = 'none';
     }
-    document.getElementById('btn-toggle-mask').textContent = currentMask ? '显示完整IP' : '隐藏尾段';
-    document.getElementById('btn-fav-ip').textContent = meta.fav ? '★ 已收藏' : '☆ 收藏';
-    document.getElementById('rpt-query-time').textContent = `查询时间：${fmtTime(r.timestamp)}`;
+    document.getElementById('btn-toggle-mask').textContent = currentMask ? t('actMaskOff') : t('actMaskOn');
+    document.getElementById('btn-fav-ip').textContent = meta.fav ? t('actFavOff') : t('actFavOn');
+    document.getElementById('rpt-query-time').textContent = `${t('queryTime')}：${fmtTime(r.timestamp)}`;
 
     // Module 0: Beginner One-Glance Health Summary + Dedicated AI Friendliness Bar
     const sumWrap = document.getElementById('rpt-summary-card');
@@ -5554,13 +6086,13 @@ Confidence of Abuse is 0%</div>
     const locSimple = `${r.basic.countryDisplay.replace(/\s*\([A-Z]{2}\)$/, '')}${r.basic.city ? ' · ' + r.basic.city.split(',')[0] : ''}`;
     const confPillCls = ck.evalConfidence === '高' ? 'pill-green' : ck.evalConfidence === '中' ? 'pill-accent' : 'pill-gray';
     const riskSummaryVal = r.scoring.available
-      ? `综合 ${r.scoring.score} 分 · ${r.scoring.grade.tier || r.scoring.grade.label}`
+      ? `${r.scoring.score}/100 · ${r.scoring.grade.tier || r.scoring.grade.label}`
       : sm.riskText;
     sumWrap.appendChild(el('div', { class: `summary-hero tone-${sm.tone}` },
       el('div', { class: 'summary-top' },
         el('div', { class: 'summary-verdict' },
           el('span', { class: `pill ${vPillCls}` }, sm.verdictTag),
-          el('span', { class: `pill ${confPillCls}`, title: '评价把握反映已获取证据的覆盖度与独立性，与分数高低互相独立' }, `评价把握：${ck.evalConfidence}`),
+          el('span', { class: `pill ${confPillCls}`, title: '评价把握反映已获取证据的覆盖度与独立性，与分数高低互相独立' }, `${t('lblConf')}: ${confLocalized(ck.evalConfidence)}`),
           el('h2', { class: 'summary-headline' }, sm.headline)
         ),
         el('button', {
@@ -5570,21 +6102,21 @@ Confidence of Abuse is 0%</div>
             saveSettings();
             applyUiMode();
           }
-        }, isSimple ? '切换到专业模式看全部细节' : '切回小白精简模式')
+        }, isSimple ? t('btnSwitchPro') : t('btnSwitchSimple'))
       ),
       el('div', { class: 'summary-tri' },
         el('div', { class: 'summary-box' },
-          el('div', { class: 'summary-box-lbl' }, 'IP 归属位置'),
-          el('div', { class: 'summary-box-val' }, locSimple || '未知'),
-          el('div', { class: 'summary-box-sub' }, `运营商：${r.basic.isp || r.basic.org || '未知'}`)
+          el('div', { class: 'summary-box-lbl' }, t('lblLoc')),
+          el('div', { class: 'summary-box-val' }, locSimple || t('unknown')),
+          el('div', { class: 'summary-box-sub' }, `${t('lblIsp')}: ${r.basic.isp || r.basic.org || t('unknown')}`)
         ),
         el('div', { class: 'summary-box' },
-          el('div', { class: 'summary-box-lbl' }, '真假家宽 / 线路性质'),
+          el('div', { class: 'summary-box-lbl' }, t('lblType')),
           el('div', { class: 'summary-box-val' }, ck.identity.label),
-          el('div', { class: 'summary-box-sub' }, `类型把握：${ck.identity.confidence} · ${sm.netExplain}`)
+          el('div', { class: 'summary-box-sub' }, `${t('lblTypeConf')}: ${confLocalized(ck.identity.confidence)} · ${sm.netExplain}`)
         ),
         el('div', { class: 'summary-box' },
-          el('div', { class: 'summary-box-lbl' }, '综合评分与黑名单体检'),
+          el('div', { class: 'summary-box-lbl' }, t('lblScoreBl')),
           el('div', { class: 'summary-box-val' }, riskSummaryVal),
           el('div', { class: 'summary-box-sub' }, sm.blLine)
         )
@@ -5592,7 +6124,7 @@ Confidence of Abuse is 0%</div>
       el('div', { class: `ai-banner tone-${sm.ai.tone}` },
         el('div', { class: 'ai-banner-content' },
           el('div', { class: 'ai-banner-head' },
-            el('span', {}, 'AI 服务可用性参考（基于网络特征）'),
+            el('span', {}, t('lblAiHead')),
             el('span', { class: `pill ${aiPillCls}` }, sm.ai.badge)
           ),
           el('div', { class: 'ai-banner-text' }, sm.ai.text)
@@ -5608,24 +6140,24 @@ Confidence of Abuse is 0%</div>
     if (detectIPVersion(r.ip) === 4) {
       const netAddr = r.ip.split('.').slice(0, 3).join('.') + '.0';
       csegLinks.append(
-        el('a', { class: 'ext-pill', href: `https://ipqs.1ms.dog/zh-cn/?ip=${encodeURIComponent(r.ip)}`, target: '_blank', rel: 'noopener noreferrer', title: '在 1ms.dog 查看该 /24 全段 256 个 IP 的代理/恶意画像' }, '1ms.dog C段 ↗'),
-        el('a', { class: 'ext-pill', href: `https://iplark.com/${encodeURIComponent(r.ip)}`, target: '_blank', rel: 'noopener noreferrer', title: '在 IPLark 查看近 30 天代理活跃画像' }, 'IPLark ↗'),
-        el('a', { class: 'ext-pill', href: `https://ipgeolocation.io/browse/ipv4/${encodeURIComponent(netAddr)}/24`, target: '_blank', rel: 'noopener noreferrer', title: '在 IPGeolocation 查看 /24 网段概览' }, '网段 /24 ↗')
+        el('a', { class: 'ext-pill', href: `https://ipqs.1ms.dog/zh-cn/?ip=${encodeURIComponent(r.ip)}`, target: '_blank', rel: 'noopener noreferrer', title: '1ms.dog /24' }, '1ms.dog /24 ↗'),
+        el('a', { class: 'ext-pill', href: `https://iplark.com/${encodeURIComponent(r.ip)}`, target: '_blank', rel: 'noopener noreferrer', title: 'IPLark' }, 'IPLark ↗'),
+        el('a', { class: 'ext-pill', href: `https://ipgeolocation.io/browse/ipv4/${encodeURIComponent(netAddr)}/24`, target: '_blank', rel: 'noopener noreferrer', title: 'IPGeolocation /24' }, 'Subnet /24 ↗')
       );
     }
-    const tonePill = t => t === 'green' ? 'pill-green' : t === 'yellow' ? 'pill-yellow' : t === 'red' ? 'pill-red' : t === 'accent' ? 'pill-accent' : 'pill-gray';
+    const tonePill = tn => tn === 'green' ? 'pill-green' : tn === 'yellow' ? 'pill-yellow' : tn === 'red' ? 'pill-red' : tn === 'accent' ? 'pill-accent' : 'pill-gray';
     ckGrid.append(
       el('div', { class: 'checkup-item' },
         el('div', { class: 'checkup-head' },
-          el('span', {}, '🏠 真假家宽研判'),
-          el('span', { class: `pill ${tonePill(ck.identity.tone)}` }, `把握:${ck.identity.confidence}`)
+          el('span', {}, t('ckIdHead')),
+          el('span', { class: `pill ${tonePill(ck.identity.tone)}` }, `${t('lblConf')}:${confLocalized(ck.identity.confidence)}`)
         ),
         el('div', { class: 'checkup-val' }, ck.identity.label),
         el('div', { class: 'checkup-desc' }, ck.identity.evidence)
       ),
       el('div', { class: 'checkup-item' },
         el('div', { class: 'checkup-head' },
-          el('span', {}, '🏘️ C段同段环境 & 共享'),
+          el('span', {}, t('ckCSegHead')),
           el('span', { class: `pill ${tonePill(ck.cSegment.tone)}` }, ck.cSegment.prefix || 'IPv6')
         ),
         el('div', { class: 'checkup-val' }, ck.cSegment.title),
@@ -5633,8 +6165,8 @@ Confidence of Abuse is 0%</div>
       ),
       el('div', { class: 'checkup-item' },
         el('div', { class: 'checkup-head' },
-          el('span', {}, '🔍 被动部署旁证 (Shodan)'),
-          el('span', { class: `pill ${tonePill(ck.deploy.tone)}` }, ck.deploy.ports.length ? `${ck.deploy.ports.length}端口` : '快照')
+          el('span', {}, t('ckDeployHead')),
+          el('span', { class: `pill ${tonePill(ck.deploy.tone)}` }, ck.deploy.ports.length ? `${ck.deploy.ports.length} ports` : 'Snapshot')
         ),
         el('div', { class: 'checkup-val' }, ck.deploy.title),
         el('div', { class: 'checkup-desc' }, ck.deploy.desc),
@@ -5642,93 +6174,93 @@ Confidence of Abuse is 0%</div>
       ),
       el('div', { class: 'checkup-item' },
         el('div', { class: 'checkup-head' },
-          el('span', {}, '🧭 路由稳定与 ASN 业务'),
-          el('span', { class: `pill ${tonePill(ck.routing.tone)}` }, r.basic.peeringInfoType || r.basic.rpkiStatus || '路由')
+          el('span', {}, t('ckRouteHead')),
+          el('span', { class: `pill ${tonePill(ck.routing.tone)}` }, r.basic.peeringInfoType || r.basic.rpkiStatus || 'BGP')
         ),
         el('div', { class: 'checkup-val' }, ck.routing.title),
         el('div', { class: 'checkup-desc' }, ck.routing.desc)
       )
     );
 
-    // Module 2: Risk Gauges (V1.2 includes automatic Layer3 Intel Open API!)
+    // Module 2: Risk Gauges (V1.2+ localized)
     const gWrap = document.getElementById('rpt-gauges');
     const simpleBar = document.getElementById('rpt-simple-supp-bar');
     const extStrip = document.getElementById('rpt-ext-strip');
     clearNode(gWrap);
     clearNode(simpleBar);
 
-    const ipqSub = r.scores.ipquery ? formatRiskWord(r.scores.ipquery.raw) + ' · 自动获取' : '接口未返回分数';
+    const ipqSub = r.scores.ipquery ? formatRiskWord(r.scores.ipquery.raw) : t('na');
     const l3Reasons = r.scores.layer3 && r.scores.layer3.reasons && r.scores.layer3.reasons.length
-      ? `原因: ${r.scores.layer3.reasons.slice(0, 2).join(', ')}`
-      : (detectIPVersion(r.ip) === 6 ? '开放接口仅支持 IPv4' : '未返回分数');
+      ? `${r.scores.layer3.reasons.slice(0, 2).join(', ')}`
+      : (detectIPVersion(r.ip) === 6 ? 'IPv4 only' : t('na'));
     const allGaugeConfigs = [
       {
         showInSimple: r.scoring.available,
-        title: '综合信誉分',
+        title: t('gComposite'),
         value: r.scoring.available ? r.scoring.score : null,
         trustVal: r.scoring.available ? r.scoring.score : null,
         unit: r.scoring.available ? (r.scoring.grade.tier || r.scoring.grade.label) : null,
-        sub: r.scoring.available ? `本地参考 · ${r.scoring.validCount}源 · 把握:${ck.evalConfidence}` : `需≥2独立源 (当前${r.scoring.validCount})`,
+        sub: r.scoring.available ? `${r.scoring.validCount} src · ${t('lblConf')}:${confLocalized(ck.evalConfidence)}` : `${t('pendingSupp')} (${r.scoring.validCount})`,
         isComposite: true,
-        actionLabel: '评分详情',
+        actionLabel: t('btnDetail'),
         onAction: () => openScoreDetailModal(r)
       },
       {
         showInSimple: true,
-        title: 'IPQuery 风险分',
+        title: t('gIpq'),
         value: r.scores.ipquery ? r.scores.ipquery.raw : null,
         trustVal: r.scores.ipquery ? r.scores.ipquery.trust : null,
-        unit: r.scores.ipquery ? (r.scores.ipquery.raw <= 15 ? '极低' : r.scores.ipquery.raw <= 35 ? '较低' : r.scores.ipquery.raw <= 60 ? '中等' : '较高') : null,
+        unit: r.scores.ipquery ? '/100' : null,
         sub: ipqSub,
         actionLabel: null
       },
       {
         showInSimple: r.scores.layer3 !== null,
-        title: 'Layer3 风险分',
+        title: t('gL3'),
         value: r.scores.layer3 ? r.scores.layer3.raw : null,
         trustVal: r.scores.layer3 ? r.scores.layer3.trust : null,
         unit: '/100',
-        sub: r.scores.layer3 ? `${l3Reasons} · 自动` : l3Reasons,
+        sub: l3Reasons,
         actionLabel: null
       },
       {
         showInSimple: r.scores.scamalytics !== null,
-        title: 'Scamalytics 欺诈分',
+        title: t('gScam'),
         value: r.scores.scamalytics ? r.scores.scamalytics.raw : null,
         trustVal: r.scores.scamalytics ? r.scores.scamalytics.trust : null,
         unit: '/100',
-        sub: r.scores.scamalytics ? '已补充 · 越低越安全' : '无免密钥CORS接口',
-        actionLabel: r.scores.scamalytics ? '修改' : '点击查询',
+        sub: r.scores.scamalytics ? 'Manual' : t('na'),
+        actionLabel: r.scores.scamalytics ? t('btnEdit') : t('btnQuery'),
         onAction: () => openSupplementModal('scamalytics')
       },
       {
         showInSimple: r.scores.ipdata !== null,
-        title: 'IPdata 信任分',
+        title: t('gIpdata'),
         value: r.scores.ipdata ? r.scores.ipdata.raw : null,
         trustVal: r.scores.ipdata ? r.scores.ipdata.trust : null,
         unit: '/100',
-        sub: r.scores.ipdata ? '已补充 · 越高越安全' : 'API 需密钥',
-        actionLabel: r.scores.ipdata ? '修改' : '点击查询',
+        sub: r.scores.ipdata ? 'Manual' : t('na'),
+        actionLabel: r.scores.ipdata ? t('btnEdit') : t('btnQuery'),
         onAction: () => openSupplementModal('ipdata')
       },
       {
         showInSimple: r.scores.proxycheck !== null,
-        title: 'ProxyCheck 风险分',
+        title: t('gProxy'),
         value: r.scores.proxycheck ? r.scores.proxycheck.raw : null,
         trustVal: r.scores.proxycheck ? r.scores.proxycheck.trust : null,
         unit: '/100',
-        sub: r.scores.proxycheck ? '已补充 · 越低越安全' : '接口未开放CORS',
-        actionLabel: r.scores.proxycheck ? '修改' : '点击查询',
+        sub: r.scores.proxycheck ? 'Manual' : t('na'),
+        actionLabel: r.scores.proxycheck ? t('btnEdit') : t('btnQuery'),
         onAction: () => openSupplementModal('proxycheck')
       },
       {
         showInSimple: r.scores.abuseipdb !== null,
-        title: 'AbuseIPDB 置信度',
+        title: t('gAbuse'),
         value: r.scores.abuseipdb ? r.scores.abuseipdb.raw : null,
         trustVal: r.scores.abuseipdb ? r.scores.abuseipdb.trust : null,
         unit: '%',
-        sub: r.scores.abuseipdb ? '已补充 · 越低越安全' : 'API 需密钥',
-        actionLabel: r.scores.abuseipdb ? '修改' : '点击查询',
+        sub: r.scores.abuseipdb ? 'Manual' : t('na'),
+        actionLabel: r.scores.abuseipdb ? t('btnEdit') : t('btnQuery'),
         onAction: () => openSupplementModal('abuseipdb')
       }
     ];
@@ -5738,17 +6270,15 @@ Confidence of Abuse is 0%</div>
     for (const cfg of visibleGauges) gWrap.appendChild(createGaugeCard(cfg));
 
     if (isSimple) {
-      document.getElementById('rpt-gauges-sub').textContent = '风险分越接近 0 越干净；综合信誉分需至少 2 个独立评分源才会计算（不填也不影响查看上方体检结论）';
       extStrip.style.display = 'none';
       simpleBar.appendChild(el('div', { class: 'simple-opt-bar' },
         el('div', {},
-          el('strong', { style: { fontSize: '13px' } }, r.scoring.available ? `已解锁综合信誉分（${r.scoring.score} 分），还可继续补充更多专业库` : '（可选进阶）想测得更准、解锁综合打分？'),
-          el('div', { class: 'card-sub' }, '点右边按钮挑任意 1 个网站看一眼数字填进去就行，完全不用复制粘贴！')
+          el('strong', { style: { fontSize: '13px' } }, r.scoring.available ? t('optTitleUnlocked', { s: r.scoring.score }) : t('optTitleLocked')),
+          el('div', { class: 'card-sub' }, t('optSub'))
         ),
-        el('button', { class: 'btn btn-sm btn-soft', onClick: () => openSupplementModal('auto') }, '看一眼填数字（可选）')
+        el('button', { class: 'btn btn-sm btn-soft', onClick: () => openSupplementModal('auto') }, t('optBtn'))
       ));
     } else {
-      document.getElementById('rpt-gauges-sub').textContent = '综合信誉分为本地参考评分（0–100 越高越安全，至少需要 2 个独立有效评分才会计算）；缺失项绝不按 0 分处理';
       extStrip.style.display = 'flex';
     }
 
@@ -5778,29 +6308,32 @@ Confidence of Abuse is 0%</div>
       return el('span', { class: 'pill pill-gray' }, 'Unknown (未签发)');
     })();
 
+    document.getElementById('rpt-gauges-sub').textContent = t('gaugesSub');
+    document.getElementById('rpt-tag-detail').textContent = t('tagDetailHint');
+
     const basicRows = [
-      { label: 'IP 地址', val: maskIP(b.ip, currentMask), mono: true, src: b.version, core: true },
-      { label: '国家及地区', val: `${b.flag} ${b.countryDisplay}`, src: b.countrySrc, core: true },
-      { label: '城市 / 区域', val: b.city || '未知', src: b.citySrc, core: true },
-      { label: 'ISP 运营商', val: b.isp || '未知', src: b.ispSrc, core: true },
-      { label: '网络类型', val: b.networkType, src: '多源综合', core: true },
-      { label: '查询时间', val: fmtTime(r.timestamp), mono: true, src: r.fromCache ? '缓存' : '实时', core: true },
-      { label: '时区', val: b.timezone || '未知', mono: true, src: b.timezoneSrc },
-      { label: 'ASN 自治系统号', val: b.asn || '未知', mono: true, src: b.asnSrc },
-      { label: '网络组织名称', val: b.org || '未知', src: b.orgSrc },
-      { label: 'IP 注册机构 (RIR)', val: b.rir ? `${b.rir}${b.rdapCountry ? ' · 注册地 ' + b.rdapCountry : ''}` : '未知', src: b.rirSrc },
-      { label: 'BGP 广播机构', val: b.bgpOrg || '未知', src: b.bgpSrc },
-      { label: 'CIDR 网段', val: b.cidr || '未知', mono: true, src: b.cidrSrc },
-      { label: 'PTR 反向解析', val: b.ptr || '无 PTR 记录', mono: Boolean(b.ptr), src: b.ptrSrc },
-      { label: 'RPKI 路由状态', node: rpkiPill, src: 'RIPEstat' },
-      { label: 'IP 版本', val: b.version, mono: true, src: '本地识别' },
-      { label: '滥用联系邮箱 / 注册日期', val: (b.abuseContacts && b.abuseContacts[0]) ? b.abuseContacts[0] : (b.rdapRegDate ? `分配日期 ${b.rdapRegDate}` : '未知'), mono: Boolean(b.abuseContacts && b.abuseContacts[0]), src: b.abuseContacts && b.abuseContacts[0] ? 'RIPEstat' : 'RDAP' }
+      { label: t('fIp'), rawKey: 'IP 地址', val: maskIP(b.ip, currentMask), mono: true, src: b.version, core: true },
+      { label: t('fCountry'), rawKey: '国家及地区', val: `${b.flag} ${b.countryDisplay}`, src: b.countrySrc, core: true },
+      { label: t('fCity'), rawKey: '城市 / 区域', val: b.city || t('unknown'), src: b.citySrc, core: true },
+      { label: t('fIsp'), rawKey: 'ISP 运营商', val: b.isp || t('unknown'), src: b.ispSrc, core: true },
+      { label: t('fNetType'), rawKey: '网络类型', val: r.checkup ? r.checkup.identity.label : b.networkType, src: 'Multi', core: true },
+      { label: t('fTime'), rawKey: '查询时间', val: fmtTime(r.timestamp), mono: true, src: r.fromCache ? 'Cache' : 'Live', core: true },
+      { label: t('fTz'), rawKey: '时区', val: b.timezone || t('unknown'), mono: true, src: b.timezoneSrc },
+      { label: t('fAsn'), rawKey: 'ASN 自治系统号', val: b.asn || t('unknown'), mono: true, src: b.asnSrc },
+      { label: t('fOrg'), rawKey: '网络组织名称', val: b.org || t('unknown'), src: b.orgSrc },
+      { label: t('fRir'), rawKey: 'IP 注册机构 (RIR)', val: b.rir ? `${b.rir}${b.rdapCountry ? ' · ' + b.rdapCountry : ''}` : t('unknown'), src: b.rirSrc },
+      { label: t('fBgp'), rawKey: 'BGP 广播机构', val: b.bgpOrg || t('unknown'), src: b.bgpSrc },
+      { label: t('fCidr'), rawKey: 'CIDR 网段', val: b.cidr || t('unknown'), mono: true, src: b.cidrSrc },
+      { label: t('fPtr'), rawKey: 'PTR 反向解析', val: b.ptr || '—', mono: Boolean(b.ptr), src: b.ptrSrc },
+      { label: t('fRpki'), rawKey: 'RPKI 路由状态', node: rpkiPill, src: 'RIPEstat' },
+      { label: t('fVer'), rawKey: 'IP 版本', val: b.version, mono: true, src: 'Local' },
+      { label: t('fAbuse'), rawKey: '滥用联系邮箱 / 注册日期', val: (b.abuseContacts && b.abuseContacts[0]) ? b.abuseContacts[0] : (b.rdapRegDate || t('unknown')), mono: Boolean(b.abuseContacts && b.abuseContacts[0]), src: b.abuseContacts && b.abuseContacts[0] ? 'RIPEstat' : 'RDAP' }
     ];
 
     const showAllBasic = !isSimple || expandBasicInSimple;
     const rowsToRender = showAllBasic ? basicRows : basicRows.filter(x => x.core);
     for (const row of rowsToRender) {
-      const helpTxt = TERM_HELP[row.label];
+      const helpTxt = TERM_HELP[row.rawKey];
       bWrap.appendChild(el('div', { class: 'info-item' },
         el('div', { class: 'info-label' },
           el('span', {},
@@ -5824,16 +6357,15 @@ Confidence of Abuse is 0%</div>
       basicToggleWrap.appendChild(el('button', {
         class: 'btn btn-sm',
         onClick: () => { expandBasicInSimple = !expandBasicInSimple; renderReport(r); }
-      }, expandBasicInSimple ? '收起网络技术参数' : '展开其余 10 项网络技术参数（ASN / RPKI / CIDR 等）'));
+      }, expandBasicInSimple ? t('basicCollapse') : t('basicExpand')));
     }
 
-    // Module 3: Attribute Tags (Chinese-first labels; Simple mode collapses gray "unknown" tags)
+    // Module 3: Attribute Tags (Localized labels; Simple mode collapses gray "unknown" tags)
     const tWrap = document.getElementById('rpt-attr-tags');
     const tDetail = document.getElementById('rpt-tag-detail');
     const tToggleWrap = document.getElementById('rpt-tags-toggle-wrap');
     clearNode(tWrap);
     clearNode(tToggleWrap);
-    tDetail.textContent = '点击任意标签查看具体来源。接口未返回的字段一律归为“未知”，绝不当作未命中。';
 
     const knownDefs = ATTR_DEFS.filter(d => r.attrs[d.key].state !== 'unknown');
     const unknownDefs = ATTR_DEFS.filter(d => r.attrs[d.key].state === 'unknown');
@@ -5841,20 +6373,21 @@ Confidence of Abuse is 0%</div>
 
     for (const def of defsToShow) {
       const a = r.attrs[def.key];
+      const locLbl = attrLocalized(def);
       const dotCls = a.state === 'hit' ? 'err' : a.state === 'clean' ? 'ok' : a.state === 'suspect' ? 'warn' : '';
       const btn = el('button', {
         class: `attr-tag state-${a.state}`,
         type: 'button',
         onClick: () => {
-          const stText = a.state === 'hit' ? '命中风险属性'
-            : a.state === 'clean' ? (def.risk ? '明确未命中（安全）' : '已确认为该属性')
-            : a.state === 'suspect' ? '存在疑点或数据源冲突' : '未知（当前数据源未返回该字段）';
-          tDetail.textContent = `${def.zh}（${def.key}）— 状态：${stText}。${a.sources.length ? '依据：' + a.sources.join('；') : '当前免密钥数据源未返回此项。'}`;
+          const stText = a.state === 'hit' ? t('legHit')
+            : a.state === 'clean' ? t('legClean')
+            : a.state === 'suspect' ? t('legSuspect') : t('legUnknown');
+          tDetail.textContent = `${locLbl} (${def.key}) — ${stText}. ${a.sources.length ? a.sources.join('; ') : ''}`;
         }
       },
         el('span', { class: `dot ${dotCls}` }),
-        el('span', { style: { fontFamily: 'var(--font-sans)' } }, def.zh),
-        el('span', { class: 'attr-tag-zh', style: { fontFamily: 'var(--font-mono)', fontSize: '10.5px' } }, def.key)
+        el('span', { style: { fontFamily: 'var(--font-sans)' } }, locLbl),
+        getLang() !== 'en' ? el('span', { class: 'attr-tag-zh', style: { fontFamily: 'var(--font-mono)', fontSize: '10.5px' } }, def.key) : null
       );
       tWrap.appendChild(btn);
     }
@@ -5862,7 +6395,7 @@ Confidence of Abuse is 0%</div>
       tToggleWrap.appendChild(el('button', {
         class: 'btn btn-sm',
         onClick: () => { expandUnknownTagsInSimple = !expandUnknownTagsInSimple; renderReport(r); }
-      }, expandUnknownTagsInSimple ? '收起暂无数据的灰色标签' : `展开其余 ${unknownDefs.length} 项暂无数据的标签`));
+      }, expandUnknownTagsInSimple ? t('tagsCollapse') : t('tagsExpand', { n: unknownDefs.length })));
     }
 
     // Module 4: Blacklists & Abuse Table (Simple mode shows calm green bar if 0 hits; auto-expands on hit!)
@@ -5874,20 +6407,18 @@ Confidence of Abuse is 0%</div>
     clearNode(blSimpleBanner);
     const listedCount = r.blacklists.filter(x => x.status === 'listed').length;
     const checkedCount = r.blacklists.filter(x => x.status === 'listed' || x.status === 'clean').length;
-    document.getElementById('rpt-bl-summary').textContent = listedCount > 0
-      ? `共核查 ${checkedCount} 项，命中 ${listedCount} 项黑名单或滥用记录！`
-      : `共核查 ${checkedCount} 项公开黑名单数据库，暂未发现命中记录`;
+    document.getElementById('rpt-bl-summary').textContent = `${checkedCount} checked · ${listedCount} listed`;
 
     const collapseBl = isSimple && listedCount === 0 && !expandBlTableInSimple;
     if (isSimple && listedCount === 0) {
       blSimpleBanner.appendChild(el('div', { class: 'alert alert-ok', style: { marginBottom: collapseBl ? '0' : '12px' } },
         el('div', { class: 'alert-body' },
-          el('div', { class: 'alert-title' }, `✓ 已自动排查 ${checkedCount} 个公开反垃圾 / 反攻击黑名单，全部安全无命中`),
-          el('div', {}, '未发现历史垃圾邮件、僵尸网络或恶意扫描记录。')
+          el('div', { class: 'alert-title' }, t('blAllClean', { n: checkedCount })),
+          el('div', {}, t('blAllCleanSub'))
         )
       ));
       blToggleBtn.style.display = 'inline-flex';
-      blToggleBtn.textContent = collapseBl ? '展开黑名单明细' : '收起黑名单明细';
+      blToggleBtn.textContent = collapseBl ? t('blExpand') : t('blCollapse');
     } else {
       blToggleBtn.style.display = 'none';
     }
@@ -5895,12 +6426,12 @@ Confidence of Abuse is 0%</div>
 
     for (const bl of r.blacklists) {
       const stPill = bl.status === 'listed'
-        ? el('span', { class: 'pill pill-red' }, '命中在列')
+        ? el('span', { class: 'pill pill-red' }, t('stHit'))
         : bl.status === 'clean'
-        ? el('span', { class: 'pill pill-green' }, '未命中')
+        ? el('span', { class: 'pill pill-green' }, t('stClean'))
         : bl.status === 'na'
-        ? el('span', { class: 'pill pill-gray' }, '不适用')
-        : el('span', { class: 'pill pill-yellow' }, '查询异常');
+        ? el('span', { class: 'pill pill-gray' }, t('stNa'))
+        : el('span', { class: 'pill pill-yellow' }, t('stErr'));
       blBody.appendChild(el('tr', {},
         el('td', { style: { fontWeight: '600' } }, bl.name),
         el('td', {}, stPill),
@@ -7052,6 +7583,15 @@ Confidence of Abuse is 0%</div>
       showToast(`已导出 ${fmt.toUpperCase()} 报告文件`, 'ok');
     });
 
+    // Language Switcher (Topbar + Settings sync)
+    const onLangChange = newLang => {
+      settings.lang = I18N[newLang] ? newLang : 'zh';
+      saveSettings();
+      applyLanguage();
+    };
+    document.getElementById('lang-select').addEventListener('change', e => onLangChange(e.target.value));
+    document.getElementById('set-lang').addEventListener('change', e => onLangChange(e.target.value));
+
     // Mode Switcher (Simple / Pro) & Quick-Try Example IPs
     document.getElementById('btn-mode-simple').addEventListener('click', () => {
       settings.uiMode = 'simple';
@@ -7371,6 +7911,7 @@ Confidence of Abuse is 0%</div>
 
   // Boot
   applyThemeAndAccent();
+  applyLanguage();
   applyUiMode();
   updateHistoryBadge();
   updateBatchConfigLabels();
