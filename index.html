@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Rikka IP Inspector · 凛花 IP 检测器 V1.3</title>
+<title>Rikka IP Inspector · 凛花 IP 检测器 V1.4</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23739DFF'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230F141E'/%3E%3Cpath d='M32 10L50 18V33C50 44.5 42.3 52.8 32 56C21.7 52.8 14 44.5 14 33V18L32 10Z' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='7' fill='none' stroke='%23739DFF' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -1770,9 +1770,206 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   border-top: 1px solid var(--border);
 }
 
+/* V1.4 Env Radar (Anti-Risk & Split-Tunnel Diagnostics) */
+.radar-hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.radar-score-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.radar-score-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.radar-score-ring {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--accent);
+  background: var(--card);
+  flex-shrink: 0;
+}
+
+.radar-score-num {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.radar-score-lbl {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.radar-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radar-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--text-muted);
+  font-size: 13px;
+}
+
+.radar-check-item.ok { border-left-color: var(--green); }
+.radar-check-item.warn { border-left-color: var(--yellow); }
+.radar-check-item.bad { border-left-color: var(--red); }
+
+.radar-exits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.radar-exit-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.radar-exit-card.warn { border-color: rgba(251, 191, 36, 0.55); }
+.radar-exit-card.bad { border-color: rgba(248, 113, 113, 0.6); }
+
+.radar-exit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.radar-exit-ip {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.radar-exit-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  word-break: break-word;
+}
+
+.radar-env-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.radar-env-item {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 13px;
+  min-width: 0;
+}
+
+.radar-env-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.radar-env-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.radar-env-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  word-break: break-word;
+}
+
+.radar-lat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.radar-lat-row {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.radar-lat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.radar-lat-bar-bg {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.radar-lat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1080px) {
   .gauges-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .radar-exits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .col-7, .col-5, .col-6 { grid-column: span 12; }
 }
 
@@ -1780,19 +1977,25 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   .topbar-inner { padding: 10px 12px; gap: 8px; }
   .topbar-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
   .brand-sub { white-space: normal; }
-  .nav-tabs { width: 100%; order: 3; justify-content: space-between; overflow-x: auto; }
-  .nav-tab { flex: 1; justify-content: center; padding: 7px 5px; font-size: 12px; gap: 4px; }
+  .nav-tabs { width: 100%; order: 3; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab { flex: 1 1 auto; justify-content: center; padding: 7px 5px; font-size: 12px; gap: 4px; white-space: nowrap; }
   .container { padding: 14px 12px 44px; }
   .hero-card { padding: 16px 14px; }
   .card { padding: 14px; border-radius: 14px; }
   .empty-state { grid-template-columns: 1fr; }
   .gauges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .info-grid, .eval-grid, .settings-grid, .batch-highlights, .manual-form-grid, .tag-editor-grid {
+  .info-grid, .eval-grid, .settings-grid, .batch-highlights, .manual-form-grid, .tag-editor-grid,
+  .radar-exits-grid, .radar-env-grid, .radar-lat-grid {
     grid-template-columns: 1fr;
   }
   .search-cta { width: 100%; }
   .report-ip-main { font-size: 17px; }
   .modal { max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .nav-tab { padding: 7px 4px; font-size: 11.5px; gap: 2px; }
+  .nav-tab .icon-sm { display: none; }
 }
 </style>
 </head>
@@ -1811,7 +2014,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       <div class="brand-text">
         <div class="brand-title">
           <span>Rikka IP Inspector</span>
-          <span class="ver-pill">V1.3</span>
+          <span class="ver-pill">V1.4</span>
         </div>
         <div class="brand-sub"><span data-i18n="brandSub">凛花 IP 检测器 · 本地独立运行版</span> · <span class="brand-credit">Designed by Rikka</span></div>
       </div>
@@ -1821,6 +2024,10 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       <button class="nav-tab active" data-view="inspector">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <span data-i18n="navInspector">单IP检测</span>
+      </button>
+      <button class="nav-tab" data-view="radar">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span data-i18n="navRadar">环境体检</span>
       </button>
       <button class="nav-tab" data-view="batch">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
@@ -1895,6 +2102,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
           <button id="btn-clear" class="btn btn-sm" data-i18n="btnClear">清空</button>
         </div>
         <div class="quick-group">
+          <button id="btn-goto-radar" class="btn btn-sm btn-soft" data-i18n="btnGotoRadar">防风控环境体检</button>
           <button id="btn-goto-batch" class="btn btn-sm" data-i18n="navBatch">批量检测</button>
           <button id="btn-goto-history" class="btn btn-sm" data-i18n="navHistory">历史记录</button>
           <button id="btn-goto-settings" class="btn btn-sm" data-i18n="btnSourceSettings">数据源设置</button>
@@ -2374,10 +2582,82 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       </div>
     </div>
   </section>
+  <!-- VIEW 5: V1.4 ENV RADAR (ANTI-RISK & SPLIT-TUNNEL DIAGNOSTICS) -->
+  <section id="view-radar" class="view">
+    <div class="card hero-card">
+      <div class="hero-top">
+        <h1 class="hero-heading" data-i18n="radarTitle">防风控环境 & 代理分流全链路体检</h1>
+        <p class="hero-desc" data-i18n="radarDesc">一键排查国内/海外/IPv6/CF 四路出口分流、WebRTC 泄露、浏览器时区与语言伪装一致度及站点真实延迟</p>
+      </div>
+      <div class="radar-hero-actions">
+        <button id="btn-run-radar" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span data-i18n="radarBtnRun">一键开始环境体检</span>
+        </button>
+        <button id="btn-radar-inspect-ip" class="btn btn-soft" style="display:none" data-i18n="radarBtnInspectExit">深度检测当前出口 IP →</button>
+        <button id="btn-radar-copy" class="btn" style="display:none" data-i18n="radarBtnCopy">复制体检摘要</button>
+      </div>
+      <div id="radar-status-msg" class="card-sub" style="text-align:center;margin-top:10px;" data-i18n="radarIdleHint">点击上方按钮开始实测（完全在浏览器本地计算，不会上传你的指纹或历史记录）</div>
+    </div>
+
+    <div id="radar-results-wrap" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="radarModSummary">综合防风控体检结论与整改建议</span></h2>
+            <div class="card-sub" data-i18n="radarModSummarySub">基于本地规则比对出口 IP、WebRTC、IPv6 与浏览器特征，帮你抓出「IP 很干净却仍被风控」的隐形穿帮点</div>
+          </div>
+          <span id="radar-checked-at" class="card-sub"></span>
+        </div>
+        <div id="radar-summary-body"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="radarModExits">四路出口与代理分流 / IPv6 抢跑诊断</span></h2>
+            <div class="card-sub" id="radar-split-verdict"></div>
+          </div>
+        </div>
+        <div class="radar-exits-grid" id="radar-exits-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="radarModWebrtc">WebRTC 真实 IP 泄露探测</span></h2>
+            <div class="card-sub" data-i18n="radarModWebrtcSub">通过浏览器原生 RTCPeerConnection + 公共 STUN 检测是否绕过代理暴露局域网或真实公网 IP</div>
+          </div>
+          <span id="radar-webrtc-badge"></span>
+        </div>
+        <div id="radar-webrtc-body"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="radarModEnv">浏览器环境 vs 出口 IP 一致度比对</span></h2>
+            <div class="card-sub" data-i18n="radarModEnvSub">检查时区、语言、GPU 渲染器、Canvas 指纹摘要及自动化标记是否与出口地区协调</div>
+          </div>
+        </div>
+        <div class="radar-env-grid" id="radar-env-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title"><span class="card-title-dot"></span><span data-i18n="radarModLat">常用海外与 AI 站点浏览器可达性延迟</span></h2>
+            <div class="card-sub" data-i18n="radarModLatSub">通过真实加载公开站点图标测算浏览器握手耗时（仅反映网络可达性，不代表特定账号登录或额度保证）</div>
+          </div>
+        </div>
+        <div class="radar-lat-grid" id="radar-lat-grid"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
-  <div><strong>Rikka IP Inspector V1.3</strong> · Designed by Rikka · <span data-i18n="footerMeta">单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥</span> · <a href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="footerStar">⭐ GitHub 开源主页（求 Star）</a></div>
+  <div><strong>Rikka IP Inspector V1.4</strong> · Designed by Rikka · <span data-i18n="footerMeta">单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥</span> · <a href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="footerStar">⭐ GitHub 开源主页（求 Star）</a></div>
   <div data-i18n="footerDisclaimer">注：综合评分、真假家宽倾向、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
 </footer>
 
@@ -2586,7 +2866,7 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const APP_NAME = 'Rikka IP Inspector';
   const APP_NAME_ZH = '凛花 IP 检测器';
-  const APP_VERSION = 'V1.3';
+  const APP_VERSION = 'V1.4';
   const STORAGE_PREFIX = 'rikka_ip_v1_';
 
   const DEFAULT_WEIGHTS = {
@@ -2735,9 +3015,27 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const I18N = {
     zh: {
-      pageTitle: 'Rikka IP Inspector · 凛花 IP 检测器 V1.3',
+      pageTitle: 'Rikka IP Inspector · 凛花 IP 检测器 V1.4',
       brandSub: '凛花 IP 检测器 · 本地独立运行版',
-      navInspector: '单IP检测', navBatch: '批量检测', navHistory: '历史记录', navSettings: '设置',
+      navInspector: '单IP检测', navRadar: '环境体检', navBatch: '批量检测', navHistory: '历史记录', navSettings: '设置',
+      btnGotoRadar: '防风控环境体检',
+      radarTitle: '防风控环境 & 代理分流全链路体检',
+      radarDesc: '一键排查国内/海外/IPv6/CF 四路出口分流、WebRTC 泄露、浏览器时区与语言伪装一致度及站点真实延迟',
+      radarBtnRun: '一键开始环境体检', radarBtnRunning: '正在全面体检中...', radarBtnInspectExit: '深度检测当前出口 IP →', radarBtnCopy: '复制体检摘要',
+      radarIdleHint: '点击上方按钮开始实测（完全在浏览器本地计算，不会上传你的指纹或历史记录）',
+      radarModSummary: '综合防风控体检结论与整改建议',
+      radarModSummarySub: '基于本地规则比对出口 IP、WebRTC、IPv6 与浏览器特征，帮你抓出「IP 很干净却仍被风控」的隐形穿帮点',
+      radarModExits: '四路出口与代理分流 / IPv6 抢跑诊断',
+      radarModWebrtc: 'WebRTC 真实 IP 泄露探测',
+      radarModWebrtcSub: '通过浏览器原生 RTCPeerConnection + 公共 STUN 检测是否绕过代理暴露局域网或真实公网 IP',
+      radarModEnv: '浏览器环境 vs 出口 IP 一致度比对',
+      radarModEnvSub: '检查时区、语言、GPU 渲染器、Canvas 指纹摘要及自动化标记是否与出口地区协调',
+      radarModLat: '常用海外与 AI 站点浏览器可达性延迟',
+      radarModLatSub: '通过真实加载公开站点图标测算浏览器握手耗时（仅反映网络可达性，不代表特定账号登录或额度保证）',
+      radarExitGlobal: '海外 / 代理 IPv4', radarExitCn: '国内直连出口', radarExitV6: 'IPv6 出口检测', radarExitCf: 'Cloudflare 边缘节点',
+      radarInspectThis: '查此 IP', radarNotEnabled: '未启用 / 不可达', radarScoreLbl: '环境分',
+      radarGradeGood: '环境隐蔽度良好 · 低风控穿帮风险', radarGradeWarn: '存在局部环境穿帮 · 建议按下方调整', radarGradeBad: '发现明显泄露或严重冲突 · 高风控风险',
+      radarLatFail: '超时 / 不可达', radarLatTesting: '测速中...',
       modeSimple: '小白模式', modePro: '专业模式',
       starShort: '点个 Star', starTooltip: '本工具开源免费，觉得好用请给个免费的 Star',
       ossStarBanner: '⭐ 本工具开源免费、零广告零后台，觉得好用请到 GitHub 给个免费的 Star 支持一下！',
@@ -2826,9 +3124,27 @@ Confidence of Abuse is 0%</div>
       tierS: '👑 夯', tierA: '🔥 顶级', tierB: '🏅 人上人', tierC: '🗿 NPC', tierD: '💩 拉完了'
     },
     en: {
-      pageTitle: 'Rikka IP Inspector V1.3 · Standalone IP Quality & Reputation Tool',
+      pageTitle: 'Rikka IP Inspector V1.4 · Standalone IP & Env Radar Tool',
       brandSub: 'Standalone Local IP Inspector',
-      navInspector: 'Inspector', navBatch: 'Batch', navHistory: 'History', navSettings: 'Settings',
+      navInspector: 'Inspector', navRadar: 'Env Radar', navBatch: 'Batch', navHistory: 'History', navSettings: 'Settings',
+      btnGotoRadar: 'Env & Leak Radar',
+      radarTitle: 'Anti-Risk Environment & Split-Tunnel Radar',
+      radarDesc: 'Check 4-way exit routing (CN / Global / IPv6 / Cloudflare), WebRTC leaks, browser timezone/language consistency & real site latency',
+      radarBtnRun: 'Start Full Env Check', radarBtnRunning: 'Probing environment...', radarBtnInspectExit: 'Deep-Inspect Exit IP →', radarBtnCopy: 'Copy Summary',
+      radarIdleHint: 'Click above to run live checks (100% browser-local analysis, nothing uploaded)',
+      radarModSummary: 'Anti-Risk Health Verdict & Action Checklist',
+      radarModSummarySub: 'Cross-checks exit IP, WebRTC, IPv6, and browser traits locally to spot hidden mismatches even when your IP score is clean',
+      radarModExits: '4-Way Exit IP & Split-Tunnel / IPv6 Leak Check',
+      radarModWebrtc: 'WebRTC IP Leak Probe',
+      radarModWebrtcSub: 'Uses native RTCPeerConnection + public STUN to detect bypassed local LAN or real public IP exposure',
+      radarModEnv: 'Browser Fingerprint vs Exit IP Consistency',
+      radarModEnvSub: 'Compares timezone, languages, GPU renderer, local Canvas hash & automation flags against exit geolocation',
+      radarModLat: 'Global & AI Site Reachability Latency',
+      radarModLatSub: 'Measures real browser favicon load RTT (network reachability only; does not guarantee account login or quota)',
+      radarExitGlobal: 'Global / Proxy IPv4', radarExitCn: 'CN Direct Exit', radarExitV6: 'IPv6 Exit Check', radarExitCf: 'Cloudflare Edge',
+      radarInspectThis: 'Inspect IP', radarNotEnabled: 'Disabled / Unreachable', radarScoreLbl: 'Env Score',
+      radarGradeGood: 'Consistent Environment · Low Risk', radarGradeWarn: 'Minor Mismatches Detected · Review Tips', radarGradeBad: 'Leak or Major Conflict Detected · High Risk',
+      radarLatFail: 'Timeout / Blocked', radarLatTesting: 'Testing...',
       modeSimple: 'Simple', modePro: 'Pro',
       starShort: 'Star', starTooltip: 'Free & Open Source — please give a free Star on GitHub if helpful!',
       ossStarBanner: '⭐ Free & Open Source, zero ads & zero backend — if you find it useful, please give it a free Star on GitHub!',
@@ -2917,9 +3233,27 @@ Confidence of Abuse is 0%</div>
       tierS: '👑 S-Tier', tierA: '🔥 A-Tier', tierB: '🏅 B-Tier', tierC: '🗿 C-Tier', tierD: '⚠️ D-Tier'
     },
     ja: {
-      pageTitle: 'Rikka IP Inspector V1.3 · 凛花 IP インスペクター',
+      pageTitle: 'Rikka IP Inspector V1.4 · 凛花 IP インスペクター',
       brandSub: 'ローカル完結型 IP 品質チェッカー',
-      navInspector: '単一IP検査', navBatch: '一括検査', navHistory: '履歴', navSettings: '設定',
+      navInspector: '単一IP検査', navRadar: '環境診断', navBatch: '一括検査', navHistory: '履歴', navSettings: '設定',
+      btnGotoRadar: '環境・漏洩診断',
+      radarTitle: '環境整合性 & プロキシ分流フル診断レーダー',
+      radarDesc: '国内外・IPv6・Cloudflare 4経路出口、WebRTC 漏洩、タイムゾーン/言語の整合性、主要サイト応答速度を一括実測',
+      radarBtnRun: '環境診断を開始', radarBtnRunning: '診断中...', radarBtnInspectExit: '現在の出口IPを詳細診断 →', radarBtnCopy: '診断要約をコピー',
+      radarIdleHint: '上のボタンで実測を開始します（ブラウザ内で完結し、指紋データは送信されません）',
+      radarModSummary: '総合リスク診断と改善アドバイス',
+      radarModSummarySub: '出口IP・WebRTC・IPv6・ブラウザ設定の矛盾をローカル規則で検出し、隠れた認証トリガーを特定します',
+      radarModExits: '4経路出口 & 分流 / IPv6 漏洩診断',
+      radarModWebrtc: 'WebRTC 実IP漏洩テスト',
+      radarModWebrtcSub: 'ブラウザ標準 RTCPeerConnection + 公開 STUN で LAN/実パブリックIP露出を確認',
+      radarModEnv: 'ブラウザ環境 vs 出口IP 整合性チェック',
+      radarModEnvSub: 'タイムゾーン・言語・WebGL GPU・Canvas 要約・自動化フラグを出口地域と比較',
+      radarModLat: '主要海外・AI サイト到達レイテンシ',
+      radarModLatSub: '公開アイコンの実読込時間で計測（到達性の目安でありアカウント利用可否の保証ではありません）',
+      radarExitGlobal: '海外 / プロキシ IPv4', radarExitCn: '中国直結出口', radarExitV6: 'IPv6 出口', radarExitCf: 'Cloudflare エッジ',
+      radarInspectThis: 'このIPを検査', radarNotEnabled: '無効 / 未到達', radarScoreLbl: '環境点',
+      radarGradeGood: '環境整合性良好 · 低リスク', radarGradeWarn: '一部不一致あり · 調整推奨', radarGradeBad: '漏洩または重大な矛盾あり · 高リスク',
+      radarLatFail: 'タイムアウト / 不可', radarLatTesting: '計測中...',
       modeSimple: '初心者モード', modePro: 'プロモード',
       starShort: 'Star 応援', starTooltip: '無料オープンソース — 役に立ったら GitHub で無料の Star をお願いします！',
       ossStarBanner: '⭐ 本ツールは完全無料・オープンソース・広告なしです。気に入ったら GitHub で無料の Star をお願いします！',
@@ -3008,9 +3342,27 @@ Confidence of Abuse is 0%</div>
       tierS: '👑 Sランク', tierA: '🔥 Aランク', tierB: '🏅 Bランク', tierC: '🗿 Cランク', tierD: '⚠️ 要注意'
     },
     ko: {
-      pageTitle: 'Rikka IP Inspector V1.3 · 로컬 독립형 IP 품질 검사기',
+      pageTitle: 'Rikka IP Inspector V1.4 · 로컬 독립형 IP 품질 검사기',
       brandSub: '로컬 독립 실행형 IP 품질 검사기',
-      navInspector: '단일 IP 검사', navBatch: '일괄 검사', navHistory: '기록', navSettings: '설정',
+      navInspector: '단일 IP 검사', navRadar: '환경 진단', navBatch: '일괄 검사', navHistory: '기록', navSettings: '설정',
+      btnGotoRadar: '환경·유출 진단',
+      radarTitle: '환경 일관성 & 프록시 라우팅 풀 진단 레이더',
+      radarDesc: '4경로 출구 IP(국내/해외/IPv6/CF), WebRTC 유출, 브라우저 시간대·언어 일치도 및 주요 사이트 실제 지연 시간을 한 번에 진단',
+      radarBtnRun: '환경 진단 시작', radarBtnRunning: '진단 중...', radarBtnInspectExit: '현재 출구 IP 심층 검사 →', radarBtnCopy: '진단 요약 복사',
+      radarIdleHint: '위 버튼을 눌러 실시간 진단을 시작하세요 (100% 브라우저 로컬 계산)',
+      radarModSummary: '종합 리스크 진단 및 개선 가이드',
+      radarModSummarySub: '출구 IP·WebRTC·IPv6·브라우저 설정 간의 불일치를 로컬 규칙으로 찾아냅니다',
+      radarModExits: '4경로 출구 IP 및 IPv6 유출 진단',
+      radarModWebrtc: 'WebRTC 실제 IP 유출 탐지',
+      radarModWebrtcSub: '브라우저 기본 RTCPeerConnection + 공개 STUN으로 로컬/실제 공인 IP 노출 여부를 확인합니다',
+      radarModEnv: '브라우저 환경 vs 출구 IP 일치도 비교',
+      radarModEnvSub: '시간대, 언어, WebGL GPU, 로컬 Canvas 해시 및 자동화 플래그를 출구 지역과 대조합니다',
+      radarModLat: '주요 해외 및 AI 사이트 연결 지연',
+      radarModLatSub: '공개 아이콘 실제 로딩 시간으로 측정 (네트워크 도달성 기준이며 계정 사용 보장이 아닙니다)',
+      radarExitGlobal: '해외 / 프록시 IPv4', radarExitCn: '국내 직결 출구', radarExitV6: 'IPv6 출구', radarExitCf: 'Cloudflare 엣지',
+      radarInspectThis: '이 IP 검사', radarNotEnabled: '미사용 / 불가', radarScoreLbl: '환경 점수',
+      radarGradeGood: '환경 일관성 우수 · 저위험', radarGradeWarn: '일부 불일치 발견 · 조정 권장', radarGradeBad: '유출 또는 심각한 충돌 · 고위험',
+      radarLatFail: '시간 초과 / 불가', radarLatTesting: '측정 중...',
       modeSimple: '입문자 모드', modePro: '전문가 모드',
       starShort: 'Star 응원', starTooltip: '무료 오픈소스 — 유용하셨다면 GitHub에서 무료 Star를 눌러주세요!',
       ossStarBanner: '⭐ 이 도구는 완전 무료 오픈소스(광고·서버 없음)입니다. 유용하셨다면 GitHub에서 무료 Star를 눌러 응원해 주세요!',
@@ -5873,6 +6225,7 @@ Confidence of Abuse is 0%</div>
       rebuilt.fromCache = currentReport.fromCache;
       renderReport(rebuilt);
     }
+    if (lastRadarData) renderRadarResults(lastRadarData);
   }
 
   function applyUiMode() {
@@ -7411,6 +7764,697 @@ Confidence of Abuse is 0%</div>
   }
 
   /* =========================================================================
+   * 16B. V1.4 ENV RADAR (ANTI-RISK, SPLIT-TUNNEL, WEBRTC & LATENCY)
+   * ========================================================================= */
+  let lastRadarData = null;
+  let radarRunning = false;
+
+  const COUNTRY_PRIMARY_LANGS = {
+    US: ['en'], GB: ['en'], CA: ['en', 'fr'], AU: ['en'], NZ: ['en'], IE: ['en'], SG: ['en', 'zh'],
+    JP: ['ja'], KR: ['ko'], CN: ['zh'], TW: ['zh'], HK: ['zh', 'en'], MO: ['zh'],
+    DE: ['de'], AT: ['de'], CH: ['de', 'fr', 'it'], FR: ['fr'], NL: ['nl', 'en'],
+    ES: ['es'], IT: ['it'], PT: ['pt'], BR: ['pt'], RU: ['ru'], UA: ['uk', 'ru'],
+    PL: ['pl'], SE: ['sv'], NO: ['no', 'nb'], FI: ['fi'], DK: ['da'], TR: ['tr'],
+    IN: ['en', 'hi'], TH: ['th'], VN: ['vi'], ID: ['id'], MY: ['ms', 'en', 'zh'], PH: ['en', 'tl']
+  };
+
+  const RADAR_LATENCY_SITES = [
+    { id: 'baidu', name: 'Baidu (国内基准)', group: 'CN', url: 'https://www.baidu.com/favicon.ico' },
+    { id: 'bilibili', name: 'Bilibili (国内基准)', group: 'CN', url: 'https://www.bilibili.com/favicon.ico' },
+    { id: 'cloudflare', name: 'Cloudflare', group: 'Global', url: 'https://www.cloudflare.com/favicon.ico' },
+    { id: 'github', name: 'GitHub', group: 'Global', url: 'https://github.com/favicon.ico' },
+    { id: 'google', name: 'Google', group: 'Global', url: 'https://www.google.com/favicon.ico' },
+    { id: 'youtube', name: 'YouTube', group: 'Global', url: 'https://www.youtube.com/favicon.ico' },
+    { id: 'openai', name: 'OpenAI', group: 'AI', url: 'https://openai.com/favicon.ico' },
+    { id: 'gemini', name: 'Google Gemini', group: 'AI', url: 'https://www.gstatic.com/lamda/images/gemini_favicon_f069958c85030456e93de685481c559f160ea06b.png' },
+    { id: 'claude', name: 'Claude (Anthropic)', group: 'AI', url: 'https://claude.ai/favicon.ico' },
+    { id: 'hf', name: 'Hugging Face', group: 'AI', url: 'https://huggingface.co/favicon.ico' }
+  ];
+
+  function getTzOffsetMinutes(tzName) {
+    try {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: tzName, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+      const parts = {};
+      for (const p of fmt.formatToParts(now)) parts[p.type] = p.value;
+      const asUtc = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour) % 24, Number(parts.minute), Number(parts.second));
+      const utcNow = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds());
+      return Math.round((asUtc - utcNow) / 60000);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function formatUtcOffset(min) {
+    if (min === null || min === undefined || Number.isNaN(min)) return 'UTC?';
+    const sign = min >= 0 ? '+' : '-';
+    const abs = Math.abs(min);
+    const h = Math.floor(abs / 60);
+    const m = abs % 60;
+    return m ? `UTC${sign}${h}:${String(m).padStart(2, '0')}` : `UTC${sign}${h}`;
+  }
+
+  function computeLocalCanvasHash() {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 220; c.height = 48;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f141e';
+      ctx.fillRect(0, 0, 220, 48);
+      ctx.fillStyle = '#739dff';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('Rikka-Env-Check-1.4', 8, 22);
+      ctx.fillStyle = 'rgba(52,211,153,0.75)';
+      ctx.beginPath(); ctx.arc(185, 24, 14, 0, Math.PI * 2); ctx.fill();
+      const raw = c.toDataURL();
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0').toUpperCase();
+    } catch (_) {
+      return 'N/A';
+    }
+  }
+
+  function getWebGLInfo() {
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return { vendor: 'Unsupported', renderer: 'Unsupported', software: false };
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const vendor = dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR);
+      const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      const soft = /swiftshader|llvmpipe|software|mesa offscreen|microsoft basic render/i.test(String(renderer || ''));
+      return { vendor: String(vendor || 'Unknown'), renderer: String(renderer || 'Unknown'), software: soft };
+    } catch (_) {
+      return { vendor: 'Blocked', renderer: 'Blocked', software: false };
+    }
+  }
+
+  function probeWebRTC(timeoutMs = 2800) {
+    return new Promise(resolve => {
+      const RTCP = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+      if (!RTCP) {
+        resolve({ supported: false, localIPs: [], mdnsHosts: [], publicIPs: [] });
+        return;
+      }
+      const localIPs = new Set();
+      const mdnsHosts = new Set();
+      const publicIPs = new Set();
+      let pc = null;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        try { if (pc) pc.close(); } catch (_) {}
+        resolve({
+          supported: true,
+          localIPs: Array.from(localIPs),
+          mdnsHosts: Array.from(mdnsHosts),
+          publicIPs: Array.from(publicIPs)
+        });
+      };
+      const timer = setTimeout(finish, timeoutMs);
+      try {
+        pc = new RTCP({
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun.cloudflare.com:3478' }
+          ]
+        });
+        pc.createDataChannel('rikka-probe');
+        pc.onicecandidate = ev => {
+          if (!ev || !ev.candidate) {
+            clearTimeout(timer);
+            finish();
+            return;
+          }
+          const cand = ev.candidate.candidate || '';
+          const parts = cand.split(/\s+/);
+          const addr = parts[4] || '';
+          const typIdx = parts.indexOf('typ');
+          const cType = typIdx >= 0 ? parts[typIdx + 1] : '';
+          if (!addr) return;
+          if (/\.local$/i.test(addr)) {
+            mdnsHosts.add(addr);
+          } else if (isValidIPv4(addr) || isValidIPv6(addr)) {
+            const priv = classifySpecialIP(addr);
+            if (priv && priv.special) localIPs.add(addr);
+            else publicIPs.add(addr);
+          }
+        };
+        pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => { clearTimeout(timer); finish(); });
+      } catch (_) {
+        clearTimeout(timer);
+        finish();
+      }
+    });
+  }
+
+  function probeImageLatency(site, timeoutMs = 4500) {
+    return new Promise(resolve => {
+      const start = performance.now();
+      const img = new Image();
+      let settled = false;
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        img.onload = null;
+        img.onerror = null;
+        resolve({ ...site, ok, ms: Math.round(performance.now() - start) });
+      };
+      const timer = setTimeout(() => done(false), timeoutMs);
+      img.referrerPolicy = 'no-referrer';
+      img.onload = () => done(true);
+      img.onerror = () => done(false);
+      const sep = site.url.includes('?') ? '&' : '?';
+      img.src = `${site.url}${sep}_rk=${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    });
+  }
+
+  async function radarFetch(url, timeoutMs = 5500, mode = 'json') {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const resp = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      if (!resp.ok) return { ok: false, status: resp.status };
+      const data = mode === 'text' ? await resp.text() : await resp.json();
+      return { ok: true, data };
+    } catch (e) {
+      return { ok: false, error: e && e.message ? e.message : 'fetch failed' };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function fetchRadarGlobalExit() {
+    const t0 = performance.now();
+    try {
+      const r = await radarFetch('https://api.ipquery.io/?format=json', 6000);
+      if (r.ok && r.data && r.data.ip) {
+        const d = r.data;
+        return {
+          ok: true, ms: Math.round(performance.now() - t0),
+          ip: d.ip,
+          country: (d.location && d.location.country) || '',
+          countryCode: (d.location && d.location.country_code) || '',
+          city: (d.location && d.location.city) || '',
+          timezone: (d.location && d.location.timezone) || '',
+          isp: (d.isp && (d.isp.isp || d.isp.org)) || '',
+          asn: (d.isp && d.isp.asn) || '',
+          riskScore: d.risk && typeof d.risk.risk_score === 'number' ? d.risk.risk_score : null,
+          isVpn: Boolean(d.risk && d.risk.is_vpn),
+          isDc: Boolean(d.risk && d.risk.is_datacenter)
+        };
+      }
+    } catch (_) {}
+    try {
+      const r2 = await radarFetch('https://api4.ipify.org?format=json', 5000);
+      if (r2.ok && r2.data && r2.data.ip) {
+        return { ok: true, ms: Math.round(performance.now() - t0), ip: r2.data.ip, country: '', countryCode: '', city: '', timezone: '', isp: '', asn: '', riskScore: null };
+      }
+    } catch (_) {}
+    return { ok: false, error: '无法获取海外 IPv4 出口' };
+  }
+
+  async function fetchRadarCnExit() {
+    const t0 = performance.now();
+    try {
+      const r = await radarFetch('https://myip.ipip.net/json', 5500);
+      if (r.ok && r.data && r.data.data && r.data.data.ip) {
+        const locArr = Array.isArray(r.data.data.location) ? r.data.data.location.filter(Boolean) : [];
+        const isCn = locArr.some(x => String(x).includes('中国')) && !locArr.some(x => /香港|澳门|台湾/.test(String(x)));
+        return { ok: true, ms: Math.round(performance.now() - t0), ip: r.data.data.ip, locText: locArr.join(' · '), isCn };
+      }
+    } catch (_) {}
+    try {
+      const r2 = await radarFetch('https://api-v3.speedtest.cn/ip', 5500);
+      if (r2.ok && r2.data && r2.data.data && r2.data.data.ip) {
+        const d = r2.data.data;
+        const loc = [d.country, d.province, d.city, d.isp].filter(Boolean).join(' · ');
+        const isCn = String(d.country || '').includes('中国');
+        return { ok: true, ms: Math.round(performance.now() - t0), ip: d.ip, locText: loc, isCn };
+      }
+    } catch (_) {}
+    return { ok: false, error: '国内直连接口暂不可达' };
+  }
+
+  async function fetchRadarV6Exit() {
+    const t0 = performance.now();
+    try {
+      const r = await radarFetch('https://api6.ipify.org?format=json', 4500);
+      if (r.ok && r.data && r.data.ip && r.data.ip.includes(':')) {
+        const ip = r.data.ip;
+        let cc = '', country = '', isp = '';
+        try {
+          const g = await radarFetch(`https://api.ipquery.io/${encodeURIComponent(ip)}?format=json`, 4500);
+          if (g.ok && g.data) {
+            cc = (g.data.location && g.data.location.country_code) || '';
+            country = (g.data.location && g.data.location.country) || '';
+            isp = (g.data.isp && (g.data.isp.isp || g.data.isp.org)) || '';
+          }
+        } catch (_) {}
+        return { ok: true, ms: Math.round(performance.now() - t0), ip, countryCode: cc, country, isp };
+      }
+    } catch (_) {}
+    return { ok: false };
+  }
+
+  async function fetchRadarCloudflare() {
+    const t0 = performance.now();
+    for (const url of ['https://www.cloudflare.com/cdn-cgi/trace', 'https://1.1.1.1/cdn-cgi/trace']) {
+      try {
+        const r = await radarFetch(url, 5000, 'text');
+        if (r.ok && typeof r.data === 'string' && r.data.includes('ip=')) {
+          const map = {};
+          for (const line of r.data.split('\n')) {
+            const idx = line.indexOf('=');
+            if (idx > 0) map[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+          }
+          return {
+            ok: true, ms: Math.round(performance.now() - t0),
+            ip: map.ip || '', loc: map.loc || '', colo: map.colo || '',
+            http: map.http || '', tls: map.tls || '', warp: map.warp || 'off'
+          };
+        }
+      } catch (_) {}
+    }
+    return { ok: false };
+  }
+
+  function evaluateRadarDiagnostics(data) {
+    let score = 100;
+    const checks = [];
+    const gl = data.global;
+    const cn = data.cn;
+    const v6 = data.v6;
+    const rtc = data.webrtc;
+    const env = data.env;
+
+    // 1. Split-tunnel / IPv6 leak diagnosis
+    let splitVerdict = '无法判断分流状态';
+    let v6Leak = false;
+    if (gl.ok && cn.ok) {
+      const sameIp = gl.ip === cn.ip;
+      if (!sameIp && cn.isCn && gl.countryCode && gl.countryCode !== 'CN') {
+        splitVerdict = `智能分流已生效（国内走 ${cn.ip}，海外走 ${gl.countryCode} · ${gl.ip}）`;
+        checks.push({ level: 'ok', text: `分流正常：国内流量直连 (${cn.locText || cn.ip})，海外流量经 ${gl.countryCode} 出口 (${gl.ip})。` });
+      } else if (sameIp && gl.countryCode && gl.countryCode !== 'CN') {
+        splitVerdict = `全局代理模式（国内与海外均走 ${gl.countryCode} · ${gl.ip}）`;
+        checks.push({ level: 'ok', text: `全局代理模式：国内与海外接口均返回同一海外出口 (${gl.ip})，无分流漏流。` });
+      } else if (sameIp && gl.countryCode === 'CN') {
+        splitVerdict = `当前为国内直连环境（未检测到海外代理）`;
+        checks.push({ level: 'warn', text: `当前未走海外代理（国内与海外接口均显示中国大陆 IP ${gl.ip}）。` });
+      } else {
+        splitVerdict = `多出口并存（国内检测：${cn.ip}，海外检测：${gl.ip}）`;
+      }
+    } else if (gl.ok) {
+      splitVerdict = `检测到海外出口 ${gl.ip}（国内直连探测未返回）`;
+    }
+
+    if (v6.ok && gl.ok && gl.countryCode && gl.countryCode !== 'CN' && v6.countryCode === 'CN') {
+      v6Leak = true;
+      score -= 20;
+      checks.push({ level: 'bad', text: `IPv6 抢跑泄露：IPv4 出口在 ${gl.countryCode}，但 IPv6 出口仍在中国大陆 (${v6.ip})！支持 IPv6 的网站会直接看到你的真实地区，建议在代理客户端禁用 IPv6 或开启 IPv6 代理。` });
+    } else if (v6.ok && gl.ok && v6.countryCode && gl.countryCode && v6.countryCode !== gl.countryCode) {
+      score -= 10;
+      checks.push({ level: 'warn', text: `双栈地区不一致：IPv4 出口在 ${gl.countryCode}，而 IPv6 出口在 ${v6.countryCode} (${v6.ip})，双栈站点可能出现跨区跳变。` });
+    } else if (!v6.ok) {
+      checks.push({ level: 'ok', text: 'IPv6 未启用或已隔离，不存在 IPv6 抢跑泄露风险。' });
+    } else {
+      checks.push({ level: 'ok', text: `IPv6 出口 (${v6.countryCode || '已连通'}) 与 IPv4 出口地区一致，无抢跑风险。` });
+    }
+
+    // 2. WebRTC leak check
+    let rtcStatus = 'ok';
+    let rtcLabel = '安全 · 未发现泄露';
+    const leakedPub = (rtc.publicIPs || []).filter(ip => gl.ok && ip !== gl.ip && (!v6.ok || ip !== v6.ip));
+    if (!rtc.supported) {
+      rtcLabel = '安全 · 浏览器已禁用 WebRTC';
+      checks.push({ level: 'ok', text: '浏览器已禁用 WebRTC，无公网/局域网泄露风险。' });
+    } else if (leakedPub.length > 0) {
+      rtcStatus = 'bad';
+      rtcLabel = '高危 · 泄露真实公网 IP';
+      score -= 30;
+      checks.push({ level: 'bad', text: `WebRTC 公网泄露：探测到与代理出口不同的公网 IP (${leakedPub.join(', ')})！建议安装 WebRTC Control 插件或在指纹浏览器中设为「仅代理/禁用」。` });
+    } else if (rtc.localIPs.length > 0) {
+      rtcStatus = 'warn';
+      rtcLabel = '轻微提示 · 暴露局域网 IP';
+      score -= 5;
+      checks.push({ level: 'warn', text: `WebRTC 暴露了局域网内网地址 (${rtc.localIPs.join(', ')})，未见公网泄露；高敏感场景建议开启 mDNS 隐藏或禁用非代理 UDP。` });
+    } else if (rtc.publicIPs.length > 0) {
+      rtcLabel = '安全 · 与当前代理出口一致';
+      checks.push({ level: 'ok', text: `WebRTC 返回的公网地址与当前出口 IP 一致 (${rtc.publicIPs.join(', ')})，未泄露真实 IP。` });
+    } else {
+      rtcLabel = rtc.mdnsHosts.length ? '安全 · mDNS 隐私保护生效' : '安全 · 无 IP 暴露';
+      checks.push({ level: 'ok', text: rtc.mdnsHosts.length ? '浏览器已启用 mDNS (.local) 隐私保护，未暴露真实内网或公网 IP。' : 'WebRTC 未收集到任何内网或公网 IP，防护良好。' });
+    }
+
+    // 3. Timezone consistency
+    let tzStatus = 'unknown';
+    let tzDetail = '未获取到出口时区，无法比对';
+    if (gl.ok && gl.timezone) {
+      const ipOff = getTzOffsetMinutes(gl.timezone);
+      const brOff = env.tzOffsetMin;
+      if (ipOff !== null && brOff !== null) {
+        const diffH = Math.abs(ipOff - brOff) / 60;
+        if (diffH === 0) {
+          tzStatus = 'ok';
+          tzDetail = `完全一致（均为 ${formatUtcOffset(brOff)}）`;
+          checks.push({ level: 'ok', text: `时区一致：浏览器时区 (${env.timezone}) 与出口时区 (${gl.timezone}) 偏差为 0 小时。` });
+        } else if (diffH <= 2) {
+          tzStatus = 'warn';
+          tzDetail = `轻微偏差 ${diffH} 小时（出口 ${formatUtcOffset(ipOff)} vs 浏览器 ${formatUtcOffset(brOff)}）`;
+          score -= 8;
+          checks.push({ level: 'warn', text: `时区有 ${diffH} 小时偏差：出口在 ${gl.timezone}，浏览器为 ${env.timezone}。` });
+        } else {
+          tzStatus = 'bad';
+          tzDetail = `严重冲突！相差 ${diffH} 小时（出口 ${formatUtcOffset(ipOff)} vs 浏览器 ${formatUtcOffset(brOff)}）`;
+          score -= 25;
+          checks.push({ level: 'bad', text: `时区严重冲突（差 ${diffH} 小时）：出口 IP 位于 ${gl.timezone} (${formatUtcOffset(ipOff)})，但浏览器仍是 ${env.timezone} (${formatUtcOffset(brOff)})。这是「IP 干净仍触发风控/验证」最常见的原因之一！` });
+        }
+      }
+    }
+
+    // 4. Language consistency
+    let langStatus = 'unknown';
+    let langDetail = `浏览器语言：${env.languages.join(', ') || env.language}`;
+    if (gl.ok && gl.countryCode && COUNTRY_PRIMARY_LANGS[gl.countryCode]) {
+      const expected = COUNTRY_PRIMARY_LANGS[gl.countryCode];
+      const primaryPrefix = (env.language || '').split('-')[0].toLowerCase();
+      const allPrefixes = env.languages.map(x => String(x).split('-')[0].toLowerCase());
+      if (expected.includes(primaryPrefix)) {
+        langStatus = 'ok';
+        langDetail = `首选语言 (${env.language}) 与出口地区 (${gl.countryCode}) 匹配`;
+        checks.push({ level: 'ok', text: `语言一致：首选语言 ${env.language} 符合出口国家 ${gl.countryCode} 常见习惯。` });
+      } else if (expected.some(e => allPrefixes.includes(e))) {
+        langStatus = 'warn';
+        langDetail = `备选语言包含 ${expected.join('/')}，但首选仍是 ${env.language}`;
+        score -= 5;
+        checks.push({ level: 'warn', text: `语言轻度不一致：出口在 ${gl.countryCode}，建议在重要账号环境中将首选语言切为 ${expected[0].toUpperCase()}。` });
+      } else {
+        langStatus = 'warn';
+        langDetail = `出口在 ${gl.countryCode}（常见 ${expected.join('/')}），但浏览器仅设 ${env.languages.join(', ')}`;
+        score -= 12;
+        checks.push({ level: 'warn', text: `语言不匹配：出口在 ${gl.countryCode}，但浏览器语言列表 (${env.languages.join(', ')}) 未包含当地语言 (${expected.join('/')})，高风控平台注册时建议补充对应语言。` });
+      }
+    }
+
+    // 5. Automation & Software WebGL
+    let gpuStatus = env.webgl.software ? 'warn' : 'ok';
+    if (env.webgl.software) {
+      score -= 10;
+      checks.push({ level: 'warn', text: `检测到软件虚拟渲染器 (${env.webgl.renderer})，常见于云桌面/无头环境，部分反爬站点较敏感。` });
+    }
+    let autoStatus = env.webdriver ? 'bad' : 'ok';
+    if (env.webdriver) {
+      score -= 20;
+      checks.push({ level: 'bad', text: '检测到 navigator.webdriver = true（浏览器正处于自动化控制状态），极易触发人机拦截。' });
+    }
+
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    const grade = score >= 85 ? 'ok' : score >= 60 ? 'warn' : 'bad';
+    return { score, grade, checks, splitVerdict, v6Leak, rtcStatus, rtcLabel, tzStatus, tzDetail, langStatus, langDetail, gpuStatus, autoStatus };
+  }
+
+  function renderRadarResults(data) {
+    const wrap = document.getElementById('radar-results-wrap');
+    wrap.style.display = 'block';
+    const diag = data.diag;
+    const gl = data.global;
+    const cn = data.cn;
+    const v6 = data.v6;
+    const cf = data.cf;
+    const rtc = data.webrtc;
+    const env = data.env;
+
+    document.getElementById('radar-checked-at').textContent = `${t('queryTime')}: ${data.checkedAt}`;
+    document.getElementById('btn-radar-copy').style.display = 'inline-flex';
+    const inspectBtn = document.getElementById('btn-radar-inspect-ip');
+    if (gl.ok && gl.ip) {
+      inspectBtn.style.display = 'inline-flex';
+      inspectBtn.dataset.ip = gl.ip;
+    } else {
+      inspectBtn.style.display = 'none';
+    }
+
+    // Summary Card
+    const sumBody = document.getElementById('radar-summary-body');
+    clearNode(sumBody);
+    const ringColor = diag.grade === 'ok' ? 'var(--green)' : diag.grade === 'warn' ? 'var(--yellow)' : 'var(--red)';
+    const gradeText = diag.grade === 'ok' ? t('radarGradeGood') : diag.grade === 'warn' ? t('radarGradeWarn') : t('radarGradeBad');
+    const pillCls = diag.grade === 'ok' ? 'pill-green' : diag.grade === 'warn' ? 'pill-yellow' : 'pill-red';
+
+    sumBody.appendChild(el('div', { class: 'radar-score-bar' },
+      el('div', { class: 'radar-score-left' },
+        el('div', { class: 'radar-score-ring', style: { borderColor: ringColor } },
+          el('div', { class: 'radar-score-num', style: { color: ringColor } }, String(diag.score)),
+          el('div', { class: 'radar-score-lbl' }, t('radarScoreLbl'))
+        ),
+        el('div', {},
+          el('div', { style: { marginBottom: '4px' } }, el('span', { class: `pill ${pillCls}` }, gradeText)),
+          el('div', { class: 'card-sub' }, diag.splitVerdict)
+        )
+      ),
+      gl.ok && gl.ip ? el('button', {
+        class: 'btn btn-primary btn-sm',
+        onClick: () => jumpInspectFromRadar(gl.ip)
+      }, `${t('radarInspectThis')} (${gl.ip}) →`) : null
+    ));
+
+    const cl = el('div', { class: 'radar-checklist' });
+    for (const c of diag.checks) {
+      const icon = c.level === 'ok' ? '🟢' : c.level === 'warn' ? '🟡' : '🔴';
+      cl.appendChild(el('div', { class: `radar-check-item ${c.level}` },
+        el('span', {}, icon),
+        el('div', {}, c.text)
+      ));
+    }
+    sumBody.appendChild(cl);
+
+    // 4-Way Exits Grid
+    document.getElementById('radar-split-verdict').textContent = diag.splitVerdict;
+    const exitsGrid = document.getElementById('radar-exits-grid');
+    clearNode(exitsGrid);
+
+    const makeExitCard = (title, ok, ip, lines, tone, inspectIp) => {
+      return el('div', { class: `radar-exit-card ${tone || ''}` },
+        el('div', { class: 'radar-exit-head' },
+          el('span', {}, title),
+          inspectIp ? el('button', { class: 'btn btn-sm', style: { padding: '2px 7px', fontSize: '11px' }, onClick: () => jumpInspectFromRadar(inspectIp) }, t('radarInspectThis')) : null
+        ),
+        el('div', { class: 'radar-exit-ip' }, ok ? ip : t('radarNotEnabled')),
+        ...lines.filter(Boolean).map(l => el('div', { class: 'radar-exit-meta' }, l))
+      );
+    };
+
+    exitsGrid.appendChild(makeExitCard(
+      t('radarExitGlobal'), gl.ok, gl.ip,
+      gl.ok ? [
+        `${gl.countryCode ? isoToFlagEmoji(gl.countryCode) + ' ' : ''}${[gl.country, gl.city].filter(Boolean).join(' · ') || '—'}`,
+        [gl.asn, gl.isp].filter(Boolean).join(' · '),
+        gl.riskScore !== null ? `IPQuery 风险分: ${gl.riskScore}/100 · ${gl.ms}ms` : `${gl.ms}ms`
+      ] : [gl.error || '探测失败'],
+      gl.ok ? '' : 'warn',
+      gl.ok ? gl.ip : ''
+    ));
+
+    exitsGrid.appendChild(makeExitCard(
+      t('radarExitCn'), cn.ok, cn.ip,
+      cn.ok ? [cn.locText || '—', `${cn.ms}ms`] : [cn.error || '直连源未响应'],
+      '',
+      cn.ok && !String(cn.ip).includes('*') ? cn.ip : ''
+    ));
+
+    exitsGrid.appendChild(makeExitCard(
+      t('radarExitV6'), v6.ok, v6.ip,
+      v6.ok ? [
+        `${v6.countryCode ? isoToFlagEmoji(v6.countryCode) + ' ' : ''}${v6.country || 'IPv6 已连通'}`,
+        v6.isp || `${v6.ms}ms`,
+        diag.v6Leak ? '⚠️ 检测到 IPv6 抢跑泄露！' : '无跨区抢跑风险'
+      ] : ['未开启 IPv6（安全，无抢跑风险）'],
+      diag.v6Leak ? 'bad' : '',
+      v6.ok ? v6.ip : ''
+    ));
+
+    exitsGrid.appendChild(makeExitCard(
+      t('radarExitCf'), cf.ok, cf.ip,
+      cf.ok ? [
+        `边缘节点 PoP: ${cf.colo || '—'} (${cf.loc || '—'})`,
+        `协议: ${cf.http || '—'} · ${cf.tls || '—'} · WARP: ${cf.warp || 'off'}`,
+        `${cf.ms}ms`
+      ] : ['Cloudflare Trace 未响应'],
+      '',
+      cf.ok && cf.ip ? cf.ip : ''
+    ));
+
+    // WebRTC Card
+    const rtcBadge = document.getElementById('radar-webrtc-badge');
+    clearNode(rtcBadge);
+    rtcBadge.appendChild(el('span', { class: `pill ${diag.rtcStatus === 'ok' ? 'pill-green' : diag.rtcStatus === 'warn' ? 'pill-yellow' : 'pill-red'}` }, diag.rtcLabel));
+    const rtcBody = document.getElementById('radar-webrtc-body');
+    clearNode(rtcBody);
+    rtcBody.appendChild(el('div', { class: 'radar-env-grid' },
+      el('div', { class: 'radar-env-item' },
+        el('div', { class: 'radar-env-head' }, el('span', {}, '公网反射候选 (srflx / prflx)')),
+        el('div', { class: 'radar-env-val' }, rtc.publicIPs.length ? rtc.publicIPs.join(', ') : '无公网 IP 暴露'),
+        el('div', { class: 'radar-env-sub' }, '若出现与代理出口不同的公网 IP，说明 UDP/WebRTC 绕过了代理。')
+      ),
+      el('div', { class: 'radar-env-item' },
+        el('div', { class: 'radar-env-head' }, el('span', {}, '局域网 / mDNS 候选 (host)')),
+        el('div', { class: 'radar-env-val' }, rtc.localIPs.length ? rtc.localIPs.join(', ') : (rtc.mdnsHosts.length ? `已通过 mDNS 隐藏 (${rtc.mdnsHosts.length} 项 .local)` : '未暴露')),
+        el('div', { class: 'radar-env-sub' }, '现代浏览器默认用 .local 随机名替代真实内网 IP 以保护隐私。')
+      )
+    ));
+
+    // Browser Environment Consistency Grid
+    const envGrid = document.getElementById('radar-env-grid');
+    clearNode(envGrid);
+    const pillOf = (st) => st === 'ok' ? el('span', { class: 'pill pill-green' }, '一致 / 正常')
+      : st === 'warn' ? el('span', { class: 'pill pill-yellow' }, '建议留意')
+      : st === 'bad' ? el('span', { class: 'pill pill-red' }, '严重冲突')
+      : el('span', { class: 'pill pill-gray' }, t('unknown'));
+
+    envGrid.appendChild(el('div', { class: 'radar-env-item' },
+      el('div', { class: 'radar-env-head' }, el('span', {}, '时区比对（浏览器 vs 出口 IP）'), pillOf(diag.tzStatus)),
+      el('div', { class: 'radar-env-val' }, `${env.timezone} (${formatUtcOffset(env.tzOffsetMin)})  vs  ${gl.timezone || '—'}`),
+      el('div', { class: 'radar-env-sub' }, diag.tzDetail)
+    ));
+    envGrid.appendChild(el('div', { class: 'radar-env-item' },
+      el('div', { class: 'radar-env-head' }, el('span', {}, '语言比对（浏览器 vs 出口地区）'), pillOf(diag.langStatus)),
+      el('div', { class: 'radar-env-val' }, `${env.language}  [${env.languages.join(', ')}]`),
+      el('div', { class: 'radar-env-sub' }, diag.langDetail)
+    ));
+    envGrid.appendChild(el('div', { class: 'radar-env-item' },
+      el('div', { class: 'radar-env-head' }, el('span', {}, 'WebGL 渲染器 & Canvas 本地指纹'), pillOf(diag.gpuStatus)),
+      el('div', { class: 'radar-env-val' }, `${env.webgl.renderer}`),
+      el('div', { class: 'radar-env-sub' }, `GPU 厂商: ${env.webgl.vendor} · Canvas 2D 摘要: #${env.canvasHash}`)
+    ));
+    envGrid.appendChild(el('div', { class: 'radar-env-item' },
+      el('div', { class: 'radar-env-head' }, el('span', {}, '设备与自动化特征'), pillOf(diag.autoStatus)),
+      el('div', { class: 'radar-env-val' }, `WebDriver: ${env.webdriver ? 'TRUE (异常)' : 'false'} · 屏幕: ${env.screen} @${env.dpr}x`),
+      el('div', { class: 'radar-env-sub' }, `CPU 核数: ${env.cores} · 内存: ${env.memory} · 平台: ${env.platform} · Cookie: ${env.cookie ? '开启' : '关闭'}`)
+    ));
+
+    // Latency Radar Grid
+    const latGrid = document.getElementById('radar-lat-grid');
+    clearNode(latGrid);
+    for (const item of data.latencies) {
+      let badgeTxt = t('radarLatFail');
+      let barColor = 'var(--red)';
+      let pct = 100;
+      if (item.ok) {
+        badgeTxt = `${item.ms} ms`;
+        pct = Math.max(8, Math.min(100, Math.round((item.ms / 1200) * 100)));
+        barColor = item.ms <= 350 ? 'var(--green)' : item.ms <= 850 ? 'var(--yellow)' : 'var(--red)';
+      }
+      latGrid.appendChild(el('div', { class: 'radar-lat-row' },
+        el('div', { class: 'radar-lat-top' },
+          el('span', {}, `${item.name}`),
+          el('span', { style: { fontFamily: 'var(--font-mono)', color: barColor, fontSize: '12.5px' } }, badgeTxt)
+        ),
+        el('div', { class: 'radar-lat-bar-bg' },
+          el('div', { class: 'radar-lat-bar-fill', style: { width: `${item.ok ? pct : 100}%`, background: barColor, opacity: item.ok ? '1' : '0.35' } })
+        )
+      ));
+    }
+  }
+
+  function jumpInspectFromRadar(ip) {
+    if (!ip) return;
+    switchView('inspector');
+    const ipInput = document.getElementById('ip-input');
+    ipInput.value = ip;
+    document.getElementById('btn-clear-inline').style.display = 'flex';
+    runSingleInspect(ip, false);
+  }
+
+  function buildRadarSummaryText(data) {
+    const d = data.diag;
+    const lines = [
+      `【Rikka IP Inspector ${APP_VERSION} · 防风控环境体检】`,
+      `环境综合分：${d.score}/100`,
+      `分流结论：${d.splitVerdict}`,
+      `海外 IPv4：${data.global.ok ? `${data.global.ip} (${data.global.countryCode || '?'} · ${data.global.isp || '?'})` : '未获取'}`,
+      `国内直连：${data.cn.ok ? `${data.cn.ip} (${data.cn.locText || '?'})` : '未获取'}`,
+      `IPv6 出口：${data.v6.ok ? `${data.v6.ip} (${data.v6.countryCode || '?'})` : '未启用'}`,
+      `WebRTC：${d.rtcLabel}`,
+      `时区比对：${d.tzDetail}`,
+      `语言比对：${d.langDetail}`,
+      `站点可达：${data.latencies.filter(x => x.ok).map(x => `${x.name.split(' ')[0]} ${x.ms}ms`).join(' / ') || '无'}`
+    ];
+    return lines.join('\n');
+  }
+
+  async function runEnvRadar() {
+    if (radarRunning) return;
+    radarRunning = true;
+    const btn = document.getElementById('btn-run-radar');
+    const msg = document.getElementById('radar-status-msg');
+    btn.disabled = true;
+    const span = btn.querySelector('span');
+    if (span) span.textContent = t('radarBtnRunning');
+    msg.textContent = '正在并行探测四路出口、WebRTC、浏览器指纹及 10 个站点真实延迟...';
+
+    try {
+      const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown'; } catch (_) { return 'Unknown'; } })();
+      const env = {
+        timezone: tz,
+        tzOffsetMin: -new Date().getTimezoneOffset(),
+        language: navigator.language || '',
+        languages: Array.isArray(navigator.languages) ? Array.from(navigator.languages) : [],
+        webdriver: Boolean(navigator.webdriver),
+        screen: `${window.screen.width}×${window.screen.height}`,
+        dpr: window.devicePixelRatio || 1,
+        cores: navigator.hardwareConcurrency || '?',
+        memory: navigator.deviceMemory ? `${navigator.deviceMemory}GB` : '?',
+        platform: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '?',
+        cookie: Boolean(navigator.cookieEnabled),
+        webgl: getWebGLInfo(),
+        canvasHash: computeLocalCanvasHash()
+      };
+
+      const [globalRes, cnRes, v6Res, cfRes, webrtcRes, latencies] = await Promise.all([
+        fetchRadarGlobalExit(),
+        fetchRadarCnExit(),
+        fetchRadarV6Exit(),
+        fetchRadarCloudflare(),
+        probeWebRTC(2600),
+        Promise.all(RADAR_LATENCY_SITES.map(s => probeImageLatency(s, 4200)))
+      ]);
+
+      const data = {
+        checkedAt: fmtTime(Date.now()),
+        global: globalRes,
+        cn: cnRes,
+        v6: v6Res,
+        cf: cfRes,
+        webrtc: webrtcRes,
+        env,
+        latencies
+      };
+      data.diag = evaluateRadarDiagnostics(data);
+      lastRadarData = data;
+      renderRadarResults(data);
+      msg.textContent = `体检完成 · 环境一致度评分 ${data.diag.score}/100`;
+      showToast(`环境体检完成：${data.diag.score}/100 分`, data.diag.grade === 'ok' ? 'ok' : data.diag.grade === 'warn' ? 'warn' : 'err');
+    } catch (e) {
+      msg.textContent = `体检过程出现异常：${e && e.message ? e.message : '未知错误'}`;
+      showToast('环境体检执行失败', 'err');
+    } finally {
+      radarRunning = false;
+      btn.disabled = false;
+      if (span) span.textContent = t('radarBtnRun');
+    }
+  }
+
+  /* =========================================================================
    * 17. EVENT BINDINGS & INIT
    * ========================================================================= */
   function bindEvents() {
@@ -7419,9 +8463,25 @@ Confidence of Abuse is 0%</div>
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
+    document.getElementById('btn-goto-radar').addEventListener('click', () => {
+      switchView('radar');
+      if (!lastRadarData && !radarRunning) runEnvRadar();
+    });
     document.getElementById('btn-goto-batch').addEventListener('click', () => switchView('batch'));
     document.getElementById('btn-goto-history').addEventListener('click', () => switchView('history'));
     document.getElementById('btn-goto-settings').addEventListener('click', () => switchView('settings'));
+
+    // V1.4 Env Radar Events
+    document.getElementById('btn-run-radar').addEventListener('click', runEnvRadar);
+    document.getElementById('btn-radar-inspect-ip').addEventListener('click', e => {
+      const ip = e.currentTarget.dataset.ip;
+      if (ip) jumpInspectFromRadar(ip);
+    });
+    document.getElementById('btn-radar-copy').addEventListener('click', async () => {
+      if (!lastRadarData) return;
+      const ok = await copyText(buildRadarSummaryText(lastRadarData));
+      showToast(ok ? '已复制防风控环境体检摘要' : '复制失败', ok ? 'ok' : 'err');
+    });
 
     // Theme Toggle
     document.getElementById('btn-theme-toggle').addEventListener('click', () => {

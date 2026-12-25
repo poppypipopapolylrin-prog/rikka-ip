@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <strong>V1.3</strong> · Designed by Rikka ·
+  <strong>V1.4</strong> · Designed by Rikka ·
   <a href="https://poppypipopapolylrin-prog.github.io/rikka-ip/"><strong>🚀 在线直接使用 / Live Demo</strong></a>
   · 简体中文 / English / 日本語 / 한국어
 </p>
@@ -18,7 +18,12 @@
 
 ## ✨ 核心亮点 / Highlights
 
-- **🚀 点开即用 / 零环境零费用**：单个独立 HTML 文件（仅 ~330 KB），无需安装 Python/Node.js、无需部署后端、无需注册账号或申请 API Key，支持浏览器直接在线打开或下载后双击 `file://` 本地运行。
+- **🚀 点开即用 / 零环境零费用**：单个独立 HTML 文件（仅 ~400 KB），无需安装 Python/Node.js、无需部署后端、无需注册账号或申请 API Key，支持浏览器直接在线打开或下载后双击 `file://` 本地运行。
+- **🛡️ V1.4 新增「防风控环境 & 代理分流全链路体检 (Env Radar)」**：
+  - **四路出口 & 分流漏流诊断**：并行实测海外代理 IPv4、国内直连 IP、IPv6 出口（自动抓出 IPv6 抢跑泄露）与 Cloudflare 边缘节点（PoP / HTTP / TLS / WARP）；
+  - **WebRTC 真实 IP 泄露探测**：通过浏览器原生 STUN 检测是否绕过代理暴露局域网或真实公网 IP；
+  - **浏览器环境 vs 出口 IP 一致度体检**：实时比对时区偏差、语言匹配度、WebGL GPU 渲染器（识别软件虚拟渲染）、本地 Canvas 指纹摘要与自动化标记；
+  - **10 组海外与 AI 站点真实连通延迟雷达**，支持一键跳转深度检测当前出口 IP。
 - **🌐 14 组实测免密钥公开数据源并行聚合**：
   - **IPQuery**（地理 / ASN / 风险分 / VPN / 代理 / Tor / 机房 / 移动）
   - **Layer3 Intel 开放 API**（IPv4 真假家宽 `residential` / `isp_proxy` / `datacenter_proxy`、同 `/24` C 段代理出口数 `exits_24`、共享特征与路由形态）
