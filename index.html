@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Rikka IP Inspector · 凛花 IP 检测器 V1.1</title>
+<title>Rikka IP Inspector · 凛花 IP 检测器 V1.2</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23739DFF'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230F141E'/%3E%3Cpath d='M32 10L50 18V33C50 44.5 42.3 52.8 32 56C21.7 52.8 14 44.5 14 33V18L32 10Z' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='7' fill='none' stroke='%23739DFF' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -707,7 +707,7 @@ html[data-theme="light"] .btn-primary {
 /* Gauges */
 .gauges-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
   gap: 12px;
 }
 
@@ -1588,8 +1588,68 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   white-space: pre-wrap;
 }
 
+/* V1.2 Five-Dimension Checkup Card */
+.checkup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkup-item {
+  background: var(--card-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.checkup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.checkup-val {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.checkup-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.port-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.port-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+@media (max-width: 1080px) {
+  .checkup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 760px) {
-  .summary-tri { grid-template-columns: 1fr; }
+  .summary-tri, .checkup-grid { grid-template-columns: 1fr; }
   .summary-headline { font-size: 15.5px; }
 }
 
@@ -1675,7 +1735,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       <div class="brand-text">
         <div class="brand-title">
           <span>Rikka IP Inspector</span>
-          <span class="ver-pill">V1.1</span>
+          <span class="ver-pill">V1.2</span>
         </div>
         <div class="brand-sub">凛花 IP 检测器 · 本地独立运行版 · <span class="brand-credit">Designed by Rikka</span></div>
       </div>
@@ -1779,8 +1839,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
         <div class="feature-icon">
           <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <h3>11 组实测免密钥公开源</h3>
-        <p>自动并行调用 IPQuery、RIPEstat (BGP/RPKI)、RDAP、IP Guide、IPinfo、ipapi.is、ipwho.is、FreeIPAPI、DoH PTR/DNSBL 与 StopForumSpam。</p>
+        <h3>14 组实测免密钥公开源</h3>
+        <p>自动并行调用 IPQuery、Layer3 Intel（真假家宽/C段代理）、RIPEstat (BGP/RPKI)、RDAP、PeeringDB、Shodan 快照、IPinfo、DoH PTR/DNSBL 与 StopForumSpam。</p>
       </div>
       <div class="feature-tile">
         <div class="feature-icon">
@@ -1817,6 +1877,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
           <button class="btn btn-sm btn-soft" id="btn-open-supplement">补充专业库数据</button>
           <button class="btn btn-sm" id="btn-force-refresh">强制刷新</button>
           <button class="btn btn-sm" id="btn-copy-compact">复制精简报告</button>
+          <button class="btn btn-sm" id="btn-copy-ai-prompt" title="将本次已查证的多源证据打包成提示词，方便发给你的 AI 继续深度追查（本工具自身零 AI 消耗）">复制 AI 追查指令</button>
           <button class="btn btn-sm btn-primary" id="btn-export-png">生成分享图</button>
           <select id="select-export-fmt" class="select-sm" aria-label="更多导出格式">
             <option value="">导出文件...</option>
@@ -1831,6 +1892,18 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       <div class="report-grid">
         <!-- MODULE 0: BEGINNER ONE-GLANCE HEALTH SUMMARY + AI FRIENDLINESS -->
         <div class="col-12" id="rpt-summary-card"></div>
+
+        <!-- MODULE 0.5 (V1.2): FIVE-DIM IP CHECKUP (家宽辨伪 / 同段C段 / 暴露部署 / 路由历史) -->
+        <div class="card col-12" id="rpt-checkup-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title"><span class="card-title-dot"></span>深度验货画像（真假家宽 · C段邻居 · 部署与路由）</h2>
+              <div class="card-sub">参考 IP-Checkup 多层交叉研判思路（纯本地规则 + 公开数据源，零 AI 消耗），区分登记/路由/部署层与证据把握</div>
+            </div>
+            <div class="quick-group" id="rpt-cseg-links"></div>
+          </div>
+          <div class="checkup-grid" id="rpt-checkup-grid"></div>
+        </div>
 
         <!-- MODULE 2: RISK GAUGES -->
         <div class="card col-12" id="card-gauges">
@@ -2201,8 +2274,8 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 </main>
 
 <footer class="footer">
-  <div><strong>Rikka IP Inspector (凛花 IP 检测器) V1.1</strong> · Designed by Rikka · 单文件独立运行 · 零 AI 消耗 · 零私人密钥 · 零后台服务器</div>
-  <div>注：综合评分、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
+  <div><strong>Rikka IP Inspector (凛花 IP 检测器) V1.2</strong> · Designed by Rikka · 单文件独立运行 · 零 AI 消耗 · 零私人密钥 · 零后台服务器</div>
+  <div>注：综合评分、真假家宽倾向、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
 </footer>
 
 <!-- MODAL: SUPPLEMENT DATA -->
@@ -2410,14 +2483,15 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const APP_NAME = 'Rikka IP Inspector';
   const APP_NAME_ZH = '凛花 IP 检测器';
-  const APP_VERSION = 'V1.1';
+  const APP_VERSION = 'V1.2';
   const STORAGE_PREFIX = 'rikka_ip_v1_';
 
   const DEFAULT_WEIGHTS = {
-    ipquery: 25,
+    ipquery: 20,
+    layer3: 15,
     scamalytics: 20,
-    ipdata: 25,
-    proxycheck: 15,
+    ipdata: 20,
+    proxycheck: 10,
     abuseipdb: 15
   };
 
@@ -2434,6 +2508,7 @@ Confidence of Abuse is 0%</div>
     weights: { ...DEFAULT_WEIGHTS },
     enabledSources: {
       ipquery: true,
+      layer3_open: true,
       ripestat: true,
       ipguide: true,
       ipinfo: true,
@@ -2443,22 +2518,27 @@ Confidence of Abuse is 0%</div>
       stopforumspam: true,
       dnsbl: true,
       ipwhois: true,
-      freeipapi: true
+      freeipapi: true,
+      shodan_idb: true,
+      peeringdb: true
     }
   };
 
   const AUTO_SOURCES_META = [
     { id: 'ipquery', name: 'IPQuery', endpoint: 'https://api.ipquery.io/{ip}?format=json', purpose: '地理/ASN/风险评分与VPN/代理/Tor/机房/移动标记' },
+    { id: 'layer3_open', name: 'Layer3 Intel (开放API)', endpoint: 'https://api.layer3intel.com/open/{ip}', purpose: 'IPv4 真假家宽(isp_proxy/residential)、C段/24代理邻居、共享与路由稳定性' },
     { id: 'ripestat', name: 'RIPEstat', endpoint: 'https://stat.ripe.net/data/{network-info,prefix-overview,rpki-validation,abuse-contact-finder}', purpose: 'BGP广播、CIDR网段、ASN、RPKI验证与滥用联系' },
     { id: 'ipguide', name: 'IP Guide', endpoint: 'https://ip.guide/{ip}', purpose: 'CIDR网段、主机范围、AS组织与RIR注册机构' },
     { id: 'ipinfo', name: 'IPinfo (免密钥)', endpoint: 'https://ipinfo.io/{ip}/json', purpose: '地理归属、时区、PTR主机名、AS与Anycast标识' },
     { id: 'ipapi_is', name: 'ipapi.is (免密钥)', endpoint: 'https://api.ipapi.is/?q={ip}', purpose: '免密钥基础地理、公司、ASN与Bogon标记' },
-    { id: 'rdap', name: 'RDAP (全球RIR)', endpoint: 'https://rdap.org/ip/{ip}', purpose: '官方地址块分配、注册机构、注册地与实体信息' },
-    { id: 'doh_ptr', name: 'DoH PTR 反向解析', endpoint: 'https://dns.google/resolve (备用 Cloudflare DoH)', purpose: 'IPv4/IPv6 PTR 反向域名解析' },
+    { id: 'rdap', name: 'RDAP (全球RIR)', endpoint: 'https://rdap.org/ip/{ip}', purpose: '官方地址块分配、注册机构、注册地与地址池备注' },
+    { id: 'doh_ptr', name: 'DoH PTR 反向解析', endpoint: 'https://dns.google/resolve (备用 Cloudflare DoH)', purpose: 'IPv4/IPv6 PTR 反向域名解析与命名特征线索' },
     { id: 'stopforumspam', name: 'StopForumSpam', endpoint: 'https://api.stopforumspam.org/api?ip={ip}&json', purpose: '公开垃圾注册/滥用黑名单频率与最近出现时间' },
     { id: 'dnsbl', name: 'DNSBL 实时黑名单 (7库)', endpoint: 'Google DoH → SpamCop/DroneBL/PSBL/UCEPROTECT/S5H/Blocklist.de/Barracuda', purpose: 'IPv4 实时垃圾邮件、攻击、僵尸网络黑名单核查' },
     { id: 'ipwhois', name: 'ipwho.is', endpoint: 'https://ipwho.is/{ip}', purpose: '交叉验证地理/时区/网络类型(connection.type)与RIR' },
-    { id: 'freeipapi', name: 'FreeIPAPI', endpoint: 'https://free.freeipapi.com/api/v1/json/{ip}', purpose: '交叉验证地理、ASN 与独立 isProxy 标记' }
+    { id: 'freeipapi', name: 'FreeIPAPI', endpoint: 'https://free.freeipapi.com/api/v1/json/{ip}', purpose: '交叉验证地理、ASN 与独立 isProxy 标记' },
+    { id: 'shodan_idb', name: 'Shodan InternetDB', endpoint: 'https://internetdb.shodan.io/{ip}', purpose: '被动历史暴露端口/主机名快照（仅查公开库，不主动扫描）' },
+    { id: 'peeringdb', name: 'PeeringDB (ASN业务)', endpoint: 'https://www.peeringdb.com/api/net?asn={asn}', purpose: '官方 ASN 业务类型（Cable/DSL/ISP vs Content/NSP）' }
   ];
 
   const MANUAL_SOURCES = [
@@ -2467,7 +2547,7 @@ Confidence of Abuse is 0%</div>
     { id: 'proxycheck', name: 'ProxyCheck', url: ip => `https://proxycheck.io/lookup/${encodeURIComponent(ip)}`, note: '公开v2接口未返回CORS头，浏览器禁止直连' },
     { id: 'abuseipdb', name: 'AbuseIPDB', url: ip => `https://www.abuseipdb.com/check/${encodeURIComponent(ip)}`, note: 'API需密钥且禁止浏览器跨域' },
     { id: 'cleantalk', name: 'CleanTalk', url: ip => `https://cleantalk.org/blacklists/${encodeURIComponent(ip)}`, note: 'spam_check接口需鉴权密钥' },
-    { id: 'layer3', name: 'Layer3 Intel', url: ip => `https://layer3intel.com/context/${encodeURIComponent(ip)}`, note: '无公开免密钥CORS接口' },
+    { id: 'layer3', name: 'Layer3 网页版', url: ip => `https://layer3intel.com/context/${encodeURIComponent(ip)}`, note: '开放API已自动接入，网页版可查更多上下文' },
     { id: 'ip2location', name: 'IP2Location', url: ip => `https://www.ip2location.com/${encodeURIComponent(ip)}`, note: '免密钥API未返回CORS头，浏览器禁止直连' }
   ];
 
@@ -3451,6 +3531,104 @@ Confidence of Abuse is 0%</div>
     };
   }
 
+  async function queryLayer3Open(ip, signal) {
+    if (detectIPVersion(ip) !== 4) {
+      return {
+        ok: true,
+        latencyMs: 0,
+        url: 'https://api.layer3intel.com/open/{ip}',
+        skippedReason: 'Layer3 开放接口目前仅支持 IPv4',
+        parsed: null
+      };
+    }
+    const url = `https://api.layer3intel.com/open/${encodeURIComponent(ip)}`;
+    const r = await fetchJsonSafe('layer3_open', url, { signal });
+    if (!r.ok) return r;
+    const d = r.data || {};
+    if (d.error) {
+      return { ...r, ok: false, code: 'HTTP_ERROR', error: d.error.message || 'Layer3 接口返回错误' };
+    }
+    return {
+      ...r,
+      parsed: {
+        type: d.type || null,
+        riskScore: d.risk && typeof d.risk.score === 'number' ? d.risk.score : null,
+        riskLevel: d.risk && d.risk.level ? d.risk.level : null,
+        riskReasons: d.risk && Array.isArray(d.risk.reasons) ? d.risk.reasons : [],
+        flags: d.flags || {},
+        network: d.network || {},
+        routing: d.routing || {},
+        proxyMap: d.proxy_map || {},
+        sharing: d.sharing || null
+      }
+    };
+  }
+
+  async function queryShodanInternetDB(ip, signal) {
+    if (detectIPVersion(ip) !== 4) {
+      return {
+        ok: true,
+        latencyMs: 0,
+        url: 'https://internetdb.shodan.io/{ip}',
+        skippedReason: 'Shodan InternetDB 快照仅收录 IPv4',
+        parsed: null
+      };
+    }
+    const url = `https://internetdb.shodan.io/${encodeURIComponent(ip)}`;
+    const r = await fetchJsonSafe('shodan_idb', url, { signal });
+    if (!r.ok && r.httpStatus === 404) {
+      providerHealth.shodan_idb = { status: 'ok', latencyMs: r.latencyMs, detail: '可用 (未收录)', checkedAt: Date.now() };
+      return {
+        ok: true,
+        httpStatus: 404,
+        latencyMs: r.latencyMs,
+        url,
+        skippedReason: 'Shodan 历史快照未收录该 IP（不代表无服务或家宽）',
+        parsed: { indexed: false, ports: [], hostnames: [], tags: [] }
+      };
+    }
+    if (!r.ok) return r;
+    const d = r.data || {};
+    return {
+      ...r,
+      parsed: {
+        indexed: true,
+        ports: Array.isArray(d.ports) ? d.ports : [],
+        hostnames: Array.isArray(d.hostnames) ? d.hostnames : [],
+        tags: Array.isArray(d.tags) ? d.tags : []
+      }
+    };
+  }
+
+  async function queryPeeringDB(asnNum, signal) {
+    const clean = String(asnNum || '').replace(/^AS/i, '').trim();
+    if (!/^\d+$/.test(clean)) {
+      return { ok: false, code: 'SKIPPED', latencyMs: 0, url: '', error: '缺少有效 ASN' };
+    }
+    const url = `https://www.peeringdb.com/api/net?asn=${encodeURIComponent(clean)}`;
+    const r = await fetchJsonSafe('peeringdb', url, { signal });
+    if (!r.ok) return r;
+    const row = Array.isArray(r.data && r.data.data) ? r.data.data[0] : null;
+    if (!row) {
+      return {
+        ...r,
+        skippedReason: `AS${clean} 未在 PeeringDB 登记`,
+        parsed: { found: false, infoType: null, name: null, ixCount: null, facCount: null }
+      };
+    }
+    return {
+      ...r,
+      parsed: {
+        found: true,
+        infoType: row.info_type || null,
+        name: row.name || null,
+        ixCount: typeof row.ix_count === 'number' ? row.ix_count : null,
+        facCount: typeof row.fac_count === 'number' ? row.fac_count : null,
+        ratio: row.info_ratio || null
+      }
+    };
+  }
+
   async function fetchOwnIP(signal) {
     const attempts = [
       { id: 'ipquery', url: 'https://api.ipquery.io/?format=json', pick: d => d && d.ip },
@@ -3516,6 +3694,9 @@ Confidence of Abuse is 0%</div>
     const dnsbl = rawResults.dnsbl && rawResults.dnsbl.ok ? rawResults.dnsbl.parsed : null;
     const ipw = rawResults.ipwhois && rawResults.ipwhois.ok ? rawResults.ipwhois.parsed : null;
     const fip = rawResults.freeipapi && rawResults.freeipapi.ok ? rawResults.freeipapi.parsed : null;
+    const l3 = rawResults.layer3_open && rawResults.layer3_open.ok ? rawResults.layer3_open.parsed : null;
+    const shodan = rawResults.shodan_idb && rawResults.shodan_idb.ok ? rawResults.shodan_idb.parsed : null;
+    const pdb = rawResults.peeringdb && rawResults.peeringdb.ok ? rawResults.peeringdb.parsed : null;
 
     // 1. Basic Info with Provenance
     const countryCode = pickFirst([
@@ -3621,6 +3802,30 @@ Confidence of Abuse is 0%</div>
     if (fip && typeof fip.isProxy === 'boolean') {
       voteAttr('PROXY', fip.isProxy, 'FreeIPAPI');
     }
+    if (l3) {
+      const fl = l3.flags || {};
+      if (typeof fl.vpn === 'boolean') voteAttr('VPN', fl.vpn, 'Layer3 Intel');
+      if (typeof fl.proxy === 'boolean') voteAttr('PROXY', fl.proxy, 'Layer3 Intel');
+      if (typeof fl.tor === 'boolean') voteAttr('TOR', fl.tor, 'Layer3 Intel');
+      if (typeof fl.hosting === 'boolean') voteAttr('HOSTING', fl.hosting, 'Layer3 Intel');
+      if (typeof fl.anonymizer === 'boolean') voteAttr('ANONYMOUS', fl.anonymizer, 'Layer3 Intel');
+      if (typeof fl.relay === 'boolean') voteAttr('PRIVACY RELAY', fl.relay, 'Layer3 Intel');
+      const l3t = (l3.type || '').toLowerCase();
+      if (l3t === 'residential') {
+        voteAttr('RESIDENTIAL', true, 'Layer3 Intel');
+        voteAttr('DATACENTER', false, 'Layer3 Intel');
+      } else if (l3t === 'mobile') {
+        voteAttr('MOBILE', true, 'Layer3 Intel');
+      } else if (l3t === 'hosting' || l3t === 'datacenter_proxy') {
+        voteAttr('DATACENTER', true, 'Layer3 Intel');
+        voteAttr('HOSTING', true, 'Layer3 Intel');
+      } else if (l3t === 'isp_proxy') {
+        voteAttr('PROXY', true, 'Layer3 Intel (ISP Proxy)');
+      }
+      if (l3.riskReasons && l3.riskReasons.includes('recent_reassignment')) {
+        voteAttr('LEASED', true, 'Layer3 Intel (recent_reassignment)');
+      }
+    }
     if (ipw && ipw.connType) {
       const ct = ipw.connType.toLowerCase();
       if (ct === 'hosting') {
@@ -3701,6 +3906,16 @@ Confidence of Abuse is 0%</div>
     const scores = {
       ipquery: (ipq && ipq.risk && typeof ipq.risk.risk_score === 'number')
         ? { raw: ipq.risk.risk_score, trust: clampScore(100 - ipq.risk.risk_score), label: '风险分 (越低越安全)', source: '自动获取' }
+        : null,
+      layer3: (l3 && typeof l3.riskScore === 'number')
+        ? {
+            raw: l3.riskScore,
+            trust: clampScore(100 - l3.riskScore),
+            level: l3.riskLevel,
+            reasons: l3.riskReasons || [],
+            label: '风险分 (含网络类型因素)',
+            source: '自动获取 (IPv4)'
+          }
         : null,
       scamalytics: (manualSupp && typeof manualSupp.scamalytics === 'number')
         ? { raw: manualSupp.scamalytics, trust: clampScore(100 - manualSupp.scamalytics), label: '欺诈分 (越低越安全)', source: '已手动补充' }
@@ -3818,6 +4033,8 @@ Confidence of Abuse is 0%</div>
       abuseContacts: ripe ? ripe.abuseContacts : [],
       anycast: Boolean(ipi && ipi.anycast),
       distinctCountries,
+      rdapNetName: rdap ? rdap.name : null,
+      peeringInfoType: pdb && pdb.found ? pdb.infoType : null,
       networkType: inferNetworkType({}, attrs, ipq, ipw, ipi)
     };
 
@@ -3856,15 +4073,182 @@ Confidence of Abuse is 0%</div>
       dnsblCheckedCount,
       telemetry,
       completeness: { autoSuccess, autoEnabled, manualCount },
+      layer3: l3,
+      shodan,
+      peeringdb: pdb,
       rawResults,
       manualSupp
     };
 
-    // 8. Local Rule Engines (Module 0 Summary + AI Friendliness, Module 5 & Module 6)
+    // 8. Local Rule Engines (V1.2 Five-Dim Checkup + Summary + AI Friendliness + Mod 5 & 6)
+    report.checkup = computeCheckupProfile(report);
+    report.scoring.confidence = report.checkup.evalConfidence;
     report.summary = computeHealthSummary(report);
     report.analysis = generateNetworkAnalysis(report);
     report.evaluation = generateComprehensiveEvaluation(report);
     return report;
+  }
+
+  function computeCheckupProfile(r) {
+    const { basic, attrs, layer3: l3, shodan, peeringdb: pdb, blacklists, scores, completeness } = r;
+    const ver = detectIPVersion(r.ip);
+    const l3t = (l3 && l3.type ? l3.type : '').toLowerCase();
+    const ptrLow = (basic.ptr || '').toLowerCase();
+    const rdapLow = (`${basic.rdapNetName || ''} ${basic.org || ''}`).toLowerCase();
+    const pdbType = pdb && pdb.found && pdb.infoType ? pdb.infoType : null;
+
+    // Deployment clues from PTR naming & passive Shodan snapshot
+    const ptrResClue = /\b(pool|pppoe|dsl|adsl|vdsl|cable|fiber|ftth|dynamic|dyn|cust|home|broadband|res)\b/.test(ptrLow);
+    const ptrHostClue = /\b(vps|host|hosting|server|srv|cloud|dedi|static|dc|colo|compute|ec2|node)\b/.test(ptrLow);
+    const rdapPoolClue = /\b(pool|pppoe|broadband|dsl|residential|ftth|dialup|home)\b/.test(rdapLow);
+    const serverPorts = (shodan && shodan.indexed && Array.isArray(shodan.ports))
+      ? shodan.ports.filter(p => [22, 25, 53, 80, 443, 465, 587, 853, 2082, 2087, 3128, 3306, 5432, 6379, 8080, 8443, 8888, 9000].includes(p))
+      : [];
+
+    // 1. 真假家宽专项研判 + 类型把握 (高/中/低)
+    let idLabel = 'ISP / 网络归属待进一步证实';
+    let idTone = 'gray';
+    let typeConf = '低';
+    const idEvidence = [];
+
+    if (attrs.TOR.state === 'hit') {
+      idLabel = 'Tor 匿名出口';
+      idTone = 'red';
+      typeConf = '高';
+      idEvidence.push('命中 Tor 出口标记');
+    } else if (l3t === 'datacenter_proxy') {
+      idLabel = '机房代理出口 (Datacenter Proxy)';
+      idTone = 'red';
+      typeConf = '高';
+      idEvidence.push('Layer3 专项归类为 datacenter_proxy');
+    } else if (l3t === 'isp_proxy') {
+      idLabel = '疑似伪家宽 (ISP Proxy)';
+      idTone = 'yellow';
+      typeConf = '中';
+      idEvidence.push('Layer3 专项识别为 isp_proxy（具宽带画像但呈现托管代理特征）');
+    } else if (l3t === 'mobile' || attrs.MOBILE.state === 'hit') {
+      idLabel = '移动蜂窝网络 (Mobile)';
+      idTone = 'green';
+      typeConf = (l3t === 'mobile' && attrs.MOBILE.state === 'hit') ? '高' : '中';
+      idEvidence.push('识别为移动运营商蜂窝出口（通常多用户共享 NAT）');
+    } else if (basic.anycast) {
+      idLabel = '机房 / Anycast 基础设施';
+      idTone = 'accent';
+      typeConf = '高';
+      idEvidence.push('IPinfo 标识 Anycast 任播基础设施');
+    } else if (l3t === 'hosting' || (attrs.DATACENTER.state === 'hit' && attrs.HOSTING.state === 'hit')) {
+      idLabel = '商业机房 / 数据中心 IP';
+      idTone = 'yellow';
+      typeConf = (l3t === 'hosting' && attrs.DATACENTER.state === 'hit') ? '高' : '中';
+      idEvidence.push('多源指向 Hosting / Datacenter');
+    } else if (l3t === 'residential' || (attrs.RESIDENTIAL.state === 'hit' && attrs.DATACENTER.state !== 'hit')) {
+      // Check for counter-evidence (server ports / hosting / proxy -> 伪家宽 suspect!)
+      if (attrs.HOSTING.state === 'hit' || attrs.PROXY.state === 'hit' || ptrHostClue) {
+        idLabel = '疑似伪家宽 / 代理化家宽';
+        idTone = 'yellow';
+        typeConf = '中';
+        idEvidence.push('具住宅分类但存在托管/代理或服务器命名反证');
+      } else {
+        idLabel = '真家宽倾向 (Residential)';
+        idTone = 'green';
+        typeConf = (pdbType === 'Cable/DSL/ISP' || rdapPoolClue || ptrResClue) ? '中' : '低';
+        idEvidence.push('Layer3/住宅分类倾向宽带，且无托管代理反证（公开情报无法物理验机，仅表倾向，不等于独享）');
+      }
+    } else if (pdbType === 'Cable/DSL/ISP' && attrs.DATACENTER.state === 'clean') {
+      idLabel = '宽带运营商段（家宽/专线未证实）';
+      idTone = 'green';
+      typeConf = '中';
+      idEvidence.push('PeeringDB 显示 ASN 属 Cable/DSL/ISP，且 IPQuery 未标机房');
+    } else if (attrs.DATACENTER.state === 'hit' || attrs.HOSTING.state === 'hit') {
+      idLabel = '商业机房 / 云服务商 IP';
+      idTone = 'yellow';
+      typeConf = '中';
+      idEvidence.push('单一或同层数据源指向机房/托管');
+    }
+
+    if (pdbType) idEvidence.push(`PeeringDB ASN 类型: ${pdbType}`);
+    if (rdapPoolClue) idEvidence.push(`RDAP 分配名含宽带池关键词(${basic.rdapNetName})`);
+    if (ptrResClue) idEvidence.push(`PTR 含宽带池命名特征(${basic.ptr})`);
+    if (ptrHostClue) idEvidence.push(`PTR 含托管服务器特征(${basic.ptr})`);
+    if (serverPorts.length > 0) idEvidence.push(`Shodan 快照见服务器端口(${serverPorts.slice(0, 6).join(',')})`);
+
+    // 2. C段同段 (/24) 邻居环境 & 共享线索
+    const cPrefix = ver === 4 ? r.ip.split('.').slice(0, 3).join('.') + '.0/24' : null;
+    let cSegTitle = '暂无 C 段同段数据';
+    let cSegTone = 'gray';
+    let cSegDesc = ver === 6 ? 'C 段 /24 邻居画像主要面向 IPv4。' : 'Layer3 开放接口未返回同段代理统计。';
+    if (l3 && l3.proxyMap && typeof l3.proxyMap.exits_24 === 'number') {
+      const ex = l3.proxyMap.exits_24;
+      const ao = typeof l3.proxyMap.always_on_24 === 'number' ? l3.proxyMap.always_on_24 : 0;
+      const shTxt = l3.sharing ? `；共享标记：${String(l3.sharing).toUpperCase()}` : '；目标独享/共享人数：公开库未知';
+      if (ex === 0) {
+        cSegTitle = `同 /24 代理出口：0 个（较安静）`;
+        cSegTone = 'green';
+      } else if (ex <= 5) {
+        cSegTitle = `同 /24 代理出口：${ex} 个（常驻 ${ao}）`;
+        cSegTone = 'yellow';
+      } else {
+        cSegTitle = `同 /24 代理密集：${ex} 个（常驻 ${ao}）`;
+        cSegTone = 'red';
+      }
+      cSegDesc = `网段 ${cPrefix}（Layer3 邻居观测，口径未完全披露）${shTxt}。注：邻居代理统计仅作背景参考，不代表目标本身是代理。`;
+    }
+
+    // 3. 暴露部署旁证 (Shodan InternetDB 被动快照 + PTR)
+    let deployTitle = '未见明显服务器端口暴露';
+    let deployTone = 'gray';
+    let deployDesc = '无 Shodan 历史快照数据。';
+    let ports = [];
+    if (shodan) {
+      if (shodan.indexed) {
+        ports = shodan.ports || [];
+        deployTitle = ports.length > 0 ? `历史快照开放 ${ports.length} 个端口` : '已被 Shodan 收录（无开放端口）';
+        deployTone = serverPorts.length > 0 ? 'yellow' : 'info';
+        const hStr = shodan.hostnames && shodan.hostnames.length ? `；关联主机名 ${shodan.hostnames.slice(0, 3).join(', ')}` : '';
+        deployDesc = `Shodan 公开库历史快照（仅查库、不主动扫描）${hStr}。服务器端口可作托管部署旁证。`;
+      } else {
+        deployTitle = 'Shodan 历史库未收录';
+        deployTone = 'green';
+        deployDesc = '未被 Shodan 公开扫描库收录（仅作中性参考，不直接等于家庭宽带或无暴露服务）。';
+      }
+    }
+
+    // 4. 路由稳定性与 ASN 业务画像
+    let routeTitle = basic.rpkiStatus ? `RPKI: ${basic.rpkiStatus}` : '路由信息有限';
+    let routeTone = (basic.rpkiStatus || '').toLowerCase() === 'valid' ? 'green' : 'gray';
+    const routeParts = [];
+    if (l3 && l3.routing) {
+      const rt = l3.routing;
+      const shapeZh = rt.shape === 'stable' ? '稳定 (stable)' : rt.shape === 'rotating' ? '轮换波动 (rotating)' : (rt.shape || '未知');
+      routeTitle = `路由形态：${shapeZh}`;
+      if (rt.shape === 'rotating') routeTone = 'yellow';
+      if (rt.origins) routeParts.push(`历史起源 ASN 数：${rt.origins}`);
+      if (rt.current_since) routeParts.push(`当前起源始于：${rt.current_since}`);
+      if (rt.first_seen) routeParts.push(`首次观测：${rt.first_seen}`);
+    }
+    if (pdb && pdb.found) {
+      routeParts.push(`PeeringDB 业务类型：${pdb.infoType || '未填'}${pdb.ixCount !== null ? `（接入 ${pdb.ixCount} 个 IX）` : ''}`);
+    }
+    const routeDesc = routeParts.length ? routeParts.join(' · ') : `CIDR ${basic.cidr || '未知'} · ${basic.bgpOrg || '未知广播机构'}`;
+
+    // 5. 独立评价把握 (高 / 中 / 低) — 参考 IP-Checkup：反映证据覆盖与独立性，不与分数互相打折
+    let evidenceLayers = 0;
+    if (basic.rir || basic.cidr) evidenceLayers++; // 登记/路由层
+    if (scores.ipquery || l3) evidenceLayers++; // 专项/风险分类层
+    if (r.dnsblCheckedCount > 0 || (r.rawResults.stopforumspam && r.rawResults.stopforumspam.ok)) evidenceLayers++; // 公开安全黑名单层
+    if (completeness.manualCount > 0 || (l3 && scores.ipquery)) evidenceLayers++; // 跨体系独立印证层
+    const hasConflict = Object.values(attrs).some(a => a.state === 'suspect');
+    let evalConfidence = '低';
+    if (evidenceLayers >= 4 && !hasConflict && completeness.autoSuccess >= 8) evalConfidence = '高';
+    else if (evidenceLayers >= 2 && completeness.autoSuccess >= 4) evalConfidence = '中';
+
+    return {
+      identity: { label: idLabel, tone: idTone, confidence: typeConf, evidence: idEvidence.join('；') || '当前证据有限，建议补充专业库。' },
+      cSegment: { prefix: cPrefix, title: cSegTitle, tone: cSegTone, desc: cSegDesc },
+      deploy: { title: deployTitle, tone: deployTone, desc: deployDesc, ports },
+      routing: { title: routeTitle, tone: routeTone, desc: routeDesc },
+      evalConfidence
+    };
   }
 
   function formatRiskWord(rawRisk) {
@@ -3880,9 +4264,13 @@ Confidence of Abuse is 0%</div>
     const listed = blacklists.filter(b => b.status === 'listed');
     const checkedBl = blacklists.filter(b => b.status === 'listed' || b.status === 'clean').length;
     const isSevere = scoring.severeFlags.length > 0 || listed.length > 0;
-    const isProxyOrVpn = attrs.VPN.state === 'hit' || attrs.PROXY.state === 'hit' || attrs.TOR.state === 'hit' || attrs['RESIDENTIAL PROXY'].state === 'hit';
+    const isProxyOrVpn = attrs.VPN.state === 'hit' || attrs.PROXY.state === 'hit' || attrs.TOR.state === 'hit' || attrs['RESIDENTIAL PROXY'].state === 'hit' || attrs.ANONYMOUS.state === 'hit';
     const isDc = attrs.DATACENTER.state === 'hit' || attrs.HOSTING.state === 'hit';
     const ipqRaw = scores.ipquery ? scores.ipquery.raw : null;
+    const l3Type = (r.layer3 && r.layer3.type ? r.layer3.type : '').toLowerCase();
+    const l3Raw = scores.layer3 ? scores.layer3.raw : null;
+    const isStrongProxy = attrs.TOR.state === 'hit' || attrs.PROXY.state === 'hit' || attrs['RESIDENTIAL PROXY'].state === 'hit'
+      || l3Type === 'datacenter_proxy' || (l3Raw !== null && l3Raw >= 75);
 
     // 1. Overall Verdict (Plain Chinese for beginners)
     let tone = 'green';
@@ -3916,6 +4304,8 @@ Confidence of Abuse is 0%</div>
     let netExplain = '以公开归属库为准，暂未细分住宅或企业专线。';
     if (basic.anycast) netExplain = '公共任播/云边缘节点，常用于 DNS 或 CDN，非普通家庭宽带。';
     else if (attrs.TOR.state === 'hit') netExplain = 'Tor 匿名出口，几乎所有主流风控站点都会严格拦截。';
+    else if (l3Type === 'datacenter_proxy') netExplain = '专项情报识别为机房代理出口，风控系统极易识别为代理流量。';
+    else if (l3Type === 'isp_proxy') netExplain = '具宽带运营商画像但呈现代理/托管特征（伪家宽倾向）。';
     else if (attrs.VPN.state === 'hit' || attrs.PROXY.state === 'hit') netExplain = '多人共享出口，容易触发登录风控或人机验证。';
     else if (isDc) netExplain = '云服务器 / 机房 IP，速度通常稳定，但对风控敏感的站点偶有验证码。';
     else if (attrs.MOBILE.state === 'hit') netExplain = '移动蜂窝流量出口，通常为正常手机用户共享 NAT。';
@@ -3930,11 +4320,11 @@ Confidence of Abuse is 0%</div>
       aiTone = 'gray';
       aiBadge = '无法评估';
       aiOneLiner = '未获取到有效公开数据，请恢复网络后重试，或点击补充专业库分数。';
-    } else if (listed.length > 0 || attrs.TOR.state === 'hit' || attrs.PROXY.state === 'hit' || attrs['RESIDENTIAL PROXY'].state === 'hit' || (ipqRaw !== null && ipqRaw >= 60) || (scoring.available && scoring.score < 50)) {
+    } else if (listed.length > 0 || isStrongProxy || (ipqRaw !== null && ipqRaw >= 60) || (scoring.available && scoring.score < 50)) {
       aiTone = 'red';
       aiBadge = 'AI 友好度偏低';
-      aiOneLiner = '存在黑名单、公开代理/Tor 或高风险记录，使用主流 AI 平台时触发验证码、降智、封号风控或拒绝访问的概率较高（基于网络特征参考，非实测解锁）。';
-    } else if (isDc || attrs.VPN.state === 'hit' || (ipqRaw !== null && ipqRaw >= 25) || (scoring.available && scoring.score < 75)) {
+      aiOneLiner = '存在黑名单、公开/机房代理或高风险匿名标记，使用主流 AI 平台时触发验证码、降智、封号风控或拒绝访问的概率较高（基于网络特征参考，非实测解锁）。';
+    } else if (isDc || isProxyOrVpn || l3Type === 'isp_proxy' || (ipqRaw !== null && ipqRaw >= 25) || (scoring.available && scoring.score < 75)) {
       aiTone = 'yellow';
       aiBadge = 'AI 可用性中等（机房/VPN 特征）';
       aiOneLiner = '公开黑名单干净，但带有机房/云服务商或 VPN 特征，访问对机房段敏感的 AI 平台时偶发人机验证或频控（具体能否使用仍取决于目标平台实时策略与地区限制）。';
@@ -3969,16 +4359,17 @@ Confidence of Abuse is 0%</div>
   }
 
   function getScoreGrade(score) {
-    if (score >= 90) return { label: '优秀', color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 75) return { label: '良好', color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 60) return { label: '一般', color: 'var(--yellow)', pill: 'pill-yellow' };
-    if (score >= 40) return { label: '较差', color: 'var(--yellow)', pill: 'pill-yellow' };
-    return { label: '高风险', color: 'var(--red)', pill: 'pill-red' };
+    if (score >= 90) return { label: '优秀', tier: '👑 夯', color: 'var(--green)', pill: 'pill-green' };
+    if (score >= 80) return { label: '良好', tier: '🔥 顶级', color: 'var(--green)', pill: 'pill-green' };
+    if (score >= 70) return { label: '良好', tier: '🏅 人上人', color: 'var(--green)', pill: 'pill-green' };
+    if (score >= 50) return { label: '一般', tier: '🗿 NPC', color: 'var(--yellow)', pill: 'pill-yellow' };
+    return { label: '高风险', tier: '💩 拉完了', color: 'var(--red)', pill: 'pill-red' };
   }
 
   function computeCompositeScore(scores, attrs, blacklists) {
     const defs = [
       { key: 'ipquery', name: 'IPQuery', dir: '100 - 风险分' },
+      { key: 'layer3', name: 'Layer3 Intel', dir: '100 - 风险分' },
       { key: 'scamalytics', name: 'Scamalytics', dir: '100 - 欺诈分' },
       { key: 'ipdata', name: 'IPdata', dir: '信任分原值' },
       { key: 'proxycheck', name: 'ProxyCheck', dir: '100 - 风险分' },
@@ -4336,6 +4727,7 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const ADAPTER_MAP = {
     ipquery: queryIPQuery,
+    layer3_open: queryLayer3Open,
     ripestat: queryRIPEstat,
     ipguide: queryIPGuide,
     ipinfo: queryIPInfo,
@@ -4345,7 +4737,8 @@ Confidence of Abuse is 0%</div>
     stopforumspam: queryStopForumSpam,
     dnsbl: queryDNSBLs,
     ipwhois: queryIPWhois,
-    freeipapi: queryFreeIPAPI
+    freeipapi: queryFreeIPAPI,
+    shodan_idb: queryShodanInternetDB
   };
 
   async function inspectIP(ip, opts = {}) {
@@ -4362,30 +4755,33 @@ Confidence of Abuse is 0%</div>
       }
     }
 
-    const enabledIds = AUTO_SOURCES_META
+    const primaryIds = AUTO_SOURCES_META
       .map(m => m.id)
-      .filter(id => settings.enabledSources[id] !== false);
+      .filter(id => id !== 'peeringdb' && settings.enabledSources[id] !== false);
+    const wantPeering = settings.enabledSources.peeringdb !== false;
+    const totalCount = primaryIds.length + (wantPeering ? 1 : 0);
 
     if (onSourceUpdate) {
-      for (const id of enabledIds) onSourceUpdate(id, 'loading', '查询中...');
+      for (const id of primaryIds) onSourceUpdate(id, 'loading', '查询中...');
+      if (wantPeering) onSourceUpdate('peeringdb', 'loading', '等待 ASN...');
     }
 
     const rawResults = {};
     let done = 0;
-    const tasks = enabledIds.map(id => {
+    const tasks = primaryIds.map(id => {
       const fn = ADAPTER_MAP[id];
       return fn(ip, signal).then(res => {
         rawResults[id] = res;
         done++;
         if (onSourceUpdate) {
-          onSourceUpdate(id, res.ok ? 'ok' : (res.code === 'RATE_LIMIT' ? 'warn' : 'err'), res.ok ? `${res.latencyMs}ms` : res.error, done, enabledIds.length);
+          onSourceUpdate(id, res.ok ? 'ok' : (res.code === 'RATE_LIMIT' ? 'warn' : 'err'), res.ok ? `${res.latencyMs}ms` : res.error, done, totalCount);
         }
         return { id, res };
       }).catch(err => {
         const fail = { ok: false, code: 'UNKNOWN', latencyMs: 0, url: '', error: err && err.message ? err.message : '未知异常' };
         rawResults[id] = fail;
         done++;
-        if (onSourceUpdate) onSourceUpdate(id, 'err', fail.error, done, enabledIds.length);
+        if (onSourceUpdate) onSourceUpdate(id, 'err', fail.error, done, totalCount);
         return { id, res: fail };
       });
     });
@@ -4393,6 +4789,25 @@ Confidence of Abuse is 0%</div>
     await Promise.allSettled(tasks);
     if (signal && signal.aborted) {
       throw new DOMException('Aborted', 'AbortError');
+    }
+
+    // Chained PeeringDB ASN lookup once primary sources resolve ASN
+    if (wantPeering) {
+      const resolvedAsn = (rawResults.ripestat && rawResults.ripestat.ok && rawResults.ripestat.parsed && rawResults.ripestat.parsed.asn)
+        || (rawResults.ipguide && rawResults.ipguide.ok && rawResults.ipguide.parsed && rawResults.ipguide.parsed.asn)
+        || (rawResults.ipquery && rawResults.ipquery.ok && rawResults.ipquery.parsed && rawResults.ipquery.parsed.isp && rawResults.ipquery.parsed.isp.asn)
+        || (rawResults.layer3_open && rawResults.layer3_open.ok && rawResults.layer3_open.parsed && rawResults.layer3_open.parsed.network && rawResults.layer3_open.parsed.network.asn)
+        || (rawResults.ipwhois && rawResults.ipwhois.ok && rawResults.ipwhois.parsed && rawResults.ipwhois.parsed.asn);
+      try {
+        const pr = await queryPeeringDB(resolvedAsn, signal);
+        rawResults.peeringdb = pr;
+        done++;
+        if (onSourceUpdate) onSourceUpdate('peeringdb', pr.ok ? 'ok' : 'err', pr.ok ? `${pr.latencyMs}ms` : pr.error, done, totalCount);
+      } catch (err) {
+        rawResults.peeringdb = { ok: false, code: 'UNKNOWN', latencyMs: 0, url: '', error: err && err.message ? err.message : '异常' };
+        done++;
+        if (onSourceUpdate) onSourceUpdate('peeringdb', 'err', '异常', done, totalCount);
+      }
     }
 
     const report = buildReport(ip, rawResults, manualSupp, Date.now());
@@ -4403,6 +4818,34 @@ Confidence of Abuse is 0%</div>
       putCachedReport(report);
     }
     return report;
+  }
+
+  function buildAiInvestigationPrompt(r, mask = false) {
+    const ipStr = maskIP(r.ip, mask);
+    const ck = r.checkup || computeCheckupProfile(r);
+    const blHits = r.blacklists.filter(b => b.status === 'listed').map(b => b.name);
+    const hitTags = ATTR_DEFS.filter(d => d.risk && r.attrs[d.key].state === 'hit').map(d => d.key);
+    const missingPro = ['Scamalytics', 'AbuseIPDB', 'IPdata', 'ProxyCheck', 'IP2Location']
+      .filter(name => !r.scores[name.toLowerCase()]);
+    return [
+      `请作为专业的 IP 情报分析员，基于以下已由本地公开库实测获取的事实，对我提供的目标 IP 进行进一步联网交叉核实并给出客观的中文验货结论（不瞎猜、不把未查当成无记录、不保证特定平台解锁）：`,
+      ``,
+      `目标 IP：${ipStr} (${r.basic.version})`,
+      `【已查证公开骨架】`,
+      `- 位置与运营商：${r.basic.countryDisplay}${r.basic.city ? ' / ' + r.basic.city : ''} | ${r.basic.asn || '未知ASN'} | ${r.basic.isp || r.basic.org || '未知'}`,
+      `- 注册与路由：RIR ${r.basic.rir || '未知'} | CIDR ${r.basic.cidr || '未知'} | RPKI ${r.basic.rpkiStatus || '未知'} | ${ck.routing.title}`,
+      `- 真假家宽初步研判：${ck.identity.label}（类型把握：${ck.identity.confidence}；依据：${ck.identity.evidence}）`,
+      `- 同段 /24 环境：${ck.cSegment.title}（${ck.cSegment.desc}）`,
+      `- 暴露部署快照：${ck.deploy.title}${ck.deploy.ports.length ? ' [' + ck.deploy.ports.join(', ') + ']' : ''}`,
+      `- 自动风险评分：IPQuery=${r.scores.ipquery ? r.scores.ipquery.raw + '/100' : '暂无'}；Layer3=${r.scores.layer3 ? r.scores.layer3.raw + '/100 (' + (r.scores.layer3.reasons || []).join(',') + ')' : '暂无'}`,
+      `- 已查公开黑名单：${blHits.length ? '命中 ' + blHits.join('、') : 'StopForumSpam 与 7 个实时 DNSBL 均未命中'}`,
+      `- 已命中风险属性：${hitTags.length ? hitTags.join(', ') : '无'}`,
+      ``,
+      `【待你联网补齐的缺口】`,
+      `1. 核查商业库记录（如 ${missingPro.join('、') || 'Spamhaus / CleanTalk'}）与近期真实滥用举报；`,
+      `2. 结合 C 段邻居与社区/产品线索，核实该 IP 更偏向真家宽、伪家宽(ISP Proxy) 还是普通机房，及是否存在多人共享；`,
+      `3. 按「验货结论 → 简单说 → 真假家宽证据 → 历史信誉 → 共享与同段 → 综合评分与评价把握」输出清晰报告并附核查链接。`
+    ].join('\n');
   }
 
   /* =========================================================================
@@ -4713,8 +5156,8 @@ Confidence of Abuse is 0%</div>
         title: '本地综合分',
         val: r.scoring.available ? r.scoring.score : null,
         pct: r.scoring.available ? r.scoring.score / 100 : 0,
-        sub: r.scoring.available ? r.scoring.grade.label : '需≥2源',
-        color: r.scoring.available ? (r.scoring.score >= 75 ? pal.green : r.scoring.score >= 40 ? pal.yellow : pal.red) : pal.gray
+        sub: r.scoring.available ? `${r.scoring.grade.tier || r.scoring.grade.label}` : '需≥2源',
+        color: r.scoring.available ? (r.scoring.score >= 70 ? pal.green : r.scoring.score >= 50 ? pal.yellow : pal.red) : pal.gray
       },
       {
         title: 'IPQuery风险',
@@ -4724,18 +5167,18 @@ Confidence of Abuse is 0%</div>
         color: r.scores.ipquery ? (r.scores.ipquery.raw <= 25 ? pal.green : r.scores.ipquery.raw <= 60 ? pal.yellow : pal.red) : pal.gray
       },
       {
-        title: 'Scamalytics',
-        val: r.scores.scamalytics ? r.scores.scamalytics.raw : null,
-        pct: r.scores.scamalytics ? r.scores.scamalytics.raw / 100 : 0,
-        sub: r.scores.scamalytics ? '欺诈分' : '待补充',
-        color: r.scores.scamalytics ? (r.scores.scamalytics.raw <= 25 ? pal.green : r.scores.scamalytics.raw <= 60 ? pal.yellow : pal.red) : pal.gray
+        title: 'Layer3 风险',
+        val: r.scores.layer3 ? r.scores.layer3.raw : null,
+        pct: r.scores.layer3 ? r.scores.layer3.raw / 100 : 0,
+        sub: r.scores.layer3 ? ((r.layer3 && r.layer3.type) || '越低越安全') : '仅IPv4/暂无',
+        color: r.scores.layer3 ? (r.scores.layer3.raw <= 25 ? pal.green : r.scores.layer3.raw <= 60 ? pal.yellow : pal.red) : pal.gray
       },
       {
-        title: 'IPdata / Abuse',
-        val: r.scores.ipdata ? r.scores.ipdata.raw : (r.scores.abuseipdb ? r.scores.abuseipdb.raw : null),
-        pct: r.scores.ipdata ? r.scores.ipdata.raw / 100 : (r.scores.abuseipdb ? r.scores.abuseipdb.raw / 100 : 0),
-        sub: r.scores.ipdata ? 'IPdata信任' : (r.scores.abuseipdb ? 'Abuse置信%' : '待补充'),
-        color: r.scores.ipdata ? (r.scores.ipdata.raw >= 75 ? pal.green : pal.yellow) : (r.scores.abuseipdb ? (r.scores.abuseipdb.raw <= 25 ? pal.green : pal.red) : pal.gray)
+        title: '专业库补充',
+        val: r.scores.scamalytics ? r.scores.scamalytics.raw : (r.scores.ipdata ? r.scores.ipdata.raw : (r.scores.abuseipdb ? r.scores.abuseipdb.raw : null)),
+        pct: r.scores.scamalytics ? r.scores.scamalytics.raw / 100 : (r.scores.ipdata ? r.scores.ipdata.raw / 100 : (r.scores.abuseipdb ? r.scores.abuseipdb.raw / 100 : 0)),
+        sub: r.scores.scamalytics ? 'Scamalytics' : (r.scores.ipdata ? 'IPdata信任' : (r.scores.abuseipdb ? 'Abuse置信%' : '待补充')),
+        color: r.scores.scamalytics ? (r.scores.scamalytics.raw <= 25 ? pal.green : pal.red) : (r.scores.ipdata ? (r.scores.ipdata.raw >= 75 ? pal.green : pal.yellow) : (r.scores.abuseipdb ? (r.scores.abuseipdb.raw <= 25 ? pal.green : pal.red) : pal.gray))
       }
     ];
 
@@ -5033,7 +5476,8 @@ Confidence of Abuse is 0%</div>
   }
 
   function renderReport(r) {
-    // Ensure older history snapshots loaded from storage also have r.summary
+    // Ensure older history snapshots loaded from storage also have r.checkup & r.summary
+    if (!r.checkup) r.checkup = computeCheckupProfile(r);
     if (!r.summary) r.summary = computeHealthSummary(r);
     currentReport = r;
     const isSimple = (settings.uiMode || 'simple') === 'simple';
@@ -5104,13 +5548,19 @@ Confidence of Abuse is 0%</div>
     const sumWrap = document.getElementById('rpt-summary-card');
     clearNode(sumWrap);
     const sm = r.summary;
+    const ck = r.checkup;
     const vPillCls = sm.tone === 'green' ? 'pill-green' : sm.tone === 'yellow' ? 'pill-yellow' : 'pill-red';
     const aiPillCls = sm.ai.tone === 'green' ? 'pill-green' : sm.ai.tone === 'yellow' ? 'pill-yellow' : sm.ai.tone === 'red' ? 'pill-red' : 'pill-gray';
     const locSimple = `${r.basic.countryDisplay.replace(/\s*\([A-Z]{2}\)$/, '')}${r.basic.city ? ' · ' + r.basic.city.split(',')[0] : ''}`;
+    const confPillCls = ck.evalConfidence === '高' ? 'pill-green' : ck.evalConfidence === '中' ? 'pill-accent' : 'pill-gray';
+    const riskSummaryVal = r.scoring.available
+      ? `综合 ${r.scoring.score} 分 · ${r.scoring.grade.tier || r.scoring.grade.label}`
+      : sm.riskText;
     sumWrap.appendChild(el('div', { class: `summary-hero tone-${sm.tone}` },
       el('div', { class: 'summary-top' },
         el('div', { class: 'summary-verdict' },
           el('span', { class: `pill ${vPillCls}` }, sm.verdictTag),
+          el('span', { class: `pill ${confPillCls}`, title: '评价把握反映已获取证据的覆盖度与独立性，与分数高低互相独立' }, `评价把握：${ck.evalConfidence}`),
           el('h2', { class: 'summary-headline' }, sm.headline)
         ),
         el('button', {
@@ -5129,13 +5579,13 @@ Confidence of Abuse is 0%</div>
           el('div', { class: 'summary-box-sub' }, `运营商：${r.basic.isp || r.basic.org || '未知'}`)
         ),
         el('div', { class: 'summary-box' },
-          el('div', { class: 'summary-box-lbl' }, '线路性质'),
-          el('div', { class: 'summary-box-val' }, r.basic.networkType),
-          el('div', { class: 'summary-box-sub' }, sm.netExplain)
+          el('div', { class: 'summary-box-lbl' }, '真假家宽 / 线路性质'),
+          el('div', { class: 'summary-box-val' }, ck.identity.label),
+          el('div', { class: 'summary-box-sub' }, `类型把握：${ck.identity.confidence} · ${sm.netExplain}`)
         ),
         el('div', { class: 'summary-box' },
-          el('div', { class: 'summary-box-lbl' }, '风险与黑名单体检'),
-          el('div', { class: 'summary-box-val' }, sm.riskText),
+          el('div', { class: 'summary-box-lbl' }, '综合评分与黑名单体检'),
+          el('div', { class: 'summary-box-val' }, riskSummaryVal),
           el('div', { class: 'summary-box-sub' }, sm.blLine)
         )
       ),
@@ -5150,7 +5600,57 @@ Confidence of Abuse is 0%</div>
       )
     ));
 
-    // Module 2: Risk Gauges (Beginner mode hides empty gray walls; Pro mode shows all 6)
+    // Module 0.5 (V1.2): Five-Dim IP Checkup (家宽辨伪 · C段邻居 · 暴露部署 · 路由画像)
+    const ckGrid = document.getElementById('rpt-checkup-grid');
+    const csegLinks = document.getElementById('rpt-cseg-links');
+    clearNode(ckGrid);
+    clearNode(csegLinks);
+    if (detectIPVersion(r.ip) === 4) {
+      const netAddr = r.ip.split('.').slice(0, 3).join('.') + '.0';
+      csegLinks.append(
+        el('a', { class: 'ext-pill', href: `https://ipqs.1ms.dog/zh-cn/?ip=${encodeURIComponent(r.ip)}`, target: '_blank', rel: 'noopener noreferrer', title: '在 1ms.dog 查看该 /24 全段 256 个 IP 的代理/恶意画像' }, '1ms.dog C段 ↗'),
+        el('a', { class: 'ext-pill', href: `https://iplark.com/${encodeURIComponent(r.ip)}`, target: '_blank', rel: 'noopener noreferrer', title: '在 IPLark 查看近 30 天代理活跃画像' }, 'IPLark ↗'),
+        el('a', { class: 'ext-pill', href: `https://ipgeolocation.io/browse/ipv4/${encodeURIComponent(netAddr)}/24`, target: '_blank', rel: 'noopener noreferrer', title: '在 IPGeolocation 查看 /24 网段概览' }, '网段 /24 ↗')
+      );
+    }
+    const tonePill = t => t === 'green' ? 'pill-green' : t === 'yellow' ? 'pill-yellow' : t === 'red' ? 'pill-red' : t === 'accent' ? 'pill-accent' : 'pill-gray';
+    ckGrid.append(
+      el('div', { class: 'checkup-item' },
+        el('div', { class: 'checkup-head' },
+          el('span', {}, '🏠 真假家宽研判'),
+          el('span', { class: `pill ${tonePill(ck.identity.tone)}` }, `把握:${ck.identity.confidence}`)
+        ),
+        el('div', { class: 'checkup-val' }, ck.identity.label),
+        el('div', { class: 'checkup-desc' }, ck.identity.evidence)
+      ),
+      el('div', { class: 'checkup-item' },
+        el('div', { class: 'checkup-head' },
+          el('span', {}, '🏘️ C段同段环境 & 共享'),
+          el('span', { class: `pill ${tonePill(ck.cSegment.tone)}` }, ck.cSegment.prefix || 'IPv6')
+        ),
+        el('div', { class: 'checkup-val' }, ck.cSegment.title),
+        el('div', { class: 'checkup-desc' }, ck.cSegment.desc)
+      ),
+      el('div', { class: 'checkup-item' },
+        el('div', { class: 'checkup-head' },
+          el('span', {}, '🔍 被动部署旁证 (Shodan)'),
+          el('span', { class: `pill ${tonePill(ck.deploy.tone)}` }, ck.deploy.ports.length ? `${ck.deploy.ports.length}端口` : '快照')
+        ),
+        el('div', { class: 'checkup-val' }, ck.deploy.title),
+        el('div', { class: 'checkup-desc' }, ck.deploy.desc),
+        ck.deploy.ports.length ? el('div', { class: 'port-chip-row' }, ...ck.deploy.ports.slice(0, 10).map(p => el('span', { class: 'port-chip' }, `:${p}`))) : null
+      ),
+      el('div', { class: 'checkup-item' },
+        el('div', { class: 'checkup-head' },
+          el('span', {}, '🧭 路由稳定与 ASN 业务'),
+          el('span', { class: `pill ${tonePill(ck.routing.tone)}` }, r.basic.peeringInfoType || r.basic.rpkiStatus || '路由')
+        ),
+        el('div', { class: 'checkup-val' }, ck.routing.title),
+        el('div', { class: 'checkup-desc' }, ck.routing.desc)
+      )
+    );
+
+    // Module 2: Risk Gauges (V1.2 includes automatic Layer3 Intel Open API!)
     const gWrap = document.getElementById('rpt-gauges');
     const simpleBar = document.getElementById('rpt-simple-supp-bar');
     const extStrip = document.getElementById('rpt-ext-strip');
@@ -5158,14 +5658,17 @@ Confidence of Abuse is 0%</div>
     clearNode(simpleBar);
 
     const ipqSub = r.scores.ipquery ? formatRiskWord(r.scores.ipquery.raw) + ' · 自动获取' : '接口未返回分数';
+    const l3Reasons = r.scores.layer3 && r.scores.layer3.reasons && r.scores.layer3.reasons.length
+      ? `原因: ${r.scores.layer3.reasons.slice(0, 2).join(', ')}`
+      : (detectIPVersion(r.ip) === 6 ? '开放接口仅支持 IPv4' : '未返回分数');
     const allGaugeConfigs = [
       {
         showInSimple: r.scoring.available,
         title: '综合信誉分',
         value: r.scoring.available ? r.scoring.score : null,
         trustVal: r.scoring.available ? r.scoring.score : null,
-        unit: r.scoring.available ? r.scoring.grade.label : null,
-        sub: r.scoring.available ? `本地参考 · ${r.scoring.validCount}源` : `需≥2独立源 (当前${r.scoring.validCount})`,
+        unit: r.scoring.available ? (r.scoring.grade.tier || r.scoring.grade.label) : null,
+        sub: r.scoring.available ? `本地参考 · ${r.scoring.validCount}源 · 把握:${ck.evalConfidence}` : `需≥2独立源 (当前${r.scoring.validCount})`,
         isComposite: true,
         actionLabel: '评分详情',
         onAction: () => openScoreDetailModal(r)
@@ -5177,6 +5680,15 @@ Confidence of Abuse is 0%</div>
         trustVal: r.scores.ipquery ? r.scores.ipquery.trust : null,
         unit: r.scores.ipquery ? (r.scores.ipquery.raw <= 15 ? '极低' : r.scores.ipquery.raw <= 35 ? '较低' : r.scores.ipquery.raw <= 60 ? '中等' : '较高') : null,
         sub: ipqSub,
+        actionLabel: null
+      },
+      {
+        showInSimple: r.scores.layer3 !== null,
+        title: 'Layer3 风险分',
+        value: r.scores.layer3 ? r.scores.layer3.raw : null,
+        trustVal: r.scores.layer3 ? r.scores.layer3.trust : null,
+        unit: '/100',
+        sub: r.scores.layer3 ? `${l3Reasons} · 自动` : l3Reasons,
         actionLabel: null
       },
       {
@@ -5222,7 +5734,7 @@ Confidence of Abuse is 0%</div>
     ];
 
     const visibleGauges = isSimple ? allGaugeConfigs.filter(g => g.showInSimple) : allGaugeConfigs;
-    gWrap.style.gridTemplateColumns = isSimple ? `repeat(${Math.min(4, Math.max(1, visibleGauges.length))}, minmax(160px, 1fr))` : '';
+    gWrap.style.gridTemplateColumns = '';
     for (const cfg of visibleGauges) gWrap.appendChild(createGaugeCard(cfg));
 
     if (isSimple) {
@@ -5818,6 +6330,7 @@ Confidence of Abuse is 0%</div>
       )),
       el('tbody', {}, ...[
         { key: 'ipquery', name: 'IPQuery', dir: '100 - 风险分' },
+        { key: 'layer3', name: 'Layer3 Intel (开放API)', dir: '100 - 风险分 (含类型因素)' },
         { key: 'scamalytics', name: 'Scamalytics', dir: '100 - 欺诈分' },
         { key: 'ipdata', name: 'IPdata', dir: '原值' },
         { key: 'proxycheck', name: 'ProxyCheck', dir: '100 - 风险分' },
@@ -6307,6 +6820,7 @@ Confidence of Abuse is 0%</div>
     clearNode(wBox);
     const wDefs = [
       ['ipquery', 'IPQuery 风险分'],
+      ['layer3', 'Layer3 Intel 风险分'],
       ['scamalytics', 'Scamalytics 欺诈分'],
       ['ipdata', 'IPdata 信任分'],
       ['proxycheck', 'ProxyCheck 风险分'],
@@ -6513,6 +7027,11 @@ Confidence of Abuse is 0%</div>
       if (!currentReport) return;
       const ok = await copyText(reportToCompactText(currentReport, currentMask));
       showToast(ok ? '已复制精简报告，可直接粘贴到 QQ 群/微信群' : '复制失败', ok ? 'ok' : 'err');
+    });
+    document.getElementById('btn-copy-ai-prompt').addEventListener('click', async () => {
+      if (!currentReport) return;
+      const ok = await copyText(buildAiInvestigationPrompt(currentReport, currentMask));
+      showToast(ok ? '已复制 AI 深度追查指令！直接粘贴给 Gemini / ChatGPT 即可继续深挖' : '复制失败', ok ? 'ok' : 'err');
     });
     document.getElementById('btn-export-png').addEventListener('click', openPosterModal);
     document.getElementById('select-export-fmt').addEventListener('change', e => {
