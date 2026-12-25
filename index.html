@@ -4,74 +4,85 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Rikka IP Inspector · 凛花 IP 检测器 V1.4</title>
+<title>Rikka IP Inspector · 凛花 IP 检测器 V1.5</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23739DFF'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230F141E'/%3E%3Cpath d='M32 10L50 18V33C50 44.5 42.3 52.8 32 56C21.7 52.8 14 44.5 14 33V18L32 10Z' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='7' fill='none' stroke='%23739DFF' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 :root {
-  --bg: #0F141E;
-  --bg-elev: #141B29;
-  --card: #182131;
-  --card-hover: #1E293D;
-  --card-subtle: #131B28;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.24);
-  --text: #E8EEF9;
-  --text-secondary: #A9B7CE;
-  --text-muted: #7C8CA6;
-  --accent: #739DFF;
-  --accent-rgb: 115, 157, 255;
+  --bg: #101215;
+  --bg-elev: #16191D;
+  --bg-soft: #1B1F25;
+  --card: #16191D;
+  --card-hover: #1D2229;
+  --card-subtle: #121519;
+  --border: rgba(241, 242, 242, 0.13);
+  --border-strong: rgba(241, 242, 242, 0.30);
+  --plate: #2B3037;
+  --signal: #FFFA00;
+  --signal-ink: #0E1013;
+  --snap: cubic-bezier(0.05, 0.95, 0.15, 1);
+  --text: #F1F2F2;
+  --text-dim: #B5BCC6;
+  --text-secondary: #B5BCC6;
+  --text-muted: #8C949E;
+  --accent: #35CDF5;
+  --accent-rgb: 53, 205, 245;
   --accent-soft: rgba(var(--accent-rgb), 0.14);
-  --accent-border: rgba(var(--accent-rgb), 0.36);
-  --green: #34D399;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --green-border: rgba(52, 211, 153, 0.34);
-  --yellow: #FBBF24;
-  --yellow-soft: rgba(251, 191, 36, 0.14);
-  --yellow-border: rgba(251, 191, 36, 0.36);
-  --red: #F87171;
-  --red-soft: rgba(248, 113, 113, 0.14);
-  --red-border: rgba(248, 113, 113, 0.36);
-  --gray: #94A3B8;
-  --gray-soft: rgba(148, 163, 184, 0.12);
-  --gray-border: rgba(148, 163, 184, 0.24);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
-  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.32);
-  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.48);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --accent-border: rgba(var(--accent-rgb), 0.40);
+  --green: #35CDF5;
+  --green-soft: rgba(53, 205, 245, 0.14);
+  --green-border: rgba(53, 205, 245, 0.38);
+  --yellow: #FFFA00;
+  --yellow-soft: rgba(255, 250, 0, 0.14);
+  --yellow-border: rgba(255, 250, 0, 0.42);
+  --red: #FF5562;
+  --red-soft: rgba(255, 85, 98, 0.14);
+  --red-border: rgba(255, 85, 98, 0.40);
+  --gray: #8C949E;
+  --gray-soft: rgba(140, 148, 158, 0.12);
+  --gray-border: rgba(140, 148, 158, 0.26);
+  --shadow-sm: 3px 3px 0 0 rgba(0, 0, 0, 0.42);
+  --shadow-md: 5px 5px 0 0 var(--plate);
+  --shadow-lg: 8px 8px 0 0 var(--plate);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
   --font-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "HarmonyOS Sans SC", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 html[data-theme="light"] {
-  --bg: #F3F6FB;
-  --bg-elev: #FFFFFF;
-  --card: #FFFFFF;
-  --card-hover: #F8FAFE;
-  --card-subtle: #EEF2F9;
-  --border: rgba(15, 23, 42, 0.10);
-  --border-strong: rgba(15, 23, 42, 0.18);
-  --text: #111827;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --bg: #EBECED;
+  --bg-elev: #F6F6F6;
+  --bg-soft: #E3E5E8;
+  --card: #F6F6F6;
+  --card-hover: #FFFFFF;
+  --card-subtle: #E3E5E8;
+  --border: rgba(17, 19, 23, 0.14);
+  --border-strong: rgba(17, 19, 23, 0.34);
+  --plate: #B9BDC2;
+  --text: #111317;
+  --text-dim: #454B52;
+  --text-secondary: #454B52;
+  --text-muted: #5C636B;
+  --accent: #0088AD;
+  --accent-rgb: 0, 136, 173;
   --accent-soft: rgba(var(--accent-rgb), 0.12);
-  --accent-border: rgba(var(--accent-rgb), 0.35);
-  --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.11);
-  --green-border: rgba(5, 150, 105, 0.30);
-  --yellow: #D97706;
-  --yellow-soft: rgba(217, 119, 6, 0.11);
-  --yellow-border: rgba(217, 119, 6, 0.30);
-  --red: #DC2626;
-  --red-soft: rgba(220, 38, 38, 0.10);
-  --red-border: rgba(220, 38, 38, 0.30);
-  --gray: #64748B;
-  --gray-soft: rgba(100, 116, 139, 0.10);
-  --gray-border: rgba(100, 116, 139, 0.22);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.14);
+  --accent-border: rgba(var(--accent-rgb), 0.38);
+  --green: #0088AD;
+  --green-soft: rgba(0, 136, 173, 0.11);
+  --green-border: rgba(0, 136, 173, 0.34);
+  --yellow: #B45309;
+  --yellow-soft: rgba(255, 250, 0, 0.42);
+  --yellow-border: rgba(180, 83, 9, 0.42);
+  --red: #EC3140;
+  --red-soft: rgba(236, 49, 64, 0.11);
+  --red-border: rgba(236, 49, 64, 0.36);
+  --gray: #5C636B;
+  --gray-soft: rgba(92, 99, 107, 0.10);
+  --gray-border: rgba(92, 99, 107, 0.24);
+  --shadow-sm: 3px 3px 0 0 rgba(17, 19, 23, 0.12);
+  --shadow-md: 5px 5px 0 0 var(--plate);
+  --shadow-lg: 8px 8px 0 0 var(--plate);
 }
 
 *, *::before, *::after {
@@ -1997,6 +2008,176 @@ details.telemetry summary::-webkit-details-marker { display: none; }
   .nav-tab { padding: 7px 4px; font-size: 11.5px; gap: 2px; }
   .nav-tab .icon-sm { display: none; }
 }
+/* V1.5 Endfield / Swiss Industrial Brutalist Visual Overhaul */
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-attachment: fixed;
+}
+html[data-theme="light"] body {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 23, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 23, 0.055) 1px, transparent 1px);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.topbar {
+  border-top: 3px solid var(--signal);
+  border-bottom: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+.brand-logo {
+  border-radius: 0 !important;
+  border: 1.5px solid var(--text) !important;
+  background: var(--bg-elev) !important;
+}
+.ver-pill {
+  border-radius: 0 !important;
+  background: var(--signal) !important;
+  color: var(--signal-ink) !important;
+  border: 1px solid var(--signal-ink) !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.nav-tabs, .nav-tab, .mode-switch, .mode-btn, .lang-select, .star-pill,
+.card, .hero-card, .btn, .ip-input, .input, .textarea, .select-sm,
+.pill, .tag-chip, .metric, .info-item, .gauge-card, .verdict-card,
+.checkup-card, .alert, .modal, .toast, .empty-card, .oss-star-banner,
+.oss-star-link, .radar-score-bar, .radar-check-item, .radar-exit-card,
+.radar-env-item, .radar-lat-row, .radar-lat-bar-bg, .radar-lat-bar-fill,
+.quick-score-row, .ai-ref-banner, .bl-clean-bar, .opt-supp-bar, .table-wrap {
+  border-radius: 0 !important;
+}
+.nav-tabs {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  padding: 2px;
+}
+.nav-tab {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background 0.18s var(--snap), color 0.18s var(--snap);
+}
+.nav-tab.active {
+  background: var(--signal) !important;
+  color: var(--signal-ink) !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .nav-tab.active {
+  background: #111317 !important;
+  color: var(--signal) !important;
+}
+.nav-tab.active .nav-badge {
+  background: var(--signal-ink);
+  color: var(--signal);
+}
+html[data-theme="light"] .nav-tab.active .nav-badge {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+.mode-btn.active {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+}
+.star-pill {
+  background: var(--signal) !important;
+  color: var(--signal-ink) !important;
+  border: 1px solid var(--signal-ink) !important;
+  font-weight: 800;
+}
+.hero-card, .verdict-card, .modal {
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: 6px 6px 0 0 var(--plate) !important;
+}
+.card {
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--plate) 55%, transparent);
+}
+.card-title-dot {
+  border-radius: 0 !important;
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--signal) !important;
+  border: 1px solid var(--signal-ink);
+}
+.btn {
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  transition: transform 0.18s var(--snap), background 0.18s var(--snap), border-color 0.18s var(--snap);
+}
+.btn-primary {
+  background: var(--signal) !important;
+  color: var(--signal-ink) !important;
+  border: 1px solid var(--signal) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  box-shadow: none !important;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  border-color: var(--text) !important;
+  transform: translateY(-1px);
+}
+html[data-theme="light"] .btn-primary:hover:not(:disabled) {
+  background: #111317 !important;
+  color: var(--signal) !important;
+}
+.btn-soft {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.btn-soft:hover:not(:disabled) {
+  border-color: var(--signal);
+  background: var(--card-hover);
+}
+.ip-input {
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+}
+.ip-input:focus {
+  border-color: var(--signal) !important;
+  box-shadow: 0 0 0 2px rgba(255, 250, 0, 0.22) !important;
+}
+html[data-theme="light"] .ip-input:focus {
+  border-color: #111317 !important;
+  box-shadow: 3px 3px 0 0 var(--signal) !important;
+}
+.oss-star-banner {
+  border: 1px solid var(--border-strong) !important;
+  border-left: 4px solid var(--signal) !important;
+  background: var(--bg-elev) !important;
+}
+.oss-star-link {
+  background: var(--signal) !important;
+  color: var(--signal-ink) !important;
+  font-weight: 800;
+}
+.radar-score-ring {
+  border-radius: 0 !important;
+  border-width: 2.5px !important;
+}
+.empty-card {
+  border-left: 3px solid var(--accent);
+}
+.verdict-card {
+  border-left: 4px solid var(--signal) !important;
+}
+@media (max-width: 760px) {
+  .card { border-radius: 0 !important; }
+}
 </style>
 </head>
 <body>
@@ -2014,7 +2195,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
       <div class="brand-text">
         <div class="brand-title">
           <span>Rikka IP Inspector</span>
-          <span class="ver-pill">V1.4</span>
+          <span class="ver-pill">V1.5</span>
         </div>
         <div class="brand-sub"><span data-i18n="brandSub">凛花 IP 检测器 · 本地独立运行版</span> · <span class="brand-credit">Designed by Rikka</span></div>
       </div>
@@ -2657,7 +2838,7 @@ details.telemetry summary::-webkit-details-marker { display: none; }
 </main>
 
 <footer class="footer">
-  <div><strong>Rikka IP Inspector V1.4</strong> · Designed by Rikka · <span data-i18n="footerMeta">单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥</span> · <a href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="footerStar">⭐ GitHub 开源主页（求 Star）</a></div>
+  <div><strong>Rikka IP Inspector V1.5</strong> · Designed by Rikka · <span data-i18n="footerMeta">单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥</span> · <a href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="footerStar">⭐ GitHub 开源主页（求 Star）</a></div>
   <div data-i18n="footerDisclaimer">注：综合评分、真假家宽倾向、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
 </footer>
 
@@ -2866,7 +3047,7 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const APP_NAME = 'Rikka IP Inspector';
   const APP_NAME_ZH = '凛花 IP 检测器';
-  const APP_VERSION = 'V1.4';
+  const APP_VERSION = 'V1.5';
   const STORAGE_PREFIX = 'rikka_ip_v1_';
 
   const DEFAULT_WEIGHTS = {
@@ -2882,7 +3063,7 @@ Confidence of Abuse is 0%</div>
     theme: 'dark',
     lang: 'zh',
     uiMode: 'simple',
-    accent: '#739DFF',
+    accent: '#35CDF5',
     timeoutSec: 8,
     cacheHours: 12,
     batchMax: 20,
@@ -3015,7 +3196,7 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const I18N = {
     zh: {
-      pageTitle: 'Rikka IP Inspector · 凛花 IP 检测器 V1.4',
+      pageTitle: 'Rikka IP Inspector · 凛花 IP 检测器 V1.5',
       brandSub: '凛花 IP 检测器 · 本地独立运行版',
       navInspector: '单IP检测', navRadar: '环境体检', navBatch: '批量检测', navHistory: '历史记录', navSettings: '设置',
       btnGotoRadar: '防风控环境体检',
@@ -3124,7 +3305,7 @@ Confidence of Abuse is 0%</div>
       tierS: '👑 夯', tierA: '🔥 顶级', tierB: '🏅 人上人', tierC: '🗿 NPC', tierD: '💩 拉完了'
     },
     en: {
-      pageTitle: 'Rikka IP Inspector V1.4 · Standalone IP & Env Radar Tool',
+      pageTitle: 'Rikka IP Inspector V1.5 · Standalone IP & Env Radar Tool',
       brandSub: 'Standalone Local IP Inspector',
       navInspector: 'Inspector', navRadar: 'Env Radar', navBatch: 'Batch', navHistory: 'History', navSettings: 'Settings',
       btnGotoRadar: 'Env & Leak Radar',
@@ -3233,7 +3414,7 @@ Confidence of Abuse is 0%</div>
       tierS: '👑 S-Tier', tierA: '🔥 A-Tier', tierB: '🏅 B-Tier', tierC: '🗿 C-Tier', tierD: '⚠️ D-Tier'
     },
     ja: {
-      pageTitle: 'Rikka IP Inspector V1.4 · 凛花 IP インスペクター',
+      pageTitle: 'Rikka IP Inspector V1.5 · 凛花 IP インスペクター',
       brandSub: 'ローカル完結型 IP 品質チェッカー',
       navInspector: '単一IP検査', navRadar: '環境診断', navBatch: '一括検査', navHistory: '履歴', navSettings: '設定',
       btnGotoRadar: '環境・漏洩診断',
@@ -3342,7 +3523,7 @@ Confidence of Abuse is 0%</div>
       tierS: '👑 Sランク', tierA: '🔥 Aランク', tierB: '🏅 Bランク', tierC: '🗿 Cランク', tierD: '⚠️ 要注意'
     },
     ko: {
-      pageTitle: 'Rikka IP Inspector V1.4 · 로컬 독립형 IP 품질 검사기',
+      pageTitle: 'Rikka IP Inspector V1.5 · 로컬 독립형 IP 품질 검사기',
       brandSub: '로컬 독립 실행형 IP 품질 검사기',
       navInspector: '단일 IP 검사', navRadar: '환경 진단', navBatch: '일괄 검사', navHistory: '기록', navSettings: '설정',
       btnGotoRadar: '환경·유출 진단',
@@ -5885,13 +6066,13 @@ Confidence of Abuse is 0%</div>
     const fontMono = 'Consolas, "Courier New", monospace';
 
     const pal = isDark ? {
-      bg: '#0F141E', card: '#182131', card2: '#131B28', border: 'rgba(148,163,184,0.22)',
-      text: '#E8EEF9', sub: '#9FB0CA', muted: '#7687A3',
-      accent: settings.accent || '#739DFF', green: '#34D399', yellow: '#FBBF24', red: '#F87171', gray: '#94A3B8'
+      bg: '#101215', card: '#16191D', card2: '#1C2026', border: 'rgba(241,242,242,0.16)',
+      text: '#F1F2F2', sub: '#B5BCC6', muted: '#8C949E',
+      accent: '#FFFA00', green: '#35CDF5', yellow: '#FFFA00', red: '#FF5562', gray: '#8C949E'
     } : {
-      bg: '#F3F6FB', card: '#FFFFFF', card2: '#EEF2F9', border: 'rgba(15,23,42,0.12)',
-      text: '#111827', sub: '#475569', muted: '#64748B',
-      accent: settings.accent || '#3B82F6', green: '#059669', yellow: '#D97706', red: '#DC2626', gray: '#64748B'
+      bg: '#EBECED', card: '#F6F6F6', card2: '#E3E5E8', border: 'rgba(17,19,23,0.18)',
+      text: '#111317', sub: '#454B52', muted: '#5C636B',
+      accent: '#0088AD', green: '#0088AD', yellow: '#B45309', red: '#EC3140', gray: '#5C636B'
     };
 
     // Pre-calculate dynamic height using an offscreen measurement pass

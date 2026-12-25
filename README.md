@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <strong>V1.4</strong> · Designed by Rikka ·
+  <strong>V1.5</strong> · Designed by Rikka ·
   <a href="https://poppypipopapolylrin-prog.github.io/rikka-ip/"><strong>🚀 在线直接使用 / Live Demo</strong></a>
   · 简体中文 / English / 日本語 / 한국어
 </p>
@@ -19,7 +19,8 @@
 ## ✨ 核心亮点 / Highlights
 
 - **🚀 点开即用 / 零环境零费用**：单个独立 HTML 文件（仅 ~400 KB），无需安装 Python/Node.js、无需部署后端、无需注册账号或申请 API Key，支持浏览器直接在线打开或下载后双击 `file://` 本地运行。
-- **🛡️ V1.4 新增「防风控环境 & 代理分流全链路体检 (Env Radar)」**：
+- **⚡ V1.5 全新「凛花工业机能风 (Endfield HUD)」视觉升级**：零圆角工业切角按钮、信号黄 `#FFFA00` + 电光青 `#35CDF5` 语义色体系、硬边建筑错位阴影与细微胶片噪点，深色冷炭黑与浅色混凝土双主题全面统一。
+- **🛡️ 内置「防风控环境 & 代理分流全链路体检 (Env Radar)」**：
   - **四路出口 & 分流漏流诊断**：并行实测海外代理 IPv4、国内直连 IP、IPv6 出口（自动抓出 IPv6 抢跑泄露）与 Cloudflare 边缘节点（PoP / HTTP / TLS / WARP）；
   - **WebRTC 真实 IP 泄露探测**：通过浏览器原生 STUN 检测是否绕过代理暴露局域网或真实公网 IP；
   - **浏览器环境 vs 出口 IP 一致度体检**：实时比对时区偏差、语言匹配度、WebGL GPU 渲染器（识别软件虚拟渲染）、本地 Canvas 指纹摘要与自动化标记；
