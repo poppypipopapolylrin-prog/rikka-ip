@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Rikka IP Inspector · 凛花 IP 检测器 V1.5</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23739DFF'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230F141E'/%3E%3Cpath d='M32 10L50 18V33C50 44.5 42.3 52.8 32 56C21.7 52.8 14 44.5 14 33V18L32 10Z' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='7' fill='none' stroke='%23739DFF' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='2.5' fill='%2334D399'/%3E%3C/svg%3E">
+<title>Rikka IP Inspector · 凛花 IP 检测器 V2.0</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='12,4 60,4 60,52 52,60 4,60 4,12' fill='%23101215' stroke='%23F1F2F2' stroke-width='2.5'/%3E%3Cpolygon points='46,4 60,4 60,18' fill='%23FFFA00'/%3E%3Ctext x='31' y='41' text-anchor='middle' font-family='Consolas,monospace' font-weight='900' font-size='26' fill='%23F1F2F2' letter-spacing='-1'%3ERK%3C/text%3E%3Crect x='14' y='47' width='36' height='3' fill='%23FFFA00'/%3E%3C/svg%3E">
 <style>
 :root {
   --bg: #101215;
@@ -2175,8 +2175,106 @@ html[data-theme="light"] .ip-input:focus {
 .verdict-card {
   border-left: 4px solid var(--signal) !important;
 }
+/* V2.0 Six-Dimension Competitive Score Breakdown & Podium */
+.v2-dims-wrap {
+  margin-top: 14px;
+  padding: 13px 14px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--signal);
+}
+.v2-dims-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.v2-dims-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v2-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-strong);
+}
+.v2-tier-ssr { background: var(--signal); color: var(--signal-ink); border-color: var(--signal-ink); }
+.v2-tier-sr  { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+.v2-tier-ap  { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+.v2-tier-a   { background: var(--gray-soft); color: var(--text); border-color: var(--border-strong); }
+.v2-tier-b   { background: var(--yellow-soft); color: var(--yellow); border-color: var(--yellow-border); }
+.v2-tier-cd  { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+.v2-dims-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.v2-dim-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.v2-dim-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+.v2-dim-name { font-weight: 700; color: var(--text); }
+.v2-dim-score { font-family: var(--font-mono); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.v2-dim-bar {
+  height: 5px;
+  background: var(--border);
+  overflow: hidden;
+}
+.v2-dim-fill {
+  height: 100%;
+  transition: width 0.35s var(--snap);
+}
+.v2-dim-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  word-break: break-word;
+}
+.v2-cap-note {
+  margin-top: 9px;
+  padding: 7px 10px;
+  background: var(--red-soft);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+}
+.rank-cell {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .v2-dims-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .card { border-radius: 0 !important; }
+  .v2-dims-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -2185,17 +2283,18 @@ html[data-theme="light"] .ip-input:focus {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand" id="brand-home" title="返回检测首页">
-      <div class="brand-logo" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-          <path d="M16 3L27 7.8V16.2C27 22.8 22.4 27.6 16 29.5C9.6 27.6 5 22.8 5 16.2V7.8L16 3Z" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="16" cy="15.5" r="4.5" stroke="var(--accent)" stroke-width="2"/>
-          <circle cx="16" cy="15.5" r="1.7" fill="var(--green)"/>
+      <div class="brand-logo" aria-hidden="true" style="border:none!important;background:transparent!important;padding:0;">
+        <svg viewBox="0 0 64 64" width="36" height="36">
+          <polygon points="10,2 62,2 62,54 54,62 2,62 2,10" fill="#101215" stroke="var(--border-strong)" stroke-width="2.2"/>
+          <polygon points="46,2 62,2 62,18" fill="#FFFA00"/>
+          <text x="31" y="40" text-anchor="middle" font-family="Cascadia Code,Consolas,monospace" font-weight="900" font-size="25" fill="#F1F2F2" letter-spacing="-1">RK</text>
+          <rect x="14" y="47" width="36" height="3" fill="#FFFA00"/>
         </svg>
       </div>
       <div class="brand-text">
         <div class="brand-title">
           <span>Rikka IP Inspector</span>
-          <span class="ver-pill">V1.5</span>
+          <span class="ver-pill">V2.0</span>
         </div>
         <div class="brand-sub"><span data-i18n="brandSub">凛花 IP 检测器 · 本地独立运行版</span> · <span class="brand-credit">Designed by Rikka</span></div>
       </div>
@@ -2398,6 +2497,7 @@ html[data-theme="light"] .ip-input:focus {
             </div>
           </div>
           <div class="gauges-grid" id="rpt-gauges"></div>
+          <div id="rpt-v2-dims"></div>
           <div id="rpt-simple-supp-bar"></div>
           <div class="ext-strip" id="rpt-ext-strip">
             <span class="card-sub" data-i18n="extStripLabel">专业风险库一键直达（已自动填入当前 IP，查看分数后可点右上角「补充专业库分数」快速填入）：</span>
@@ -2526,6 +2626,7 @@ html[data-theme="light"] .ip-input:focus {
         <button class="btn" id="btn-batch-pause" disabled data-i18n="btnPause">暂停</button>
         <button class="btn btn-danger" id="btn-batch-cancel" disabled data-i18n="btnCancel">取消</button>
         <button class="btn" id="btn-batch-retry" disabled data-i18n="btnRetry">重试失败项</button>
+        <button class="btn btn-soft" id="btn-batch-copy-board" disabled>🏆 复制群争霸榜单</button>
         <button class="btn" id="btn-batch-export-csv" disabled data-i18n="btnExpCsv">导出对比 CSV</button>
         <button class="btn" id="btn-batch-export-json" disabled data-i18n="btnExpJson">导出对比 JSON</button>
         <span class="card-sub" id="batch-parsed-count"></span>
@@ -2545,9 +2646,9 @@ html[data-theme="light"] .ip-input:focus {
       <div class="card">
         <div class="toolbar-row">
           <select id="batch-sort" class="select-sm" aria-label="排序方式">
-            <option value="order">默认顺序</option>
-            <option value="score_desc">按综合分/洁净度高到低</option>
-            <option value="score_asc">按综合分/洁净度低到高</option>
+            <option value="score_desc" selected>🏆 争霸榜：V2.0战力分高到低</option>
+            <option value="score_asc">按 V2.0战力分低到高</option>
+            <option value="order">输入原始顺序</option>
             <option value="risk_asc">按 IPQuery 风险低到高</option>
             <option value="risk_desc">按 IPQuery 风险高到低</option>
             <option value="bl_desc">按黑名单命中多到少</option>
@@ -2573,14 +2674,14 @@ html[data-theme="light"] .ip-input:focus {
             <thead>
               <tr>
                 <th style="width:32px;"><input type="checkbox" id="batch-check-all" aria-label="全选"></th>
+                <th>排名</th>
                 <th>IP 地址</th>
                 <th>状态</th>
                 <th>国家 / 城市</th>
                 <th>ASN / 运营商</th>
-                <th>IPQuery 风险</th>
-                <th>本地综合分</th>
-                <th>黑名单命中</th>
-                <th>命中风险标签</th>
+                <th>V2.0 战力分 / 段位</th>
+                <th>主要扣分点</th>
+                <th>黑名单</th>
                 <th>操作</th>
               </tr>
             </thead>
@@ -2652,7 +2753,8 @@ html[data-theme="light"] .ip-input:focus {
             <div class="card-sub" data-i18n="setThemeSub">深色科技风 / 浅色 Fluent 风格</div>
           </div>
           <select id="set-theme" class="select-sm">
-            <option value="dark" data-i18n="themeDark">深色模式（默认）</option>
+            <option value="auto">自动昼夜 (06-19浅色 / 19-06深色)</option>
+            <option value="dark" data-i18n="themeDark">深色模式</option>
             <option value="light" data-i18n="themeLight">浅色模式</option>
           </select>
         </div>
@@ -2838,7 +2940,7 @@ html[data-theme="light"] .ip-input:focus {
 </main>
 
 <footer class="footer">
-  <div><strong>Rikka IP Inspector V1.5</strong> · Designed by Rikka · <span data-i18n="footerMeta">单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥</span> · <a href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="footerStar">⭐ GitHub 开源主页（求 Star）</a></div>
+  <div><strong>Rikka IP Inspector V2.0</strong> · Designed by Rikka · <span data-i18n="footerMeta">单文件独立运行 · 开源免费 · 零 AI 消耗 · 零私人密钥</span> · <a href="https://github.com/poppypipopapolylrin-prog/rikka-ip" target="_blank" rel="noopener noreferrer" data-i18n="footerStar">⭐ GitHub 开源主页（求 Star）</a></div>
   <div data-i18n="footerDisclaimer">注：综合评分、真假家宽倾向、AI 友好度参考及文字评价均基于公开网络特征由本地规则生成，不代表特定服务的实时可用性保证。</div>
 </footer>
 
@@ -3047,7 +3149,7 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const APP_NAME = 'Rikka IP Inspector';
   const APP_NAME_ZH = '凛花 IP 检测器';
-  const APP_VERSION = 'V1.5';
+  const APP_VERSION = 'V2.0';
   const STORAGE_PREFIX = 'rikka_ip_v1_';
 
   const DEFAULT_WEIGHTS = {
@@ -3060,7 +3162,7 @@ Confidence of Abuse is 0%</div>
   };
 
   const DEFAULT_SETTINGS = {
-    theme: 'dark',
+    theme: 'auto',
     lang: 'zh',
     uiMode: 'simple',
     accent: '#35CDF5',
@@ -3196,8 +3298,8 @@ Confidence of Abuse is 0%</div>
    * ========================================================================= */
   const I18N = {
     zh: {
-      pageTitle: 'Rikka IP Inspector · 凛花 IP 检测器 V1.5',
-      brandSub: '凛花 IP 检测器 · 本地独立运行版',
+      pageTitle: 'Rikka IP Inspector · 凛花 IP 检测器 V2.0',
+      brandSub: '凛花 IP 检测器 · V2.0 高精度六维争霸内核',
       navInspector: '单IP检测', navRadar: '环境体检', navBatch: '批量检测', navHistory: '历史记录', navSettings: '设置',
       btnGotoRadar: '防风控环境体检',
       radarTitle: '防风控环境 & 代理分流全链路体检',
@@ -3265,7 +3367,7 @@ Confidence of Abuse is 0%</div>
       lblAiHead: 'AI 服务可用性参考（基于网络特征）', lblConf: '评价把握', lblTypeConf: '类型把握',
       btnSwitchPro: '切换到专业模式看全部细节', btnSwitchSimple: '切回小白精简模式',
       ckIdHead: '🏠 真假家宽研判', ckCSegHead: '🏘️ C段同段环境 & 共享', ckDeployHead: '🔍 被动部署旁证 (Shodan)', ckRouteHead: '🧭 路由稳定与 ASN 业务',
-      gComposite: '综合信誉分', gIpq: 'IPQuery 风险分', gL3: 'Layer3 风险分', gScam: 'Scamalytics 欺诈分',
+      gComposite: 'V2.0 战力分', gIpq: 'IPQuery 风险分', gL3: 'Layer3 风险分', gScam: 'Scamalytics 欺诈分',
       gIpdata: 'IPdata 信任分', gProxy: 'ProxyCheck 风险分', gAbuse: 'AbuseIPDB 置信度',
       na: '暂无数据', pendingSupp: '待补充', btnDetail: '评分详情', btnQuery: '点击查询', btnEdit: '修改',
       blAllClean: '✓ 已自动排查 {n} 个公开反垃圾 / 反攻击黑名单，全部安全无命中',
@@ -3302,10 +3404,11 @@ Confidence of Abuse is 0%</div>
       fIp: 'IP 地址', fCountry: '国家及地区', fCity: '城市 / 区域', fIsp: 'ISP 运营商', fNetType: '网络类型', fTime: '查询时间',
       fTz: '时区', fAsn: 'ASN 自治系统号', fOrg: '网络组织名称', fRir: 'IP 注册机构 (RIR)', fBgp: 'BGP 广播机构', fCidr: 'CIDR 网段', fPtr: 'PTR 反向解析', fRpki: 'RPKI 路由状态', fVer: 'IP 版本', fAbuse: '滥用联系邮箱 / 注册日期',
       riskLow: '风险极低 ({n}/100)', riskModLow: '风险较低 ({n}/100)', riskMed: '中等风险 ({n}/100)', riskHigh: '较高风险 ({n}/100)',
-      tierS: '👑 夯', tierA: '🔥 顶级', tierB: '🏅 人上人', tierC: '🗿 NPC', tierD: '💩 拉完了'
+      tierS: '👑 夯', tierA: '🔥 顶级', tierB: '🏅 人上人', tierC: '🗿 NPC', tierD: '💩 拉完了',
+      tierSSR: '👑 SSR · 传说神宽', tierSR: '💎 SR · 顶级家宽', tierAp: '🔥 A+ · 优质纯净', tierA2: '⚡ A · 干净机房', tierB2: '🟡 B · 轻度瑕疵', tierC2: '🟠 C · 代理/中高危', tierD2: '💀 D · 高危污染'
     },
     en: {
-      pageTitle: 'Rikka IP Inspector V1.5 · Standalone IP & Env Radar Tool',
+      pageTitle: 'Rikka IP Inspector V2.0 · Standalone IP & Env Radar Tool',
       brandSub: 'Standalone Local IP Inspector',
       navInspector: 'Inspector', navRadar: 'Env Radar', navBatch: 'Batch', navHistory: 'History', navSettings: 'Settings',
       btnGotoRadar: 'Env & Leak Radar',
@@ -3411,10 +3514,11 @@ Confidence of Abuse is 0%</div>
       fIp: 'IP Address', fCountry: 'Country / Region', fCity: 'City / Region', fIsp: 'ISP', fNetType: 'Network Type', fTime: 'Checked At',
       fTz: 'Timezone', fAsn: 'ASN', fOrg: 'Organization', fRir: 'Registry (RIR)', fBgp: 'BGP Announcer', fCidr: 'CIDR Prefix', fPtr: 'Reverse DNS (PTR)', fRpki: 'RPKI Status', fVer: 'IP Version', fAbuse: 'Abuse Contact / Reg. Date',
       riskLow: 'Very Low Risk ({n}/100)', riskModLow: 'Low Risk ({n}/100)', riskMed: 'Medium Risk ({n}/100)', riskHigh: 'High Risk ({n}/100)',
-      tierS: '👑 S-Tier', tierA: '🔥 A-Tier', tierB: '🏅 B-Tier', tierC: '🗿 C-Tier', tierD: '⚠️ D-Tier'
+      tierS: '👑 S-Tier', tierA: '🔥 A-Tier', tierB: '🏅 B-Tier', tierC: '🗿 C-Tier', tierD: '⚠️ D-Tier',
+      tierSSR: '👑 SSR · Native Legend', tierSR: '💎 SR · Pure Residential', tierAp: '🔥 A+ · Clean Elite', tierA2: '⚡ A · Clean Hosting', tierB2: '🟡 B · Minor Flaws', tierC2: '🟠 C · Proxy / Risk', tierD2: '💀 D · High Risk'
     },
     ja: {
-      pageTitle: 'Rikka IP Inspector V1.5 · 凛花 IP インスペクター',
+      pageTitle: 'Rikka IP Inspector V2.0 · 凛花 IP インスペクター',
       brandSub: 'ローカル完結型 IP 品質チェッカー',
       navInspector: '単一IP検査', navRadar: '環境診断', navBatch: '一括検査', navHistory: '履歴', navSettings: '設定',
       btnGotoRadar: '環境・漏洩診断',
@@ -3520,10 +3624,11 @@ Confidence of Abuse is 0%</div>
       fIp: 'IP アドレス', fCountry: '国・地域', fCity: '都市・地域', fIsp: 'ISP 事業者', fNetType: '回線種別', fTime: '診断時刻',
       fTz: 'タイムゾーン', fAsn: 'ASN 番号', fOrg: '組織名', fRir: '登録機関 (RIR)', fBgp: 'BGP 広報組織', fCidr: 'CIDR プレフィックス', fPtr: '逆引き (PTR)', fRpki: 'RPKI 状態', fVer: 'IP バージョン', fAbuse: '不正連絡先 / 登録日',
       riskLow: 'リスク極低 ({n}/100)', riskModLow: 'リスク低め ({n}/100)', riskMed: '中程度リスク ({n}/100)', riskHigh: '高リスク ({n}/100)',
-      tierS: '👑 Sランク', tierA: '🔥 Aランク', tierB: '🏅 Bランク', tierC: '🗿 Cランク', tierD: '⚠️ 要注意'
+      tierS: '👑 Sランク', tierA: '🔥 Aランク', tierB: '🏅 Bランク', tierC: '🗿 Cランク', tierD: '⚠️ 要注意',
+      tierSSR: '👑 SSR · 伝説級住宅', tierSR: '💎 SR · 優良住宅', tierAp: '🔥 A+ · 高品質クリーン', tierA2: '⚡ A · クリーンDC', tierB2: '🟡 B · 軽度リスク', tierC2: '🟠 C · プロキシ傾向', tierD2: '💀 D · 高リスク'
     },
     ko: {
-      pageTitle: 'Rikka IP Inspector V1.5 · 로컬 독립형 IP 품질 검사기',
+      pageTitle: 'Rikka IP Inspector V2.0 · 로컬 독립형 IP 품질 검사기',
       brandSub: '로컬 독립 실행형 IP 품질 검사기',
       navInspector: '단일 IP 검사', navRadar: '환경 진단', navBatch: '일괄 검사', navHistory: '기록', navSettings: '설정',
       btnGotoRadar: '환경·유출 진단',
@@ -3629,7 +3734,8 @@ Confidence of Abuse is 0%</div>
       fIp: 'IP 주소', fCountry: '국가 / 지역', fCity: '도시 / 지역', fIsp: '통신사 (ISP)', fNetType: '회선 유형', fTime: '검사 시각',
       fTz: '시간대', fAsn: 'ASN 번호', fOrg: '네트워크 조직', fRir: '등록 기관 (RIR)', fBgp: 'BGP 광고 기관', fCidr: 'CIDR 대역', fPtr: '역방향 DNS (PTR)', fRpki: 'RPKI 상태', fVer: 'IP 버전', fAbuse: '신고 연락처 / 등록일',
       riskLow: '매우 낮음 ({n}/100)', riskModLow: '낮음 ({n}/100)', riskMed: '보통 ({n}/100)', riskHigh: '높음 ({n}/100)',
-      tierS: '👑 S등급', tierA: '🔥 A등급', tierB: '🏅 B등급', tierC: '🗿 C등급', tierD: '⚠️ 주의'
+      tierS: '👑 S등급', tierA: '🔥 A등급', tierB: '🏅 B등급', tierC: '🗿 C등급', tierD: '⚠️ 주의',
+      tierSSR: '👑 SSR · 전설급 주거', tierSR: '💎 SR · 최상급 주거', tierAp: '🔥 A+ · 우수 클린', tierA2: '⚡ A · 클린 호스팅', tierB2: '🟡 B · 경미한 결함', tierC2: '🟠 C · 프록시/위험', tierD2: '💀 D · 고위험'
     }
   };
 
@@ -5043,10 +5149,7 @@ Confidence of Abuse is 0%</div>
       });
     }
 
-    // 5. Composite Score Calculation (Local Transparent Scoring System)
-    const scoring = computeCompositeScore(scores, attrs, blacklists);
-
-    // 6. Basic Info Object
+    // 5. Basic Info Object (constructed before V2.0 multi-dimension scoring)
     const basic = {
       ip,
       version: ver === 4 ? 'IPv4' : 'IPv6',
@@ -5113,7 +5216,7 @@ Confidence of Abuse is 0%</div>
       timestamp: prevTimestamp || Date.now(),
       basic,
       scores,
-      scoring,
+      scoring: null,
       attrs,
       blacklists,
       dnsblHitCount,
@@ -5127,8 +5230,9 @@ Confidence of Abuse is 0%</div>
       manualSupp
     };
 
-    // 8. Local Rule Engines (V1.2 Five-Dim Checkup + Summary + AI Friendliness + Mod 5 & 6)
+    // 8. Local Rule Engines (V2.0 Multi-Dim Checkup + 6-Dim High-Discrimination Scoring + Summary + Mod 5 & 6)
     report.checkup = computeCheckupProfile(report);
+    report.scoring = computeCompositeScore(report);
     report.scoring.confidence = report.checkup.evalConfidence;
     report.summary = computeHealthSummary(report);
     report.analysis = generateNetworkAnalysis(report);
@@ -5389,21 +5493,49 @@ Confidence of Abuse is 0%</div>
   }
 
   /* =========================================================================
-   * 7. LOCAL COMPOSITE SCORING ENGINE
+   * 7. V2.0 HIGH-DISCRIMINATION 6-DIMENSION COMPOSITE SCORING KERNEL
    * ========================================================================= */
   function clampScore(n) {
     return Math.max(0, Math.min(100, Math.round(Number(n))));
   }
 
-  function getScoreGrade(score) {
-    if (score >= 90) return { label: '优秀', tier: t('tierS'), color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 80) return { label: '良好', tier: t('tierA'), color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 70) return { label: '良好', tier: t('tierB'), color: 'var(--green)', pill: 'pill-green' };
-    if (score >= 50) return { label: '一般', tier: t('tierC'), color: 'var(--yellow)', pill: 'pill-yellow' };
-    return { label: '高风险', tier: t('tierD'), color: 'var(--red)', pill: 'pill-red' };
+  function round1(n) {
+    return Math.round(Number(n) * 10) / 10;
   }
 
-  function computeCompositeScore(scores, attrs, blacklists) {
+  function fmtScore(n) {
+    if (typeof n !== 'number' || Number.isNaN(n)) return '—';
+    return round1(n).toFixed(1);
+  }
+
+  function getScoreGrade(score) {
+    const s = Number(score);
+    if (s >= 95.0) return { code: 'SSR', label: '传说神宽', tier: t('tierSSR'), cls: 'v2-tier-ssr', color: 'var(--signal)', pill: 'pill-green' };
+    if (s >= 88.0) return { code: 'SR', label: '顶级家宽', tier: t('tierSR'), cls: 'v2-tier-sr', color: 'var(--green)', pill: 'pill-green' };
+    if (s >= 80.0) return { code: 'A+', label: '优质纯净', tier: t('tierAp'), cls: 'v2-tier-ap', color: 'var(--green)', pill: 'pill-green' };
+    if (s >= 72.0) return { code: 'A', label: '干净机房/常规', tier: t('tierA2'), cls: 'v2-tier-a', color: 'var(--accent)', pill: 'pill-accent' };
+    if (s >= 60.0) return { code: 'B', label: '轻度瑕疵', tier: t('tierB2'), cls: 'v2-tier-b', color: 'var(--yellow)', pill: 'pill-yellow' };
+    if (s >= 45.0) return { code: 'C', label: '代理/中高危', tier: t('tierC2'), cls: 'v2-tier-cd', color: 'var(--yellow)', pill: 'pill-yellow' };
+    return { code: 'D', label: '高危污染', tier: t('tierD2'), cls: 'v2-tier-cd', color: 'var(--red)', pill: 'pill-red' };
+  }
+
+  function computeCompositeScore(reportOrScores, legacyAttrs, legacyBlacklists) {
+    const isReport = Boolean(reportOrScores && reportOrScores.basic && reportOrScores.scores);
+    const r = isReport ? reportOrScores : {
+      ip: '',
+      basic: { distinctCountries: [] },
+      scores: reportOrScores || {},
+      attrs: legacyAttrs || {},
+      blacklists: legacyBlacklists || [],
+      layer3: null,
+      shodan: null,
+      peeringdb: null,
+      dnsblCheckedCount: 0,
+      completeness: { autoSuccess: 0, autoEnabled: 0, manualCount: 0 },
+      rawResults: {}
+    };
+    const { scores, attrs, blacklists, basic, layer3: l3, shodan, peeringdb: pdb, dnsblCheckedCount, completeness } = r;
+
     const defs = [
       { key: 'ipquery', name: 'IPQuery', dir: '100 - 风险分' },
       { key: 'layer3', name: 'Layer3 Intel', dir: '100 - 风险分' },
@@ -5436,37 +5568,324 @@ Confidence of Abuse is 0%</div>
       severeFlags.push(`命中 ${blHits.length} 项黑名单/滥用记录（${blHits.map(b => b.name).join('、')}）`);
     }
 
-    if (available.length < 2 || totalWeight <= 0) {
+    const canScoreV2 = (available.length >= 2 && totalWeight > 0)
+      || (available.length >= 1 && totalWeight > 0 && completeness.autoSuccess >= 4);
+
+    if (!canScoreV2) {
       return {
+        v2: true,
         available: false,
         score: null,
         grade: null,
         validCount: available.length,
         items: available.map(a => ({ ...a, normWeight: 100, contribution: a.trust })),
+        dimensions: [],
+        topDeductions: [],
+        capReason: null,
         severeFlags,
         reason: available.length === 0
-          ? '尚未获取到任何有效风险评分源，无法计算本地综合分。'
-          : `当前仅获取到 ${available.length} 个独立有效评分（${available[0].name}），按规则少于 2 个独立评分源时不生成综合评分，仅展示原始评分。可点击“补充专业库数据”导入更多评分。`
+          ? '尚未获取到任何有效数值风险评分源，无法计算 V2.0 六维战力分。'
+          : '可用公开情报维度不足，请恢复网络或点击“补充专业库数据”导入更多评分。'
       };
     }
 
-    let sum = 0;
+    let trustAvg = 0;
     const items = available.map(a => {
       const normWeight = (a.configWeight / totalWeight) * 100;
       const contribution = a.trust * (a.configWeight / totalWeight);
-      sum += contribution;
-      return { ...a, normWeight: Math.round(normWeight * 10) / 10, contribution: Math.round(contribution * 10) / 10 };
+      trustAvg += contribution;
+      return { ...a, normWeight: round1(normWeight), contribution: round1(contribution) };
     });
 
-    const finalScore = clampScore(sum);
+    // Helper clues reused across dimensions
+    const l3t = (l3 && l3.type ? l3.type : '').toLowerCase();
+    const ptrLow = (basic.ptr || '').toLowerCase();
+    const rdapLow = (`${basic.rdapNetName || ''} ${basic.org || ''}`).toLowerCase();
+    const pdbType = pdb && pdb.found && pdb.infoType ? pdb.infoType : null;
+    const ptrResClue = /\b(pool|pppoe|dsl|adsl|vdsl|cable|fiber|ftth|dynamic|dyn|cust|home|broadband|res|cpe|subscriber)\b/.test(ptrLow);
+    const ptrHostClue = /\b(vps|host|hosting|server|srv|cloud|dedi|static|dc|colo|compute|ec2|node|proxy|vpn)\b/.test(ptrLow);
+    const rdapPoolClue = /\b(pool|pppoe|broadband|dsl|residential|ftth|dialup|home|cable|fiber)\b/.test(rdapLow);
+    const hasConflict = Object.values(attrs).some(a => a && a.state === 'suspect');
+    const ver = detectIPVersion(r.ip);
+
+    // ------------------------------------------------------------------
+    // Dimension 1: 多源信誉基线 (35.0 分)
+    // ------------------------------------------------------------------
+    let d1Max = 35.0;
+    let d1 = (trustAvg / 100) * d1Max;
+    let d1Note = `${available.length} 个数值风险源加权洁净度 ${round1(trustAvg)}/100`;
+    if (available.length === 1) {
+      if (d1 > 32.8) d1 = 32.8;
+      d1Note = `仅 ${available[0].name} 1 个数值库（单源封顶 32.8/35，补专业库可解锁满分）`;
+    } else if (available.length === 2 && d1 > 34.6) {
+      d1 = 34.6;
+      d1Note = `双自动源均极低风险（补充第 3 专业库可冲击 35.0 满分）`;
+    }
+    d1 = round1(Math.max(0, Math.min(d1Max, d1)));
+
+    // ------------------------------------------------------------------
+    // Dimension 2: 网络身份与原生血统 (22.0 分)
+    // ------------------------------------------------------------------
+    const d2Max = 22.0;
+    let d2 = 13.0;
+    let d2Note = '网络身份证据有限';
+    let d2Short = '身份未证实';
+
+    if (attrs.TOR && attrs.TOR.state === 'hit') {
+      d2 = 0.0; d2Note = 'Tor 匿名出口节点（高危）'; d2Short = 'Tor出口';
+    } else if (l3t === 'datacenter_proxy') {
+      d2 = 2.4; d2Note = 'Layer3 识别为机房代理出口 (datacenter_proxy)'; d2Short = '机房代理';
+    } else if (attrs['RESIDENTIAL PROXY'] && attrs['RESIDENTIAL PROXY'].state === 'hit') {
+      d2 = 3.5; d2Note = '命中住宅代理标签 (Residential Proxy)'; d2Short = '住宅代理';
+    } else if ((attrs.PROXY && attrs.PROXY.state === 'hit') || (attrs.VPN && attrs.VPN.state === 'hit') || (attrs.ANONYMOUS && attrs.ANONYMOUS.state === 'hit')) {
+      const both = (attrs.PROXY && attrs.PROXY.state === 'hit') && (attrs.VPN && attrs.VPN.state === 'hit');
+      d2 = both ? 3.6 : 5.2;
+      d2Note = both ? '同时命中 VPN 与代理出口特征' : '命中 VPN / 代理或匿名网络出口特征';
+      d2Short = both ? 'VPN+代理' : 'VPN/代理';
+    } else if (l3t === 'isp_proxy' || (attrs.LEASED && attrs.LEASED.state === 'hit') || ((l3t === 'residential' || (attrs.RESIDENTIAL && attrs.RESIDENTIAL.state === 'hit')) && ((attrs.HOSTING && attrs.HOSTING.state === 'hit') || ptrHostClue))) {
+      d2 = (attrs.LEASED && attrs.LEASED.state === 'hit') ? 7.2 : 8.4;
+      d2Note = '疑似伪家宽 (ISP Proxy / 跨区租赁 / 住宅托管冲突)';
+      d2Short = '疑似伪家宽';
+    } else if (basic.anycast) {
+      d2 = 14.2 + (pdb && pdb.found && typeof pdb.ixCount === 'number' && pdb.ixCount >= 50 ? 0.6 : 0);
+      d2Note = `Anycast 公共基础设施节点（非个人住宅宽带）`;
+      d2Short = 'Anycast基建';
+    } else if (l3t === 'hosting' || (attrs.DATACENTER && attrs.DATACENTER.state === 'hit') || (attrs.HOSTING && attrs.HOSTING.state === 'hit')) {
+      const doubleDc = (attrs.DATACENTER && attrs.DATACENTER.state === 'hit') && (attrs.HOSTING && attrs.HOSTING.state === 'hit');
+      d2 = doubleDc ? 11.4 : 12.2;
+      if (pdbType === 'Content' || pdbType === 'Enterprise' || pdbType === 'Educational/Research') d2 += 0.8;
+      else if (pdbType === 'NSP') d2 += 0.4;
+      d2Note = `商业机房 / 云服务器段${pdbType ? ' (' + pdbType + ')' : ''}，与原生家宽拉开档位`;
+      d2Short = '商业机房';
+    } else if (l3t === 'mobile' || (attrs.MOBILE && attrs.MOBILE.state === 'hit')) {
+      d2 = 17.8;
+      if (l3t === 'mobile' && attrs.MOBILE && attrs.MOBILE.state === 'hit') d2 += 0.8;
+      if (pdbType === 'Cable/DSL/ISP') d2 += 0.6;
+      d2Note = '移动蜂窝运营商网络（天然 NAT 共享略低于独享家宽）';
+      d2Short = '移动NAT';
+    } else if (l3t === 'residential' || (attrs.RESIDENTIAL && attrs.RESIDENTIAL.state === 'hit')) {
+      d2 = 19.4;
+      const bonuses = [];
+      if (pdbType === 'Cable/DSL/ISP') { d2 += 1.0; bonuses.push('PeeringDB ISP'); }
+      if (ptrResClue) { d2 += 0.8; bonuses.push('住宅PTR'); }
+      if (rdapPoolClue) { d2 += 0.8; bonuses.push('宽带池RDAP'); }
+      d2Note = `真家宽倾向${bonuses.length ? ' + ' + bonuses.join('/') : '（缺少ISP/PTR叠加佐证）'}`;
+      d2Short = '家宽佐证不足';
+    } else if (pdbType === 'Cable/DSL/ISP' && attrs.DATACENTER && attrs.DATACENTER.state === 'clean') {
+      d2 = 17.4 + (ptrResClue ? 0.8 : 0) + (rdapPoolClue ? 0.6 : 0);
+      d2Note = '宽带运营商段 (PeeringDB ISP)，暂缺住宅库直接定性';
+      d2Short = '宽带段未实锤';
+    } else if (attrs.DATACENTER && attrs.DATACENTER.state === 'clean') {
+      d2 = 15.6;
+      d2Note = '非数据中心普通线路，但未获住宅宽带确证';
+      d2Short = '普通非机房';
+    }
+    if (hasConflict) {
+      d2 = Math.max(0, d2 - 1.5);
+      d2Note += '；多库属性存在冲突(-1.5)';
+    }
+    d2 = round1(Math.max(0, Math.min(d2Max, d2)));
+
+    // ------------------------------------------------------------------
+    // Dimension 3: C段 (/24) 邻居与共享纯净度 (14.0 分)
+    // ------------------------------------------------------------------
+    const d3Max = 14.0;
+    let d3 = 9.8;
+    let d3Note = ver === 6 ? 'IPv6 暂无 /24 邻居数据（中性保底）' : 'Layer3 邻居数据暂缺（中性保底）';
+    let d3Short = '缺/24邻居数据';
+    if (l3 && l3.proxyMap && typeof l3.proxyMap.exits_24 === 'number') {
+      const ex = Math.max(0, l3.proxyMap.exits_24);
+      const ao = typeof l3.proxyMap.always_on_24 === 'number' ? Math.max(0, l3.proxyMap.always_on_24) : 0;
+      const sh = String(l3.sharing || '').toLowerCase();
+      d3 = 14.0;
+      const exPen = ex > 0 ? Math.min(9.5, 1.35 * Math.log2(1 + ex) + 0.12 * Math.min(ex, 20)) : 0;
+      const aoPen = ao > 0 ? Math.min(3.5, 1.15 * Math.log2(1 + ao)) : 0;
+      let shPen = 0;
+      if (/host|dc|datacenter|vpn|proxy|public/.test(sh)) shPen = 1.8;
+      else if (/nat|cgnat|shared|mobile/.test(sh)) shPen = 1.0;
+      else if (!sh || sh === 'unknown') shPen = 0.3;
+      d3 = round1(Math.max(0, d3 - exPen - aoPen - shPen));
+      d3Note = ex === 0
+        ? `同 /24 代理出口 0 个${sh ? ' · 共享:' + sh.toUpperCase() : ''}`
+        : `同 /24 检出 ${ex} 个代理邻居（常驻 ${ao}）${sh ? ' · ' + sh.toUpperCase() : ''}`;
+      d3Short = ex > 0 ? `/24邻居(${ex}代理)` : (shPen > 0.5 ? `共享(${sh.toUpperCase()})` : '邻居纯净');
+    } else if (attrs.DATACENTER && attrs.DATACENTER.state === 'hit') {
+      d3 = 8.6; d3Note = '机房段暂缺 /24 观测，按机房常规共享保底';
+    } else if (attrs.MOBILE && attrs.MOBILE.state === 'hit') {
+      d3 = 9.0; d3Note = '移动 NAT 段暂缺 /24 观测，按蜂窝共享保底';
+    }
+    d3 = round1(Math.max(0, Math.min(d3Max, d3)));
+
+    // ------------------------------------------------------------------
+    // Dimension 4: 端口暴露与部署静默度 (10.0 分)
+    // ------------------------------------------------------------------
+    const d4Max = 10.0;
+    let d4 = 7.2;
+    let d4Note = 'Shodan 公开库未返回（中性保底）';
+    let d4Short = '未查部署快照';
+    const highProfilePorts = new Set([22, 25, 53, 80, 443, 465, 587, 853, 1080, 2082, 2087, 3128, 3306, 3389, 5432, 6379, 8080, 8443, 8888, 9000, 9050]);
+    if (shodan) {
+      if (!shodan.indexed) {
+        d4 = ptrHostClue ? 9.2 : 10.0;
+        d4Note = ptrHostClue ? 'Shodan 未收录，但 PTR 含机房/主机命名特征' : 'Shodan 历史库零暴露，部署高度静默';
+        d4Short = ptrHostClue ? '主机型PTR' : '零暴露静默';
+      } else {
+        const ports = Array.isArray(shodan.ports) ? shodan.ports : [];
+        const tags = Array.isArray(shodan.tags) ? shodan.tags.map(x => String(x).toLowerCase()) : [];
+        const hosts = Array.isArray(shodan.hostnames) ? shodan.hostnames : [];
+        const srvPorts = ports.filter(p => highProfilePorts.has(p));
+        const otherPorts = ports.filter(p => !highProfilePorts.has(p));
+        const riskTags = tags.filter(tg => /vpn|proxy|compromised|malware|tor|self-signed|cloud/.test(tg));
+        let pen = 1.2; // indexed base penalty
+        pen += Math.min(5.5, srvPorts.length * 1.1);
+        pen += Math.min(2.5, otherPorts.length * 0.55);
+        pen += Math.min(2.7, riskTags.length * 0.9);
+        if (hosts.length >= 3) pen += 0.5;
+        d4 = round1(Math.max(0.5, 10.0 - pen));
+        d4Note = ports.length > 0
+          ? `Shodan 快照开放 ${ports.length} 个端口（服务/代理端口 ${srvPorts.length} 个）${riskTags.length ? ' · 标签:' + riskTags.join(',') : ''}`
+          : '已被 Shodan 收录（暂无开放端口）';
+        d4Short = ports.length > 0 ? `暴露${ports.length}端口` : 'Shodan有收录';
+      }
+    }
+    d4 = round1(Math.max(0, Math.min(d4Max, d4)));
+
+    // ------------------------------------------------------------------
+    // Dimension 5: 路由权威、原生归属与 rDNS (10.0 分)
+    // ------------------------------------------------------------------
+    const d5Max = 10.0;
+    const d5Reasons = [];
+    // 5a. RPKI (3.0)
+    const rpkiLow = (basic.rpkiStatus || '').toLowerCase();
+    let pRpki = 1.2;
+    if (rpkiLow === 'valid') { pRpki = 3.0; }
+    else if (rpkiLow === 'unknown') { pRpki = 1.6; d5Reasons.push('RPKI未签发'); }
+    else if (rpkiLow.startsWith('invalid')) { pRpki = 0.0; d5Reasons.push('RPKI无效'); }
+    else { d5Reasons.push('RPKI未知'); }
+
+    // 5b. BGP stability & block age (2.5)
+    let pBgp = 1.1;
+    if (l3 && l3.routing) {
+      if (l3.routing.shape === 'stable') pBgp = 1.8;
+      else if (l3.routing.shape === 'rotating') { pBgp = 0.4; d5Reasons.push('BGP轮换波动'); }
+      if (l3.routing.origins === 1) pBgp += 0.3;
+      else if (l3.routing.origins > 1) pBgp += 0.1;
+    } else if (basic.bgpAnnounced === true) {
+      pBgp = 1.6;
+    }
+    const dateStr = (l3 && l3.routing && l3.routing.current_since) || basic.rdapRegDate || '';
+    const yrMatch = /\b(19\d{2}|20\d{2})\b/.exec(String(dateStr));
+    if (yrMatch) {
+      const yrs = Math.max(0, new Date().getFullYear() - Number(yrMatch[1]));
+      pBgp = Math.min(2.5, pBgp + Math.min(0.4, yrs * 0.04));
+    }
+
+    // 5c. Geo & RDAP native alignment (2.5)
+    let pGeo = 1.6;
+    const cc = (basic.countryCode || '').toUpperCase();
+    const rdapCc = (basic.rdapCountry || '').toUpperCase();
+    if (basic.distinctCountries && basic.distinctCountries.length >= 2) {
+      pGeo = 0.5;
+      d5Reasons.push(`多源地区分歧(${basic.distinctCountries.join('/')})`);
+    } else if (cc && rdapCc && cc === rdapCc) {
+      pGeo = 2.5;
+    } else if (cc && rdapCc && cc !== rdapCc) {
+      pGeo = 1.1;
+      d5Reasons.push(`广播跨区(${rdapCc}→${cc})`);
+    } else if (cc) {
+      pGeo = 1.8;
+    }
+
+    // 5d. PTR Reverse DNS (2.0)
+    let pPtr = 0.7;
+    if (basic.ptr) {
+      if (ptrResClue) pPtr = 2.0;
+      else if (!ptrHostClue) pPtr = 1.6;
+      else { pPtr = 0.9; d5Reasons.push('机房型PTR'); }
+    } else {
+      d5Reasons.push('无PTR反解');
+    }
+
+    const d5 = round1(Math.max(0, Math.min(d5Max, pRpki + pBgp + pGeo + pPtr)));
+    const d5Note = d5Reasons.length > 0 ? d5Reasons.join(' · ') : 'RPKI有效 + BGP稳定 + 原生归属一致 + 优质PTR';
+    const d5Short = d5Reasons[0] || '路由归属优秀';
+
+    // ------------------------------------------------------------------
+    // Dimension 6: 黑名单清白与验证深度 (9.0 分)
+    // ------------------------------------------------------------------
+    const d6Max = 9.0;
+    let d6 = 0;
+    let d6Note = '';
+    let d6Short = '黑名单命中';
+    const sfsOk = Boolean(r.rawResults && r.rawResults.stopforumspam && r.rawResults.stopforumspam.ok);
+    if (blHits.length > 0) {
+      d6 = round1(Math.max(0, 4.0 - blHits.length * 2.2));
+      d6Note = `命中 ${blHits.length} 项黑名单（${blHits.map(b => b.name).slice(0, 3).join('、')}）`;
+      d6Short = `黑名单(${blHits.length}命中)`;
+    } else {
+      const dnsblBonus = ver === 6 ? 0.9 : 1.6 * Math.min(1, (dnsblCheckedCount || 0) / 7);
+      const sfsBonus = sfsOk ? 0.6 : 0;
+      const srcBonus = 0.8 * Math.min(1, (completeness.autoSuccess || 0) / 12);
+      d6 = round1(Math.min(d6Max, 6.0 + dnsblBonus + sfsBonus + srcBonus));
+      d6Note = `${ver === 6 ? 'SFS无命中(IPv6)' : `DNSBL ${dnsblCheckedCount}/7 + SFS全清白`} · 成功源 ${completeness.autoSuccess}/${completeness.autoEnabled}`;
+      d6Short = '黑名单全绿';
+    }
+
+    const dimensions = [
+      { key: 'trust', name: '多源信誉基线', score: d1, max: d1Max, note: d1Note, short: '风险库评分' },
+      { key: 'identity', name: '原生身份血统', score: d2, max: d2Max, note: d2Note, short: d2Short },
+      { key: 'subnet', name: 'C段邻居纯净', score: d3, max: d3Max, note: d3Note, short: d3Short },
+      { key: 'deploy', name: '部署暴露静默', score: d4, max: d4Max, note: d4Note, short: d4Short },
+      { key: 'routing', name: '路由归属权威', score: d5, max: d5Max, note: d5Note, short: d5Short },
+      { key: 'blacklist', name: '黑名单与深度', score: d6, max: d6Max, note: d6Note, short: d6Short }
+    ];
+
+    let rawTotal = round1(d1 + d2 + d3 + d4 + d5 + d6);
+    let finalScore = Math.max(0, Math.min(100, rawTotal));
+    let capReason = null;
+
+    // Hard safety caps (Severe risks NEVER hidden by other clean dimensions!)
+    const applyCap = (limit, why) => {
+      if (finalScore > limit) {
+        finalScore = limit;
+        capReason = why;
+      }
+    };
+    if (attrs.TOR && attrs.TOR.state === 'hit') applyCap(39.9, '命中 Tor 出口，总分硬封顶 ≤ 39.9');
+    if (blHits.length >= 2 || severeFlags.some(f => !f.startsWith('命中'))) {
+      applyCap(49.9, '命中多项黑名单或严重威胁标签，总分硬封顶 ≤ 49.9');
+    } else if (blHits.length === 1) {
+      applyCap(69.9, `命中黑名单 (${blHits[0].name})，总分硬封顶 ≤ 69.9`);
+    }
+    if (l3t === 'datacenter_proxy' || (attrs.PROXY && attrs.PROXY.state === 'hit')) {
+      applyCap(64.9, '识别为代理出口，总分硬封顶 ≤ 64.9');
+    } else if (attrs.VPN && attrs.VPN.state === 'hit') {
+      applyCap(71.9, '识别为 VPN 出口，总分硬封顶 ≤ 71.9');
+    }
+
+    finalScore = round1(finalScore);
+
+    // Top deduction tags for contest leaderboard & quick diagnosis
+    const topDeductions = dimensions
+      .map(d => ({ ...d, lost: round1(d.max - d.score) }))
+      .filter(d => d.lost >= 0.8)
+      .sort((a, b) => b.lost - a.lost)
+      .slice(0, 3)
+      .map(d => `${d.short}(-${d.lost.toFixed(1)})`);
+
     return {
+      v2: true,
       available: true,
       score: finalScore,
+      rawTotal,
       grade: getScoreGrade(finalScore),
       validCount: available.length,
       items,
+      dimensions,
+      topDeductions,
+      capReason,
       severeFlags,
-      reason: `由 ${available.length} 个独立有效评分源按归一化权重计算得出（本地参考评分）。`
+      reason: `V2.0 六维高精度法医评分：融合 ${available.length} 个数值风险库 + 原生血统 + /24 邻居 + Shodan 暴露 + RPKI/RDAP/PTR + 黑名单深度（满分 100.0，1 位小数精分）。`
     };
   }
 
@@ -5893,17 +6312,21 @@ Confidence of Abuse is 0%</div>
     const hitTags = ATTR_DEFS.filter(d => d.risk && r.attrs[d.key].state === 'hit').map(d => d.key);
     const blHits = r.blacklists.filter(b => b.status === 'listed').map(b => b.name);
     const scoreLine = r.scoring.available
-      ? `本地综合分: ${r.scoring.score}/100 (${r.scoring.grade.label})`
-      : `本地综合分: 待补充(需≥2独立评分)`;
+      ? `V2.0 战力分: ${fmtScore(r.scoring.score)}/100 [${r.scoring.grade.tier || r.scoring.grade.label}]`
+      : `V2.0 战力分: 待补充`;
+    const dimLine = (r.scoring.available && r.scoring.dimensions && r.scoring.dimensions.length)
+      ? `六维明细: ${r.scoring.dimensions.map(d => `${d.name}${d.score.toFixed(1)}/${d.max}`).join(' | ')}`
+      : null;
     const ipqLine = r.scores.ipquery ? `IPQuery风险分: ${r.scores.ipquery.raw}/100` : 'IPQuery风险分: 暂无';
     const lines = [
-      `【${APP_NAME_ZH} ${APP_VERSION} 检测简报】`,
+      `【${APP_NAME_ZH} ${APP_VERSION} 争霸战报】`,
       `结论: ${r.summary.verdictTag} — ${r.summary.headline}`,
       `AI参考: [${r.summary.ai.badge}] ${r.summary.ai.text}`,
       `IP: ${ipStr} (${r.basic.version})`,
       `位置: ${r.basic.countryDisplay}${r.basic.city ? ' · ' + r.basic.city : ''}`,
       `网络: ${r.basic.asn || '未知ASN'} | ${r.basic.isp || r.basic.org || '未知ISP'} | ${r.basic.networkType}`,
       `评分: ${scoreLine} | ${ipqLine}`,
+      ...(dimLine ? [dimLine] : []),
       `黑名单: ${blHits.length ? '命中 ' + blHits.length + ' 项 (' + blHits.join(', ') + ')' : '已查公开库无命中'}`,
       `时间: ${fmtTime(r.timestamp)}`
     ];
@@ -6086,9 +6509,11 @@ Confidence of Abuse is 0%</div>
     const activeAttrs = ATTR_DEFS.filter(d => r.attrs[d.key].state !== 'unknown');
     const pillsToShow = activeAttrs.length > 0 ? activeAttrs.slice(0, 12) : ATTR_DEFS.slice(0, 6);
     const pillRows = Math.ceil(pillsToShow.length / 3);
+    const dims = (r.scoring && r.scoring.dimensions && r.scoring.dimensions.length) ? r.scoring.dimensions : [];
+    const dimsCardH = dims.length ? (44 + Math.ceil(dims.length / 2) * 34 + 14) : 0;
 
     const aiCardH = 44 + aiLines.length * 19;
-    const H = 82 + 126 + (aiCardH + 14) + 150 + 216 + (56 + pillRows * 32) + (64 + evalLines.length * 19) + 64;
+    const H = 82 + 126 + (aiCardH + 14) + 150 + dimsCardH + 216 + (56 + pillRows * 32) + (64 + evalLines.length * 19) + 64;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     canvas.style.width = `${W}px`;
@@ -6106,14 +6531,33 @@ Confidence of Abuse is 0%</div>
 
     let y = 20;
 
-    // Header bar
-    ctx.fillStyle = pal.accent;
-    roundRectPath(ctx, pad, y, 36, 36, 10);
+    // Header bar with Brand Logo C (RK Swiss chamfered stamp)
+    ctx.beginPath();
+    ctx.moveTo(pad + 6, y);
+    ctx.lineTo(pad + 36, y);
+    ctx.lineTo(pad + 36, y + 30);
+    ctx.lineTo(pad + 30, y + 36);
+    ctx.lineTo(pad, y + 36);
+    ctx.lineTo(pad, y + 6);
+    ctx.closePath();
+    ctx.fillStyle = '#101215';
     ctx.fill();
-    ctx.fillStyle = isDark ? '#09101D' : '#FFFFFF';
-    ctx.font = `bold 18px ${fontMono}`;
+    ctx.strokeStyle = isDark ? 'rgba(241,242,242,0.55)' : '#111317';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pad + 27, y);
+    ctx.lineTo(pad + 36, y);
+    ctx.lineTo(pad + 36, y + 9);
+    ctx.closePath();
+    ctx.fillStyle = '#FFFA00';
+    ctx.fill();
+    ctx.fillStyle = '#F1F2F2';
+    ctx.font = `bold 15px ${fontMono}`;
     ctx.textAlign = 'center';
-    ctx.fillText('R', pad + 18, y + 24);
+    ctx.fillText('RK', pad + 17, y + 23);
+    ctx.fillStyle = '#FFFA00';
+    ctx.fillRect(pad + 8, y + 27, 20, 2.2);
     ctx.textAlign = 'left';
 
     ctx.fillStyle = pal.text;
@@ -6121,7 +6565,7 @@ Confidence of Abuse is 0%</div>
     ctx.fillText(`${APP_NAME} · ${APP_NAME_ZH}`, pad + 46, y + 16);
     ctx.fillStyle = pal.muted;
     ctx.font = `11.5px ${fontSans}`;
-    ctx.fillText(`${APP_VERSION} · 本地公开多源检测简报 · ${fmtTime(r.timestamp)}`, pad + 46, y + 34);
+    ctx.fillText(`${APP_VERSION} 六维争霸战报 · ${fmtTime(r.timestamp)}`, pad + 46, y + 34);
     y += 52;
 
     // IP Hero Card
@@ -6190,11 +6634,11 @@ Confidence of Abuse is 0%</div>
 
     const gaugeItems = [
       {
-        title: '本地综合分',
-        val: r.scoring.available ? r.scoring.score : null,
+        title: 'V2.0 战力分',
+        val: r.scoring.available ? fmtScore(r.scoring.score) : null,
         pct: r.scoring.available ? r.scoring.score / 100 : 0,
-        sub: r.scoring.available ? `${r.scoring.grade.tier || r.scoring.grade.label}` : '需≥2源',
-        color: r.scoring.available ? (r.scoring.score >= 70 ? pal.green : r.scoring.score >= 50 ? pal.yellow : pal.red) : pal.gray
+        sub: r.scoring.available ? `${r.scoring.grade.code || ''} · ${r.scoring.grade.label}` : '暂无',
+        color: r.scoring.available ? (r.scoring.score >= 88 ? '#FFFA00' : r.scoring.score >= 72 ? pal.green : r.scoring.score >= 55 ? pal.yellow : pal.red) : pal.gray
       },
       {
         title: 'IPQuery风险',
@@ -6241,8 +6685,8 @@ Confidence of Abuse is 0%</div>
 
       ctx.textAlign = 'center';
       ctx.fillStyle = g.val !== null ? pal.text : pal.muted;
-      ctx.font = g.val !== null ? `bold 17px ${fontMono}` : `bold 12px ${fontSans}`;
-      ctx.fillText(g.val !== null ? String(g.val) : '暂无', cx, cy + 6);
+      ctx.font = g.val !== null ? `bold ${String(g.val).length >= 4 ? 14 : 17}px ${fontMono}` : `bold 12px ${fontSans}`;
+      ctx.fillText(g.val !== null ? String(g.val) : '暂无', cx, cy + 5);
 
       ctx.fillStyle = pal.text;
       ctx.font = `bold 12px ${fontSans}`;
@@ -6254,6 +6698,47 @@ Confidence of Abuse is 0%</div>
     });
     ctx.textAlign = 'left';
     y += 150;
+
+    // V2.0 Six-Dimension Mini Bar Chart Card on Poster
+    if (dims.length > 0) {
+      const dCardH = 44 + Math.ceil(dims.length / 2) * 34;
+      roundRectPath(ctx, pad, y, W - pad * 2, dCardH, 12);
+      ctx.fillStyle = pal.card;
+      ctx.fill();
+      ctx.strokeStyle = pal.border;
+      ctx.stroke();
+
+      ctx.fillStyle = pal.accent;
+      ctx.font = `bold 13px ${fontSans}`;
+      const tierTxt = r.scoring.grade ? r.scoring.grade.tier : '';
+      ctx.fillText(`V2.0 六维精细评分拆解 · ${tierTxt}`, pad + 16, y + 25);
+
+      const dColW = (W - pad * 2 - 44) / 2;
+      dims.forEach((d, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const dx = pad + 16 + col * (dColW + 12);
+        const dy = y + 40 + row * 34;
+        const pct = d.max > 0 ? Math.max(0, Math.min(1, d.score / d.max)) : 0;
+        const barCol = pct >= 0.85 ? pal.green : pct >= 0.60 ? pal.yellow : pal.red;
+
+        ctx.fillStyle = pal.text;
+        ctx.font = `bold 11.5px ${fontSans}`;
+        ctx.fillText(d.name, dx, dy + 10);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = barCol;
+        ctx.font = `bold 11.5px ${fontMono}`;
+        ctx.fillText(`${d.score.toFixed(1)}/${d.max}`, dx + dColW, dy + 10);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = pal.border;
+        ctx.fillRect(dx, dy + 16, dColW, 6);
+        ctx.fillStyle = barCol;
+        ctx.fillRect(dx, dy + 16, Math.max(2, dColW * pct), 6);
+      });
+      y += dCardH + 14;
+    }
 
     // Basic Info Card
     roundRectPath(ctx, pad, y, W - pad * 2, 200, 16);
@@ -6418,20 +6903,27 @@ Confidence of Abuse is 0%</div>
     if (currentReport) renderReport(currentReport);
   }
 
+  function resolveActiveTheme() {
+    if (settings.theme === 'light' || settings.theme === 'dark') return settings.theme;
+    const hr = new Date().getHours();
+    return (hr >= 6 && hr < 19) ? 'light' : 'dark';
+  }
+
   function applyThemeAndAccent() {
-    document.documentElement.setAttribute('data-theme', settings.theme === 'light' ? 'light' : 'dark');
-    const accent = settings.accent || '#739DFF';
+    const effTheme = resolveActiveTheme();
+    document.documentElement.setAttribute('data-theme', effTheme);
+    const accent = settings.accent || '#35CDF5';
     document.documentElement.style.setProperty('--accent', accent);
     document.documentElement.style.setProperty('--accent-rgb', hexToRgbStr(accent));
 
     const sun = document.getElementById('icon-theme-sun');
     const moon = document.getElementById('icon-theme-moon');
     if (sun && moon) {
-      sun.style.display = settings.theme === 'dark' ? 'block' : 'none';
-      moon.style.display = settings.theme === 'light' ? 'block' : 'none';
+      sun.style.display = effTheme === 'dark' ? 'block' : 'none';
+      moon.style.display = effTheme === 'light' ? 'block' : 'none';
     }
     const setTheme = document.getElementById('set-theme');
-    if (setTheme) setTheme.value = settings.theme;
+    if (setTheme) setTheme.value = settings.theme || 'auto';
     const picker = document.getElementById('set-accent-picker');
     if (picker) picker.value = accent;
     document.querySelectorAll('#accent-swatches .swatch').forEach(sw => {
@@ -6503,7 +6995,7 @@ Confidence of Abuse is 0%</div>
     ));
   }
 
-  function createGaugeCard({ title, value, trustVal, unit, sub, isComposite, actionLabel, onAction }) {
+  function createGaugeCard({ title, value, displayVal, trustVal, unit, sub, isComposite, actionLabel, onAction }) {
     const r = 38;
     const circ = 2 * Math.PI * r;
     const hasVal = value !== null && value !== undefined;
@@ -6513,7 +7005,7 @@ Confidence of Abuse is 0%</div>
       const pct = Math.max(0.02, Math.min(1, value / 100));
       offset = circ * (1 - pct);
       const t = trustVal !== null && trustVal !== undefined ? trustVal : value;
-      strokeColor = t >= 75 ? 'var(--green)' : t >= 45 ? 'var(--yellow)' : 'var(--red)';
+      strokeColor = t >= 80 ? 'var(--green)' : t >= 60 ? 'var(--yellow)' : 'var(--red)';
     }
 
     const svg = svgEl('svg', { class: 'gauge-svg', viewBox: '0 0 92 92' },
@@ -6527,11 +7019,12 @@ Confidence of Abuse is 0%</div>
       })
     );
 
+    const shown = hasVal ? (displayVal !== undefined ? String(displayVal) : String(value)) : (isComposite ? t('pendingSupp') : t('na'));
     return el('div', { class: `gauge-card${isComposite ? ' composite' : ''}` },
       el('div', { class: 'gauge-svg-wrap' },
         svg,
         el('div', { class: 'gauge-center' },
-          el('span', { class: `gauge-val${hasVal ? '' : ' na'}` }, hasVal ? String(value) : (isComposite ? t('pendingSupp') : t('na'))),
+          el('span', { class: `gauge-val${hasVal ? '' : ' na'}`, style: shown.length >= 4 ? { fontSize: '18px' } : {} }, shown),
           hasVal && unit ? el('span', { class: 'gauge-unit' }, unit) : null
         )
       ),
@@ -6542,8 +7035,13 @@ Confidence of Abuse is 0%</div>
   }
 
   function renderReport(r) {
-    // Ensure older history snapshots loaded from storage also have r.checkup & r.summary
+    // Auto-upgrade older history snapshots to V2.0 6-dimension scoring
     if (!r.checkup) r.checkup = computeCheckupProfile(r);
+    if (!r.scoring || !r.scoring.v2) {
+      r.scoring = computeCompositeScore(r);
+      r.scoring.confidence = r.checkup.evalConfidence;
+      r.summary = computeHealthSummary(r);
+    }
     if (!r.summary) r.summary = computeHealthSummary(r);
     currentReport = r;
     const isSimple = (settings.uiMode || 'simple') === 'simple';
@@ -6620,7 +7118,7 @@ Confidence of Abuse is 0%</div>
     const locSimple = `${r.basic.countryDisplay.replace(/\s*\([A-Z]{2}\)$/, '')}${r.basic.city ? ' · ' + r.basic.city.split(',')[0] : ''}`;
     const confPillCls = ck.evalConfidence === '高' ? 'pill-green' : ck.evalConfidence === '中' ? 'pill-accent' : 'pill-gray';
     const riskSummaryVal = r.scoring.available
-      ? `${r.scoring.score}/100 · ${r.scoring.grade.tier || r.scoring.grade.label}`
+      ? `${fmtScore(r.scoring.score)} / 100 · ${r.scoring.grade.tier || r.scoring.grade.label}`
       : sm.riskText;
     sumWrap.appendChild(el('div', { class: `summary-hero tone-${sm.tone}` },
       el('div', { class: 'summary-top' },
@@ -6732,9 +7230,10 @@ Confidence of Abuse is 0%</div>
         showInSimple: r.scoring.available,
         title: t('gComposite'),
         value: r.scoring.available ? r.scoring.score : null,
+        displayVal: r.scoring.available ? fmtScore(r.scoring.score) : null,
         trustVal: r.scoring.available ? r.scoring.score : null,
-        unit: r.scoring.available ? (r.scoring.grade.tier || r.scoring.grade.label) : null,
-        sub: r.scoring.available ? `${r.scoring.validCount} src · ${t('lblConf')}:${confLocalized(ck.evalConfidence)}` : `${t('pendingSupp')} (${r.scoring.validCount})`,
+        unit: r.scoring.available ? (r.scoring.grade.code || r.scoring.grade.label) : null,
+        sub: r.scoring.available ? `${r.scoring.grade.tier || r.scoring.grade.label} · ${t('lblConf')}:${confLocalized(ck.evalConfidence)}` : `${t('pendingSupp')} (${r.scoring.validCount})`,
         isComposite: true,
         actionLabel: t('btnDetail'),
         onAction: () => openScoreDetailModal(r)
@@ -6803,11 +7302,48 @@ Confidence of Abuse is 0%</div>
     gWrap.style.gridTemplateColumns = '';
     for (const cfg of visibleGauges) gWrap.appendChild(createGaugeCard(cfg));
 
+    // V2.0 Six-Dimension Forensic Score Breakdown Panel
+    const dimsWrap = document.getElementById('rpt-v2-dims');
+    if (dimsWrap) {
+      clearNode(dimsWrap);
+      if (r.scoring.available && r.scoring.dimensions && r.scoring.dimensions.length) {
+        const g = r.scoring.grade;
+        dimsWrap.appendChild(el('div', { class: 'v2-dims-wrap' },
+          el('div', { class: 'v2-dims-head' },
+            el('div', { class: 'v2-dims-title' },
+              el('span', {}, `V2.0 六维精细战力拆解：${fmtScore(r.scoring.score)} / 100.0`),
+              el('span', { class: `v2-tier-badge ${g.cls || ''}` }, g.tier || g.label)
+            ),
+            el('span', { class: 'card-sub' },
+              r.scoring.topDeductions && r.scoring.topDeductions.length
+                ? `主要拉分项：${r.scoring.topDeductions.join(' · ')}`
+                : '六维几乎拉满，极罕见顶级纯净线路！'
+            )
+          ),
+          el('div', { class: 'v2-dims-grid' }, ...r.scoring.dimensions.map(d => {
+            const pct = d.max > 0 ? Math.max(0, Math.min(100, (d.score / d.max) * 100)) : 0;
+            const fillColor = pct >= 85 ? 'var(--green)' : pct >= 60 ? 'var(--yellow)' : 'var(--red)';
+            return el('div', { class: 'v2-dim-card' },
+              el('div', { class: 'v2-dim-top' },
+                el('span', { class: 'v2-dim-name' }, d.name),
+                el('span', { class: 'v2-dim-score', style: { color: fillColor } }, `${d.score.toFixed(1)} / ${d.max}`)
+              ),
+              el('div', { class: 'v2-dim-bar' },
+                el('div', { class: 'v2-dim-fill', style: { width: `${pct.toFixed(1)}%`, background: fillColor } })
+              ),
+              el('div', { class: 'v2-dim-note' }, d.note)
+            );
+          })),
+          r.scoring.capReason ? el('div', { class: 'v2-cap-note' }, `⚠ 封顶保护生效：${r.scoring.capReason}（封顶前六维合计 ${fmtScore(r.scoring.rawTotal)} 分）`) : null
+        ));
+      }
+    }
+
     if (isSimple) {
       extStrip.style.display = 'none';
       simpleBar.appendChild(el('div', { class: 'simple-opt-bar' },
         el('div', {},
-          el('strong', { style: { fontSize: '13px' } }, r.scoring.available ? t('optTitleUnlocked', { s: r.scoring.score }) : t('optTitleLocked')),
+          el('strong', { style: { fontSize: '13px' } }, r.scoring.available ? t('optTitleUnlocked', { s: fmtScore(r.scoring.score) }) : t('optTitleLocked')),
           el('div', { class: 'card-sub' }, t('optSub'))
         ),
         el('button', { class: 'btn btn-sm btn-soft', onClick: () => openSupplementModal('auto') }, t('optBtn'))
@@ -7379,23 +7915,47 @@ Confidence of Abuse is 0%</div>
 
     body.appendChild(el('div', { class: `alert ${sc.available ? 'alert-info' : 'alert-warn'}` },
       el('div', { class: 'alert-body' },
-        el('div', { class: 'alert-title' }, sc.available ? `本地综合参考分：${sc.score} / 100（等级：${sc.grade.label}）` : '暂未生成综合评分'),
+        el('div', { class: 'alert-title' }, sc.available ? `V2.0 综合战力分：${fmtScore(sc.score)} / 100.0（${sc.grade.tier || sc.grade.label}）` : '暂未生成综合评分'),
         el('div', {}, sc.reason)
       )
     ));
 
+    if (sc.available && sc.dimensions && sc.dimensions.length) {
+      body.appendChild(el('div', { style: { fontWeight: '700', marginBottom: '6px', fontSize: '13px' } }, '一、V2.0 六维精细评分拆解（总分 100.0，1 位小数精分）'));
+      const dimTbl = el('table', {},
+        el('thead', {}, el('tr', {},
+          el('th', {}, '评估维度'), el('th', {}, '实得分'), el('th', {}, '满分'), el('th', {}, '扣分'), el('th', {}, '判定依据（100% 基于真实返回字段）')
+        )),
+        el('tbody', {}, ...sc.dimensions.map(d => {
+          const lost = round1(d.max - d.score);
+          return el('tr', {},
+            el('td', { style: { fontWeight: '700' } }, d.name),
+            el('td', { style: { fontFamily: 'var(--font-mono)', fontWeight: '700' } }, d.score.toFixed(1)),
+            el('td', { style: { fontFamily: 'var(--font-mono)' } }, d.max.toFixed(1)),
+            el('td', { style: { fontFamily: 'var(--font-mono)', color: lost > 0 ? 'var(--yellow)' : 'var(--green)' } }, lost > 0 ? `-${lost.toFixed(1)}` : '0.0'),
+            el('td', {}, d.note)
+          );
+        }))
+      );
+      body.appendChild(el('div', { class: 'table-wrap', style: { marginBottom: '12px' } }, dimTbl));
+      if (sc.capReason) {
+        body.appendChild(el('div', { class: 'v2-cap-note', style: { marginBottom: '12px' } }, `⚠ 硬封顶生效：${sc.capReason}（封顶前六维之和 ${fmtScore(sc.rawTotal)} 分）`));
+      }
+    }
+
+    body.appendChild(el('div', { style: { fontWeight: '700', marginBottom: '6px', fontSize: '13px' } }, '二、维度 1 数值风险库归一化明细（占总分 35.0 分）'));
     body.appendChild(el('p', { class: 'card-sub', style: { marginTop: '0' } },
-      '评分方向统一规则：IPQuery 风险分、Scamalytics 欺诈分、ProxyCheck 风险分、AbuseIPDB 滥用置信度均按 (100 − 原始值) 转换为洁净度；IPdata 信任分保留原值。缺失数据源不参与计算，剩余有效数据源按配置权重重新归一化至 100%。'
+      '风险分方向统一规则：IPQuery / Layer3 / Scamalytics / ProxyCheck / AbuseIPDB 均按 (100 − 原始值) 转换为洁净度；IPdata 保留原值。缺失源不按 0 分处理，剩余源按权重归一化。'
     ));
 
     const tbl = el('table', {},
       el('thead', {}, el('tr', {},
         el('th', {}, '数据源'), el('th', {}, '原始值'), el('th', {}, '转换公式'),
-        el('th', {}, '统一洁净度'), el('th', {}, '配置权重'), el('th', {}, '归一化权重'), el('th', {}, '分值贡献')
+        el('th', {}, '统一洁净度'), el('th', {}, '配置权重'), el('th', {}, '归一化权重'), el('th', {}, '洁净度贡献')
       )),
       el('tbody', {}, ...[
         { key: 'ipquery', name: 'IPQuery', dir: '100 - 风险分' },
-        { key: 'layer3', name: 'Layer3 Intel (开放API)', dir: '100 - 风险分 (含类型因素)' },
+        { key: 'layer3', name: 'Layer3 Intel (开放API)', dir: '100 - 风险分' },
         { key: 'scamalytics', name: 'Scamalytics', dir: '100 - 欺诈分' },
         { key: 'ipdata', name: 'IPdata', dir: '原值' },
         { key: 'proxycheck', name: 'ProxyCheck', dir: '100 - 风险分' },
@@ -7430,10 +7990,11 @@ Confidence of Abuse is 0%</div>
 
   function openPosterModal() {
     if (!currentReport) return;
+    const effTheme = resolveActiveTheme();
     document.getElementById('poster-mask-ip').checked = currentMask;
-    document.getElementById('poster-theme').value = settings.theme;
+    document.getElementById('poster-theme').value = effTheme;
     const canvas = document.getElementById('poster-canvas');
-    renderPosterCanvas(canvas, currentReport, { mask: currentMask, theme: settings.theme });
+    renderPosterCanvas(canvas, currentReport, { mask: currentMask, theme: effTheme });
     openModal('modal-poster');
   }
 
@@ -7574,10 +8135,12 @@ Confidence of Abuse is 0%</div>
     const hasFailed = batchResults.some(x => x.status === 'error');
     const hasDone = batchResults.some(x => x.status === 'done');
     document.getElementById('btn-batch-retry').disabled = !hasFailed;
+    document.getElementById('btn-batch-copy-board').disabled = !hasDone;
     document.getElementById('btn-batch-export-csv').disabled = !hasDone;
     document.getElementById('btn-batch-export-json').disabled = !hasDone;
     populateBatchCountryFilter();
     renderBatchHighlights();
+    renderBatchTable();
     updateBatchProgress();
   }
 
@@ -7608,32 +8171,52 @@ Confidence of Abuse is 0%</div>
     for (const c of countries) sel.appendChild(el('option', { value: c, selected: c === cur }, c));
   }
 
+  function buildBatchLeaderboardText() {
+    const scored = batchResults
+      .filter(x => x.status === 'done' && x.report && batchMetricValue(x) !== null)
+      .sort((a, b) => (batchMetricValue(b) ?? -1) - (batchMetricValue(a) ?? -1));
+    if (scored.length === 0) return '';
+    const medals = ['🥇', '🥈', '🥉'];
+    const lines = [
+      `🏆【Rikka IP 争霸赛 · V2.0 六维战力排行榜】`,
+      `共评测 ${scored.length} 个公网 IP（按 V2.0 六维法医分由高到低）：`
+    ];
+    scored.forEach((item, idx) => {
+      const r = item.report;
+      const sc = batchMetricValue(item);
+      const rankTag = idx < 3 ? `${medals[idx]} #${idx + 1}` : `   #${idx + 1}`;
+      const grade = r.scoring.available ? r.scoring.grade.tier : '待补充';
+      const ded = (r.scoring.topDeductions && r.scoring.topDeductions.length) ? r.scoring.topDeductions.slice(0, 2).join('/') : '六维极佳';
+      lines.push(`${rankTag} ${maskIP(item.ip, currentMask)} | ${fmtScore(sc)}分 [${grade}] | ${r.basic.countryDisplay} · ${r.basic.isp || r.basic.org || '未知'} | ${ded}`);
+    });
+    lines.push(`— 由 Rikka IP Inspector V2.0 本地生成`);
+    return lines.join('\n');
+  }
+
   function renderBatchHighlights() {
     const box = document.getElementById('batch-highlights');
     clearNode(box);
     const scored = batchResults.filter(x => x.status === 'done' && batchMetricValue(x) !== null);
     if (scored.length < 2) return;
-    const rankScore = item => {
-      const bl = item.report.blacklists.filter(x => x.status === 'listed').length;
-      return batchMetricValue(item) - bl * 25;
-    };
-    const sorted = [...scored].sort((a, b) => rankScore(b) - rankScore(a));
+    const sorted = [...scored].sort((a, b) => (batchMetricValue(b) ?? -1) - (batchMetricValue(a) ?? -1));
     const best = sorted[0];
     const worst = sorted[sorted.length - 1];
+    const bestScore = batchMetricValue(best);
+    const worstScore = batchMetricValue(worst);
     const worstBl = worst.report.blacklists.filter(x => x.status === 'listed').length;
-    const worstIsRisky = rankScore(worst) < 80 || worstBl > 0;
-    const allClean = rankScore(best) >= 90 && rankScore(worst) >= 90 && worstBl === 0;
+    const worstIsRisky = worstScore < 65 || worstBl > 0;
+    const gap = round1(bestScore - worstScore).toFixed(1);
     box.append(
       el('div', { class: 'alert alert-ok', style: { marginBottom: '0' } },
         el('div', { class: 'alert-body' },
-          el('div', { class: 'alert-title' }, `表现最佳：${best.ip} (${best.report.basic.countryDisplay})`),
-          el('div', {}, `${best.report.basic.isp || best.report.basic.org || '未知'} · IPQuery 风险 ${best.report.scores.ipquery ? best.report.scores.ipquery.raw : '暂无'} · 黑名单命中 ${best.report.blacklists.filter(x => x.status === 'listed').length} 项`)
+          el('div', { class: 'alert-title' }, `🥇 榜首冠军：${best.ip} — ${fmtScore(bestScore)} 分 [${best.report.scoring.grade ? best.report.scoring.grade.tier : ''}]`),
+          el('div', {}, `${best.report.basic.countryDisplay} · ${best.report.basic.isp || best.report.basic.org || '未知'} · 领先末位 +${gap} 分`)
         )
       ),
       el('div', { class: `alert ${worstIsRisky ? 'alert-danger' : 'alert-info'}`, style: { marginBottom: '0' } },
         el('div', { class: 'alert-body' },
-          el('div', { class: 'alert-title' }, allClean ? `本次最末位（整体均表现良好）：${worst.ip} (${worst.report.basic.countryDisplay})` : `风险最高：${worst.ip} (${worst.report.basic.countryDisplay})`),
-          el('div', {}, `${worst.report.basic.isp || worst.report.basic.org || '未知'} · IPQuery 风险 ${worst.report.scores.ipquery ? worst.report.scores.ipquery.raw : '暂无'} · 黑名单命中 ${worstBl} 项`)
+          el('div', { class: 'alert-title' }, `📌 本场末位：${worst.ip} — ${fmtScore(worstScore)} 分 [${worst.report.scoring.grade ? worst.report.scoring.grade.tier : ''}]`),
+          el('div', {}, `${worst.report.basic.countryDisplay} · ${worst.report.basic.isp || worst.report.basic.org || '未知'} · 主要扣分：${(worst.report.scoring.topDeductions || []).join(' / ') || '无明显扣分'}`)
         )
       )
     );
@@ -7646,6 +8229,13 @@ Confidence of Abuse is 0%</div>
     const fCountry = document.getElementById('batch-filter-country').value;
     const fIsp = document.getElementById('batch-filter-isp').value.trim().toLowerCase();
     const fTag = document.getElementById('batch-filter-tag').value;
+
+    // Pre-compute global rank map among completed items
+    const rankMap = new Map();
+    const rankedDone = batchResults
+      .filter(x => x.status === 'done' && batchMetricValue(x) !== null)
+      .sort((a, b) => (batchMetricValue(b) ?? -1) - (batchMetricValue(a) ?? -1));
+    rankedDone.forEach((x, idx) => rankMap.set(x.ip, idx + 1));
 
     let rows = [...batchResults];
     if (fCountry) rows = rows.filter(x => x.report && x.report.basic.countryDisplay === fCountry);
@@ -7695,8 +8285,18 @@ Confidence of Abuse is 0%</div>
         ? el('span', { class: 'pill pill-red' }, '失败')
         : el('span', { class: 'pill pill-gray' }, '排队中');
 
-      const hitTags = r ? ATTR_DEFS.filter(d => d.risk && r.attrs[d.key].state === 'hit').map(d => d.key) : [];
       const blHits = r ? r.blacklists.filter(b => b.status === 'listed').length : null;
+      const rk = rankMap.get(item.ip);
+      const rankLabel = rk === 1 ? '🥇 #1' : rk === 2 ? '🥈 #2' : rk === 3 ? '🥉 #3' : (rk ? `#${rk}` : '—');
+      const scoreNode = (r && r.scoring.available)
+        ? el('div', { style: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' } },
+            el('strong', { style: { fontFamily: 'var(--font-mono)', fontSize: '14px' } }, fmtScore(r.scoring.score)),
+            el('span', { class: `v2-tier-badge ${r.scoring.grade.cls || ''}`, style: { fontSize: '11px', padding: '1px 6px' } }, r.scoring.grade.code || r.scoring.grade.label)
+          )
+        : (r ? '待补充' : '—');
+      const dedStr = (r && r.scoring.topDeductions && r.scoring.topDeductions.length)
+        ? r.scoring.topDeductions.slice(0, 2).join(' · ')
+        : (r ? '无明显扣分' : '—');
 
       tbody.appendChild(el('tr', {},
         el('td', {}, el('input', {
@@ -7705,14 +8305,14 @@ Confidence of Abuse is 0%</div>
           disabled: !r,
           onChange: e => { item.checked = e.target.checked; updateBatchSelectedCount(); }
         })),
+        el('td', { class: 'rank-cell' }, rankLabel),
         el('td', { style: { fontFamily: 'var(--font-mono)', fontWeight: '600' } }, item.ip),
         el('td', {}, stPill),
         el('td', {}, r ? `${r.basic.flag} ${r.basic.countryDisplay}${r.basic.city ? ' / ' + r.basic.city : ''}` : (item.error || '—')),
         el('td', {}, r ? `${r.basic.asn || ''} ${r.basic.isp || r.basic.org || '未知'}`.trim() : '—'),
-        el('td', { style: { fontFamily: 'var(--font-mono)' } }, r && r.scores.ipquery ? `${r.scores.ipquery.raw}/100` : '—'),
-        el('td', { style: { fontFamily: 'var(--font-mono)' } }, r && r.scoring.available ? `${r.scoring.score} (${r.scoring.grade.label})` : (r ? '待补充' : '—')),
-        el('td', {}, blHits === null ? '—' : el('span', { class: `pill ${blHits > 0 ? 'pill-red' : 'pill-green'}` }, blHits > 0 ? `${blHits} 项命中` : '0 命中')),
-        el('td', {}, hitTags.length ? hitTags.join(', ') : (r ? '无' : '—')),
+        el('td', {}, scoreNode),
+        el('td', { class: 'card-sub' }, dedStr),
+        el('td', {}, blHits === null ? '—' : el('span', { class: `pill ${blHits > 0 ? 'pill-red' : 'pill-green'}` }, blHits > 0 ? `${blHits} 项` : '0')),
         el('td', {}, r ? el('button', {
           class: 'btn btn-sm',
           onClick: () => {
@@ -7901,7 +8501,9 @@ Confidence of Abuse is 0%</div>
           valSpan.textContent = `${settings.weights[k]}%`;
           saveSettings();
           if (currentReport) {
-            currentReport.scoring = computeCompositeScore(currentReport.scores, currentReport.attrs, currentReport.blacklists);
+            currentReport.scoring = computeCompositeScore(currentReport);
+            currentReport.scoring.confidence = currentReport.checkup ? currentReport.checkup.evalConfidence : '中';
+            currentReport.summary = computeHealthSummary(currentReport);
             currentReport.evaluation = generateComprehensiveEvaluation(currentReport);
             renderReport(currentReport);
           }
@@ -8664,9 +9266,10 @@ Confidence of Abuse is 0%</div>
       showToast(ok ? '已复制防风控环境体检摘要' : '复制失败', ok ? 'ok' : 'err');
     });
 
-    // Theme Toggle
+    // Theme Toggle (toggles from current active light/dark state)
     document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-      settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+      const cur = resolveActiveTheme();
+      settings.theme = cur === 'dark' ? 'light' : 'dark';
       saveSettings();
       applyThemeAndAccent();
     });
@@ -8986,6 +9589,12 @@ Confidence of Abuse is 0%</div>
         if (item.status === 'error') { item.status = 'pending'; item.error = null; count++; }
       }
       if (count > 0) runBatchScheduler();
+    });
+    document.getElementById('btn-batch-copy-board').addEventListener('click', async () => {
+      const txt = buildBatchLeaderboardText();
+      if (!txt) { showToast('暂无可排行的已完成 IP', 'warn'); return; }
+      const ok = await copyText(txt);
+      showToast(ok ? '已复制群友 IP 争霸排行榜，可直接粘贴到群里！' : '复制失败', ok ? 'ok' : 'err');
     });
     document.getElementById('batch-sort').addEventListener('change', renderBatchTable);
     document.getElementById('batch-filter-country').addEventListener('change', renderBatchTable);
